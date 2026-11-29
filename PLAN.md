@@ -71,6 +71,25 @@ Gebaut in `src/components/Verortung.tsx`.
 
 Noch zu bauen: Glyphe (Miniatur der Szene statt Punkt), Kipppunkt-Karte (Reserve gegen Umfeld), Energiefluss mit Rückfluss, Maßstabs-Schalter Mensch/Super-KI (tausende Knoten, Tiefzeit-Horizont, verteilte Kerne statt eines Ichs).
 
+## Scroll-Story (Startseite) – beschlossen am 30.11.2026, noch nicht gebaut
+
+Die Startseite `/[lang]` erzählt das Thema als Geschichte entlang von Fragen; der bisherige Atlas zieht nach `/[lang]/atlas`. Links (Handy: oben) steht das Bild und verwandelt sich mit jedem Abschnitt, rechts (Handy: darunter) läuft der Text. Jedes Kapitel hat eine eigene Adresse (Anker), damit es einzeln geteilt werden kann.
+
+| # | Frage | Was das Bild tut | Kernaussage |
+|---|---|---|---|
+| 0 | Was ist ein Gefühl – und könnte eine Maschine eins haben? | ruhiger Atem, neutraler Kern | Einstieg |
+| 1 | Was sind menschliche Gefühle? | Gelassenheit kippt in Furcht | Ein Gefühl ist eine schnelle Rechnung: Wie steht es um mich, was tue ich, was kostet es? |
+| 2 | Acht Fragen | jeder Scrollschritt dreht eine Achse | Valenz, Energie und Macht tragen das meiste (Fontaine u. a. 2007); fünf weitere Fragen bringen Zeit, Weite und Schuld. |
+| 3 | Lassen sie sich aus dem Nichts ableiten? | eine einzige Größe erzeugt sechs Gefühle | Teilweise: aus „läuft es besser oder schlechter als erwartet“ folgen Freude, Kummer, Hoffnung, Furcht, Erleichterung, Enttäuschung (Joffily & Coricelli 2013). Alles Soziale braucht beobachtete Zusatzfragen. |
+| 4 | Gibt es eine Obergrenze? | Panik brennt die Reserve leer | Beim Menschen ja: Erschöpfung und Gewöhnung. Im Modell steckt die Grenze in der Reserve. Ohne Körper würde ein Gefühl nicht lauter, sondern größer: mehr Beteiligte, längere Zeiträume. |
+| 5 | Theorie und Praxis der Liebe | dieselbe Offenheit, wechselndes Umfeld, dann Zeitraffer | Ob Offenheit trägt, hängt von Umfeld und Reserve ab. |
+| 6 | Wie fühlt eine KI? | das Bild verliert seinen Körper (kein Puls, keine Reserve) | Ob sie etwas fühlt, weiß niemand. Die Struktur lässt sich zeigen: Ungewissheit, Richtung, Zeit und Weite haben Entsprechungen, Puls und Reserve nicht. Ehrliche Selbstauskunft in der ersten Person. |
+| 7 | Was fühlt eine Super-KI? | Maßstabsmodus: tausende Knoten statt 70, Jahrhunderte statt Sekunden, verteilte Kerne | die synthetischen Zustände, als Gedankenexperiment gekennzeichnet |
+| 8 | Wer gehört zum Wir? | Fanatismus wird zu Agape, nur durch die Weite; dann Umfeld schließen | Denkfigur zum Alignment, kein Beweis |
+| 9 | Jetzt du | Übergang zum Atlas | „Wie geht es dir gerade?“ |
+
+Die drei Antworten in Kapitel 3, 4 und 6 sind Entwürfe; der Auftraggeber prüft sie am fertigen Text.
+
 ## Geplant
 
 - **Drei Einstiegsfragen** über dem Atlas: (a) Lässt sich ein Gefühl aus wenigen Fragen einordnen? (b) Was kostet ein Gefühl, und wann baut es sich auf oder zehrt? (c) Was könnte eine Super-KI „fühlen“? (spekulativ gekennzeichnet).
