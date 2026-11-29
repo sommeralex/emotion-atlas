@@ -30,7 +30,8 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 - Nichts darf nur über Hover erreichbar sein. Hover und `title` dürfen nur ergänzen; alles geht auch per Tippen und per Tastatur.
 - Schieberegler nutzen die Klasse `atlas-range` (große Griffe, senkrechtes Wischen scrollt die Seite).
 - `prefers-reduced-motion` wird beachtet (die Szene läuft dann langsamer, ohne Zittern).
-- Prüfen bei 390 px (Handy), 768 px (Tablet) und 1440 px (Desktop).
+- Prüfen bei 390 px (Handy), 768 px (Tablet), 1024 und 1280 px (schmale Spalten des Dreispalten-Layouts) und 1440 px (Desktop). Lange deutsche Wörter in schmalen Spalten: `min-w-0 break-words hyphens-auto`.
+- Entwicklungsserver über die Netzwerkadresse (z. B. Handy im WLAN): `next.config.ts` gibt die eigenen IPv4-Adressen frei; nach Änderungen an der Konfiguration den Server neu starten.
 
 ## Modell und Bild
 

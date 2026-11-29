@@ -390,14 +390,14 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
             <Layers className="h-4 w-4 text-accent" aria-hidden />
             {fmt(dict.catalog.heading, { count: EMOTIONS.length })}
           </h2>
-          <div role="tablist" className="mt-3 grid grid-cols-3 gap-1 rounded-xl border border-line bg-sunken p-1">
+          <div role="tablist" className="mt-3 grid grid-cols-3 gap-1 rounded-xl border border-line bg-sunken p-1 lg:grid-cols-1 2xl:grid-cols-3">
             {([1, 2, 3] as const).map((layer) => (
               <button
                 key={layer}
                 role="tab"
                 aria-selected={activeLayer === layer}
                 onClick={() => setActiveLayer(layer)}
-                className={`min-h-11 rounded-lg px-1.5 text-xs font-semibold leading-tight ${activeLayer === layer ? 'bg-accent-soft text-accent-ink' : 'text-muted hover:text-ink'}`}
+                className={`min-h-11 min-w-0 break-words rounded-lg px-1.5 text-xs font-semibold leading-tight hyphens-auto ${activeLayer === layer ? 'bg-accent-soft text-accent-ink' : 'text-muted hover:text-ink'}`}
               >
                 {dict.layers[String(layer) as '1' | '2' | '3'].name}
               </button>
@@ -495,9 +495,9 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                 <div key={key} style={{ width: `${clamp(model[key]) * 100}%`, background: BUDGET_COLORS[key] }} />
               ))}
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-5">
+            <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3 2xl:grid-cols-5">
               {BUDGET_KEYS.map((key) => (
-                <div key={key} className="text-xs leading-tight">
+                <div key={key} className="min-w-0 break-words text-xs leading-tight">
                   <div className="flex items-center gap-1.5 font-semibold text-ink">
                     <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: BUDGET_COLORS[key] }} />
                     {dict.budget.parts[key].label}
