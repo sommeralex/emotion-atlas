@@ -1,0 +1,655 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Activity,
+  BatteryMedium,
+  ChevronRight,
+  Clock,
+  Compass,
+  Eye,
+  Globe,
+  Heart,
+  Info,
+  Layers,
+  Minus,
+  Pause,
+  Play,
+  Shield,
+  Sliders,
+  Sparkles,
+  Target,
+  TrendingDown,
+  TrendingUp,
+  Users,
+  Volume2,
+  VolumeX,
+  Zap,
+  type LucideIcon
+} from 'lucide-react';
+import { EMOTIONS } from '@/model/emotions';
+import { EXPERIMENTS, LAPSE_SCENARIOS, type ExperimentDef } from '@/model/experiments';
+import {
+  ALL_KEYS,
+  AXIS_KEYS,
+  CONTEXT_KEYS,
+  CORE_AXES,
+  LAPSE,
+  NEUTRAL,
+  RANGE,
+  axisDistance,
+  clamp,
+  coordsOf,
+  derive,
+  emotionColor,
+  lapseStep,
+  lerp,
+  smooth,
+  type Coords,
+  type EmotionPoint,
+  type Key
+} from '@/model/model';
+import { advancePhases, drawScene, newPhases } from '@/model/scene';
+import { fmt } from '@/i18n/config';
+import type { Dictionary } from '@/i18n/types';
+import { LanguageSwitch, ThemeSwitch } from './HeaderControls';
+import { useSound } from './useSound';
+import { Verortung } from './Verortung';
+
+const ICONS: Record<Key, LucideIcon> = {
+  V: Compass,
+  E: Zap,
+  M: Shield,
+  H: Activity,
+  A: ChevronRight,
+  T: Clock,
+  B: Globe,
+  C: Target,
+  R: Users,
+  K: BatteryMedium
+};
+
+const BUDGET_COLORS = { shell: '#64748b', fog: '#8b85ad', fight: '#c2410c', leak: '#a8a29e', avail: '#10b981' } as const;
+const BUDGET_KEYS = ['shell', 'fog', 'fight', 'leak', 'avail'] as const;
+const pct = (x: number) => Math.round(clamp(x) * 100);
+const intensityLevel = (x: number) => (x < 0.35 ? 0 : x < 0.55 ? 1 : x < 0.75 ? 2 : 3);
+
+export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
+  const [coords, setCoords] = useState<Coords>(NEUTRAL);
+  const [activeLayer, setActiveLayer] = useState<1 | 2 | 3>(1);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [showIntro, setShowIntro] = useState(true);
+  const [showGuide, setShowGuide] = useState(false);
+  const [showAllAxes, setShowAllAxes] = useState(false);
+
+  const [experiment, setExperiment] = useState<ExperimentDef | null>(null);
+  const [expProgress, setExpProgress] = useState(0);
+  const [expPlaying, setExpPlaying] = useState(false);
+
+  const [lapse, setLapse] = useState(false);
+  const [lapseHist, setLapseHist] = useState<Array<{ K: number; R: number }>>([]);
+
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const targetRef = useRef<Coords>(coords);
+  const smoothRef = useRef<Coords>({ ...coords });
+  const labelsRef = useRef({ self: dict.stage.canvasSelf, other: dict.stage.canvasOther });
+
+  useEffect(() => {
+    targetRef.current = coords;
+  }, [coords]);
+  useEffect(() => {
+    labelsRef.current = { self: dict.stage.canvasSelf, other: dict.stage.canvasOther };
+  }, [dict]);
+
+  const model = useMemo(() => derive(coords), [coords]);
+  const sound = useSound(model);
+
+  const ranked = useMemo(
+    () => EMOTIONS.map((em) => ({ em, ...axisDistance(coords, em.coords) })).sort((x, y) => x.dist - y.dist),
+    [coords]
+  );
+  const nearest = ranked[0];
+  const second = ranked[1];
+  const nearestText = dict.emotions[nearest.em.id];
+
+  const selectEmotion = useCallback((em: EmotionPoint) => {
+    setExpPlaying(false);
+    setExperiment(null);
+    setLapse(false);
+    setShowIntro(false);
+    setSelectedId(em.id);
+    setActiveLayer(em.layer);
+    setCoords(coordsOf(em));
+  }, []);
+
+  const changeAxis = (key: Key, value: string) => {
+    setExpPlaying(false);
+    setShowIntro(false);
+    setSelectedId(null);
+    setCoords((prev) => ({ ...prev, [key]: Number(value) }));
+  };
+
+  // --- Übergänge --------------------------------------------------------------
+  const startExperiment = (exp: ExperimentDef) => {
+    setLapse(false);
+    setShowIntro(false);
+    setSelectedId(null);
+    setExperiment(exp);
+    setExpProgress(0);
+    setExpPlaying(true);
+    setCoords({ ...exp.steps[0].coords });
+  };
+
+  useEffect(() => {
+    if (!experiment || !expPlaying) return undefined;
+    let frame = 0;
+    let last = performance.now();
+    let progress = expProgress >= 1 ? 0 : expProgress;
+    const tick = (now: number) => {
+      progress = Math.min(1, progress + (now - last) / experiment.durationMs);
+      last = now;
+      const steps = experiment.steps;
+      let i = 0;
+      while (i < steps.length - 2 && progress > steps[i + 1].progress) i++;
+      const s0 = steps[i];
+      const s1 = steps[i + 1];
+      const eased = smooth((progress - s0.progress) / Math.max(0.0001, s1.progress - s0.progress));
+      const next = {} as Coords;
+      for (const key of ALL_KEYS) next[key] = Math.round(lerp(s0.coords[key], s1.coords[key], eased));
+      setCoords(next);
+      setExpProgress(progress);
+      if (progress >= 1) {
+        setExpPlaying(false);
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [experiment, expPlaying]);
+
+  const expStepIndex = useMemo(() => {
+    if (!experiment) return 0;
+    let best = 0;
+    experiment.steps.forEach((s, i) => {
+      if (Math.abs(s.progress - expProgress) < Math.abs(experiment.steps[best].progress - expProgress)) best = i;
+    });
+    return best;
+  }, [experiment, expProgress]);
+
+  // --- Zeitraffer: Reserve und Umfeld wirken aufeinander ---------------------
+  const startLapse = (scenario: Coords | null) => {
+    setExpPlaying(false);
+    setExperiment(null);
+    setShowIntro(false);
+    if (scenario) {
+      setSelectedId(null);
+      setCoords({ ...scenario });
+      targetRef.current = { ...scenario };
+    }
+    setLapseHist([]);
+    setLapse(true);
+  };
+
+  useEffect(() => {
+    if (!lapse) return undefined;
+    const id = window.setInterval(() => {
+      const { next } = lapseStep(targetRef.current, 0.1 * LAPSE.speed);
+      targetRef.current = next;
+      setCoords(next);
+      setLapseHist((hist) => [...hist.slice(-279), { K: next.K, R: next.R }]);
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [lapse]);
+
+  const step = useMemo(() => lapseStep(coords, 1), [coords]);
+  const verdict =
+    step.dK > 0.004 && coords.K < 99.5
+      ? { text: dict.lapse.up, Icon: TrendingUp, tone: 'text-good' }
+      : step.dK < -0.004
+        ? step.dR > 0.002
+          ? { text: dict.lapse.race, Icon: TrendingDown, tone: 'text-warm' }
+          : { text: dict.lapse.down, Icon: TrendingDown, tone: 'text-bad' }
+        : { text: dict.lapse.even, Icon: Minus, tone: 'text-ink-2' };
+  const tendency =
+    step.dK > 0.004 && coords.K < 99.5
+      ? { text: dict.stage.reserveGrows, Icon: TrendingUp, tone: 'text-emerald-300' }
+      : step.dK < -0.004
+        ? { text: dict.stage.reserveShrinks, Icon: TrendingDown, tone: 'text-rose-300' }
+        : { text: dict.stage.reserveHolds, Icon: Minus, tone: 'text-slate-300' };
+
+  // --- Zeichnen ---------------------------------------------------------------
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const phases = newPhases();
+    let frame = 0;
+    let last = performance.now();
+    let width = 0;
+    let height = 0;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    const render = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      const sc = smoothRef.current;
+      const tc = targetRef.current;
+      const k = 1 - Math.exp(-dt / 0.22);
+      for (const key of ALL_KEYS) sc[key] += (tc[key] - sc[key]) * k;
+      advancePhases(phases, derive(sc), dt, reduced);
+      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current);
+      frame = requestAnimationFrame(render);
+    };
+    frame = requestAnimationFrame(render);
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
+  }, []);
+
+  // --- Bausteine ----------------------------------------------------------------
+  const renderSlider = (key: Key) => {
+    const ax = dict.axes[key];
+    const Icon = ICONS[key];
+    const value = Math.round(coords[key]);
+    const isContext = (CONTEXT_KEYS as Key[]).includes(key);
+    return (
+      <div key={key} className="py-2">
+        <div className="flex items-baseline justify-between gap-2">
+          <label htmlFor={`axis-${key}`} className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+            <Icon className={`h-4 w-4 ${isContext ? 'text-warm' : 'text-accent'}`} aria-hidden />
+            {ax.name}
+          </label>
+          <span className="text-sm font-semibold text-accent">{ax.levels[Math.round(((value - RANGE[key].min) / (RANGE[key].max - RANGE[key].min)) * 4)]}</span>
+        </div>
+        <div className="mt-0.5 text-xs text-muted">{ax.question}</div>
+        <input
+          id={`axis-${key}`}
+          type="range"
+          min={RANGE[key].min}
+          max={RANGE[key].max}
+          value={value}
+          aria-valuetext={`${ax.levels[Math.round(((value - RANGE[key].min) / (RANGE[key].max - RANGE[key].min)) * 4)]} (${value})`}
+          onChange={(ev) => changeAxis(key, ev.target.value)}
+          className="atlas-range"
+        />
+        <div className="flex justify-between text-[11px] text-faint">
+          <span>{ax.left}</span>
+          <span>{ax.mid}</span>
+          <span>{ax.right}</span>
+        </div>
+      </div>
+    );
+  };
+
+  const sparkPath = (key: 'K' | 'R') =>
+    lapseHist.length < 2
+      ? ''
+      : lapseHist.map((p, i) => `${i === 0 ? 'M' : 'L'}${((i / 279) * 300).toFixed(1)},${(56 - (p[key] / 100) * 52).toFixed(1)}`).join(' ');
+
+  const visibleAxes = showAllAxes ? AXIS_KEYS : CORE_AXES;
+  const TendencyIcon = tendency.Icon;
+  const VerdictIcon = verdict.Icon;
+  const expTexts = experiment ? dict.experiments.items[experiment.id] : null;
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-page text-ink">
+      <header className="border-b border-line px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-widest text-accent">{dict.header.kicker}</div>
+            <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{dict.header.title}</h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={sound.toggle}
+              aria-pressed={sound.on}
+              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-sm text-ink-2 hover:text-ink"
+            >
+              {sound.on ? <Volume2 className="h-4 w-4 text-accent" aria-hidden /> : <VolumeX className="h-4 w-4" aria-hidden />}
+              <span className="sr-only sm:not-sr-only">{sound.on ? dict.header.soundOn : dict.header.soundOff}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowGuide((x) => !x)}
+              aria-expanded={showGuide}
+              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-accent/40 bg-accent-soft px-3 text-sm font-semibold text-accent-ink"
+            >
+              <Info className="h-4 w-4" aria-hidden />
+              {showGuide ? dict.header.guideClose : dict.header.guideOpen}
+            </button>
+            <ThemeSwitch dict={dict} />
+            <LanguageSwitch lang={lang} dict={dict} />
+          </div>
+        </div>
+      </header>
+
+      {showGuide && (
+        <section className="border-b border-line bg-surface px-4 py-5 sm:px-6">
+          <div className="mx-auto max-w-[1600px]">
+            <h2 className="text-base font-bold text-ink">{dict.guide.heading}</h2>
+            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-2">{dict.guide.intro}</p>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {[...AXIS_KEYS, ...CONTEXT_KEYS].map((key) => {
+                const ax = dict.axes[key];
+                return (
+                  <div key={key} className="rounded-xl border border-line bg-sunken p-3">
+                    <div className={`text-sm font-bold ${(CONTEXT_KEYS as Key[]).includes(key) ? 'text-warm' : 'text-accent'}`}>{ax.name}</div>
+                    <div className="mt-0.5 text-xs text-muted">{ax.question}</div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-2">{ax.picture}</p>
+                    <p className="mt-1.5 text-[11px] text-faint">
+                      {dict.guide.basisLabel}: {ax.basis}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
+              <div className="rounded-xl border border-line bg-sunken p-3">
+                <div className="text-sm font-bold text-ink">{dict.guide.sourcesHeading}</div>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-ink-2">
+                  {dict.guide.sources.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-xl border border-warm/40 bg-warm-soft p-3">
+                <div className="text-sm font-bold text-warm">{dict.guide.assumptionsHeading}</div>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-ink-2">
+                  {dict.guide.assumptions.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <main className="mx-auto grid max-w-[1600px] grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-12">
+        {/* KATALOG */}
+        <section className="order-3 flex flex-col rounded-2xl border border-line bg-surface p-4 lg:order-none lg:col-span-3">
+          <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-2">
+            <Layers className="h-4 w-4 text-accent" aria-hidden />
+            {fmt(dict.catalog.heading, { count: EMOTIONS.length })}
+          </h2>
+          <div role="tablist" className="mt-3 grid grid-cols-3 gap-1 rounded-xl border border-line bg-sunken p-1">
+            {([1, 2, 3] as const).map((layer) => (
+              <button
+                key={layer}
+                role="tab"
+                aria-selected={activeLayer === layer}
+                onClick={() => setActiveLayer(layer)}
+                className={`min-h-11 rounded-lg px-1.5 text-xs font-semibold leading-tight ${activeLayer === layer ? 'bg-accent-soft text-accent-ink' : 'text-muted hover:text-ink'}`}
+              >
+                {dict.layers[String(layer) as '1' | '2' | '3'].name}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-muted">{dict.layers[String(activeLayer) as '1' | '2' | '3'].note}</p>
+          <div className="mt-3 max-h-96 space-y-1.5 overflow-y-auto pr-1 lg:max-h-[1000px]">
+            {EMOTIONS.filter((em) => em.layer === activeLayer).map((em) => {
+              const active = selectedId === em.id;
+              const t = dict.emotions[em.id];
+              return (
+                <button
+                  key={em.id}
+                  onClick={() => selectEmotion(em)}
+                  aria-pressed={active}
+                  className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left ${
+                    active ? 'border-accent bg-accent-soft' : 'border-line bg-sunken hover:border-ink/30'
+                  }`}
+                >
+                  <span className="mt-1 h-3 w-3 shrink-0 rounded-full border border-ink/20" style={{ background: emotionColor(em.coords) }} />
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold leading-snug text-ink">{t.name}</span>
+                    <span className="block text-xs leading-snug text-muted">{t.tag}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* BILD */}
+        <section className="order-1 flex flex-col gap-4 lg:order-none lg:col-span-5">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-stage">
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3">
+              <div className="min-w-0">
+                <div className="text-[10px] uppercase tracking-wider text-slate-400">{dict.stage.nearest}</div>
+                <div className="flex items-center gap-2 text-base font-bold text-white">
+                  <span className="h-3 w-3 shrink-0 rounded-full border border-white/30" style={{ background: emotionColor(nearest.em.coords) }} />
+                  {nearestText.name}
+                </div>
+                <div className="text-[11px] text-slate-400">
+                  {fmt(dict.stage.similarity, { p: nearest.similarity, name: dict.emotions[second.em.id].name, p2: second.similarity })}
+                </div>
+              </div>
+              <div className="shrink-0 text-right">
+                <div className={`flex items-center justify-end gap-1 text-xs font-semibold ${tendency.tone}`}>
+                  <TendencyIcon className="h-4 w-4" aria-hidden />
+                  {tendency.text}
+                </div>
+                <div className="mt-0.5 text-[11px] text-slate-300">
+                  {fmt(dict.stage.intensity, { level: dict.stage.intensityLevels[intensityLevel(model.intensity)] })}
+                </div>
+              </div>
+            </div>
+            <canvas
+              ref={canvasRef}
+              className="block h-[400px] w-full sm:h-[560px]"
+              role="img"
+              aria-label={fmt(dict.stage.canvasLabel, { name: nearestText.name })}
+            />
+            {experiment && expTexts ? (
+              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 to-transparent p-3">
+                <div className="text-xs font-bold text-cyan-200">{expTexts.steps[expStepIndex].title}</div>
+                <div className="mt-0.5 text-sm leading-snug text-slate-100">{expTexts.steps[expStepIndex].text}</div>
+                <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
+                  <div className="h-full bg-cyan-400" style={{ width: `${expProgress * 100}%` }} />
+                </div>
+              </div>
+            ) : (
+              showIntro && (
+                <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 to-transparent p-4">
+                  <div className="text-base font-bold text-white">{dict.stage.introTitle}</div>
+                  <p className="mt-1 max-w-md text-sm leading-relaxed text-slate-200">{dict.stage.introText}</p>
+                </div>
+              )
+            )}
+          </div>
+
+          {/* ENERGIEHAUSHALT */}
+          <div className="rounded-2xl border border-line bg-surface p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-2">
+                <Zap className="h-4 w-4 text-good" aria-hidden />
+                {dict.budget.heading}
+              </h2>
+              {model.gain > 0.005 && (
+                <span className="flex items-center gap-1 text-xs font-semibold text-good">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden />
+                  {fmt(dict.budget.returns, { p: pct(model.gain) })}
+                </span>
+              )}
+            </div>
+            <div className="mt-3 flex h-4 gap-px overflow-hidden rounded-full bg-sunken">
+              {BUDGET_KEYS.map((key) => (
+                <div key={key} style={{ width: `${clamp(model[key]) * 100}%`, background: BUDGET_COLORS[key] }} />
+              ))}
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-5">
+              {BUDGET_KEYS.map((key) => (
+                <div key={key} className="text-xs leading-tight">
+                  <div className="flex items-center gap-1.5 font-semibold text-ink">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: BUDGET_COLORS[key] }} />
+                    {dict.budget.parts[key].label}
+                  </div>
+                  <div className="mt-0.5 font-mono tabular-nums text-ink">{pct(model[key])} %</div>
+                  <div className="text-faint">{fmt(dict.budget.inPicture, { picture: dict.budget.parts[key].picture })}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* BESCHREIBUNG */}
+          <div className="rounded-2xl border border-line bg-surface p-4">
+            <h3 className="flex flex-wrap items-center gap-2 text-base font-bold text-ink">
+              <Heart className="h-4 w-4 text-bad" aria-hidden />
+              {nearestText.name}
+              {nearest.em.layer === 3 && (
+                <span className="rounded-full border border-warm/50 bg-warm-soft px-2 py-0.5 text-[11px] font-semibold text-warm">{dict.details.speculative}</span>
+              )}
+            </h3>
+            <div className="mt-0.5 text-xs text-muted">{nearestText.tag}</div>
+            <dl className="mt-3 space-y-2.5 text-sm leading-relaxed">
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-faint">{dict.details.feeling}</dt>
+                <dd className="text-ink-2">{nearestText.feeling}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-faint">{dict.details.fn}</dt>
+                <dd className="text-ink-2">{nearestText.fn}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-faint">{dict.details.lever}</dt>
+                <dd className="text-ink-2">{nearestText.lever}</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        {/* REGLER */}
+        <section className="order-2 flex flex-col gap-4 lg:order-none lg:col-span-4">
+          <div className="rounded-2xl border border-line bg-surface p-4">
+            <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-2">
+              <Sliders className="h-4 w-4 text-accent" aria-hidden />
+              {dict.controls.heading}
+            </h2>
+            <div className="mt-1 divide-y divide-line">{visibleAxes.map((key) => renderSlider(key))}</div>
+            <button
+              type="button"
+              onClick={() => setShowAllAxes((x) => !x)}
+              aria-expanded={showAllAxes}
+              className="mt-2 min-h-11 w-full rounded-xl border border-line bg-sunken px-3 text-sm font-semibold text-accent-ink hover:border-accent"
+            >
+              {showAllAxes ? dict.controls.showCore : dict.controls.showAll}
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-warm/40 bg-surface p-4">
+            <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-warm">
+              <Users className="h-4 w-4" aria-hidden />
+              {dict.controls.contextHeading}
+            </h2>
+            <p className="mt-1 text-xs text-muted">{dict.controls.contextNote}</p>
+            <div className="mt-1 divide-y divide-line">{CONTEXT_KEYS.map((key) => renderSlider(key))}</div>
+          </div>
+
+          <div className="rounded-2xl border border-line bg-surface p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-2">
+                <Clock className="h-4 w-4 text-accent" aria-hidden />
+                {dict.lapse.heading}
+              </h2>
+              <button
+                type="button"
+                onClick={() => (lapse ? setLapse(false) : startLapse(null))}
+                className="flex min-h-11 items-center gap-1.5 rounded-xl border border-line bg-sunken px-3 text-sm text-ink hover:border-accent"
+              >
+                {lapse ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}
+                {lapse ? dict.lapse.stop : dict.lapse.run}
+              </button>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-muted">{dict.lapse.text}</p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {LAPSE_SCENARIOS.map((sc) => (
+                <button
+                  key={sc.id}
+                  type="button"
+                  onClick={() => startLapse(sc.coords)}
+                  className="min-h-11 rounded-xl border border-line bg-sunken px-3 text-xs text-ink hover:border-accent"
+                >
+                  {dict.lapse.scenarios[sc.id]}
+                </button>
+              ))}
+            </div>
+            <svg viewBox="0 0 300 60" className="mt-3 h-16 w-full rounded-lg border border-line bg-sunken" role="img" aria-label={dict.lapse.chartLabel}>
+              <line x1="0" y1="30" x2="300" y2="30" className="stroke-line" />
+              <path d={sparkPath('R')} fill="none" strokeWidth="1.5" className="stroke-warm" />
+              <path d={sparkPath('K')} fill="none" strokeWidth="1.8" className="stroke-good" />
+            </svg>
+            <div className="mt-1.5 flex flex-wrap gap-x-3 text-xs">
+              <span className="flex items-center gap-1 text-good">
+                <span className="inline-block h-0.5 w-3 bg-good" />
+                {dict.axes.K.name} {Math.round(coords.K)}
+              </span>
+              <span className="flex items-center gap-1 text-warm">
+                <span className="inline-block h-0.5 w-3 bg-warm" />
+                {dict.axes.R.name} {Math.round(coords.R)}
+              </span>
+            </div>
+            <div className={`mt-2 flex items-start gap-1.5 text-sm font-semibold ${verdict.tone}`}>
+              <VerdictIcon className="h-4 w-4 shrink-0" aria-hidden />
+              {verdict.text}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Verortung coords={coords} activeId={nearest.em.id} onSelect={selectEmotion} dict={dict} lang={lang} />
+
+      <section className="mx-auto max-w-[1600px] px-4 pb-10 sm:px-6">
+        <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
+          <Eye className="h-4 w-4 text-accent" aria-hidden />
+          {dict.experiments.heading}
+        </h2>
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {EXPERIMENTS.map((exp) => {
+            const t = dict.experiments.items[exp.id];
+            const active = experiment?.id === exp.id;
+            return (
+              <div key={exp.id} className={`rounded-2xl border bg-surface p-4 ${active ? 'border-accent' : 'border-line'}`}>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-accent">{t.axis}</div>
+                <h3 className="mt-0.5 text-sm font-bold text-ink">{t.title}</h3>
+                <ol className="mt-2 space-y-0.5 text-xs text-muted">
+                  {exp.steps.map((s, i) => (
+                    <li key={t.steps[i].title} className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: emotionColor(s.coords) }} />
+                      {t.steps[i].title}
+                    </li>
+                  ))}
+                </ol>
+                <button
+                  type="button"
+                  onClick={() => (active && expPlaying ? setExpPlaying(false) : active && expProgress < 1 ? setExpPlaying(true) : startExperiment(exp))}
+                  className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-line bg-sunken px-3 text-sm text-ink hover:border-accent"
+                >
+                  {active && expPlaying ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}
+                  {active && expPlaying ? dict.experiments.pause : active && expProgress < 1 ? dict.experiments.resume : dict.experiments.play}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

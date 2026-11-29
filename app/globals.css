@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+/* Dunkles Schema hängt am Attribut data-theme (gesetzt vor dem ersten Zeichnen, siehe themeScript.ts) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Farben nur über diese Tokens. Die Bühne (bg-stage) bleibt in beiden Schemata dunkel:
+   Die Szene ist ein leuchtendes Bild, ihre Lichter wären auf hellem Grund unsichtbar. */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-stage: #05070b;
+}
+
+:root {
+  color-scheme: light;
+  --page: #f6f7f9;
+  --surface: #ffffff;
+  --sunken: #eef1f5;
+  --line: rgb(15 23 42 / 0.12);
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #5b6577;
+  --faint: #7c8798;
+  --accent: #0e7490;
+  --accent-soft: rgb(8 145 178 / 0.12);
+  --accent-ink: #155e75;
+  --warm: #b45309;
+  --warm-soft: rgb(217 119 6 / 0.1);
+  --good: #047857;
+  --bad: #be123c;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #07090e;
+  --surface: #0f1522;
+  --sunken: #0a0f1a;
+  --line: rgb(255 255 255 / 0.1);
+  --ink: #f1f5f9;
+  --ink-2: #cbd5e1;
+  --muted: #94a3b8;
+  --faint: #7a8699;
+  --accent: #22d3ee;
+  --accent-soft: rgb(34 211 238 / 0.15);
+  --accent-ink: #a5f3fc;
+  --warm: #fcd34d;
+  --warm-soft: rgb(245 158 11 / 0.1);
+  --good: #34d399;
+  --bad: #fb7185;
+}
+
+html {
+  background: var(--page);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Schieberegler mit Fingergröße: 44 px hohe Trefferfläche, 26 px Griff.
+   Senkrecht wischen scrollt die Seite, waagrecht wischen bewegt den Regler. */
+.atlas-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0.125rem 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.atlas-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+.atlas-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.atlas-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.atlas-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.atlas-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import { EMOTIONS } from '@/model/emotions';
+import { LAPSE_SCENARIOS } from '@/model/experiments';
+import { AXIS_KEYS, RANGE, coordsOf, derive, lapseStep, withContext, type Coords } from '@/model/model';
+import { feelingHue } from '@/model/color';
+import { de } from '@/i18n/de';
+import { en } from '@/i18n/en';
+
+const byId = (id: string) => EMOTIONS.find((em) => em.id === id)!;
+const run = (start: Coords, seconds: number) => {
+  let c = start;
+  for (let i = 0; i < seconds * 10; i++) c = lapseStep(c, 0.25).next;
+  return c;
+};
+
+describe('Daten', () => {
+  it('hat 42 Gefühle mit gültigen Koordinaten', () => {
+    expect(EMOTIONS).toHaveLength(42);
+    for (const em of EMOTIONS) {
+      for (const key of AXIS_KEYS) {
+        expect(em.coords[key]).toBeGreaterThanOrEqual(RANGE[key].min);
+        expect(em.coords[key]).toBeLessThanOrEqual(RANGE[key].max);
+      }
+    }
+  });
+
+  it('hat für jedes Gefühl deutsche und englische Texte', () => {
+    for (const em of EMOTIONS) {
+      for (const dict of [de, en]) {
+        const t = dict.emotions[em.id];
+        expect(t, `${em.id}`).toBeDefined();
+        for (const field of ['name', 'tag', 'feeling', 'fn', 'lever'] as const) expect(t[field].length).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe('Modell', () => {
+  it('Energiehaushalt summiert sich zu 1', () => {
+    for (const em of EMOTIONS) {
+      const m = derive(coordsOf(em));
+      expect(m.shell + m.fog + m.fight + m.leak + m.avail).toBeCloseTo(1, 6);
+    }
+  });
+
+  it('Intensität: Trauer stärker als Apathie, Panik am stärksten', () => {
+    const i = (id: string) => derive(coordsOf(byId(id))).intensity;
+    expect(i('trauer')).toBeGreaterThan(i('apathie'));
+    expect(i('panik')).toBeGreaterThan(i('wut'));
+    expect(i('wut')).toBeGreaterThan(i('gelassenheit'));
+  });
+
+  it('Farbe: Mut und Wut haben verschiedene Farbtöne, Wut ist rot, Trauer blau', () => {
+    const hue = (id: string) => derive(coordsOf(byId(id))).hue;
+    expect(Math.abs(hue('mut') - hue('wut'))).toBeGreaterThan(25);
+    expect(hue('wut')).toBeLessThan(40);
+    expect(hue('trauer')).toBeGreaterThan(240);
+    expect(hue('trauer')).toBeLessThan(290);
+    expect(feelingHue(1, 0.5)).toBeCloseTo(100, 0);
+  });
+
+  it('wenig Reserve dämpft die Aktivierung', () => {
+    const full = derive(withContext({ ...byId('wut').coords, K: 100 }));
+    const empty = derive(withContext({ ...byId('wut').coords, K: 0 }));
+    expect(empty.e).toBeLessThan(full.e * 0.5);
+  });
+});
+
+describe('Zeitraffer', () => {
+  const scenario = (id: string) => LAPSE_SCENARIOS.find((s) => s.id === id)!.coords;
+
+  it('Vorleistung mit voller Reserve öffnet das Umfeld und füllt die Reserve', () => {
+    const end = run(scenario('voll'), 24);
+    expect(end.R).toBeGreaterThan(80);
+    expect(end.K).toBeGreaterThan(90);
+  });
+
+  it('Vorleistung mit halber Reserve brennt aus', () => {
+    const end = run(scenario('halb'), 24);
+    expect(end.K).toBeLessThan(10);
+    expect(end.R).toBeLessThan(50);
+  });
+
+  it('Wut verschließt ein offenes Umfeld', () => {
+    const end = run(scenario('wut'), 24);
+    expect(end.R).toBeLessThan(10);
+  });
+});
