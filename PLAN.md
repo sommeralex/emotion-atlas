@@ -19,14 +19,9 @@ Stand: 30.11.2026, nachts.
 - Noch offen dabei: die Überarbeitung der Scroll-Story auf die **4 Akte** (Start wirklich bei 0 im Nichts/Schwarz, Sprungnavigation zu Akten/Kapiteln, explizite Erklärung von Konsolidierung/Synthese durch die KI, eigenes Kapitel zu kompatiblen vs. destruktiven Gefühlen), die überarbeiteten Texte in `dict.story` und `dict.guide.assumptions` sowie der Quellenausbau (Psychologie, Philosophie, Dalai Lama).
 - Vor dem Weiterbauen: `npm run test` und `npm run build` laufen lassen und den vorhandenen Draft committen; danach die Ergänzungen umsetzen.
 
-**Beschlossen, noch nicht gebaut** (in dieser Reihenfolge, siehe „Reihenfolge“)
-1. Scroll-Story fertigstellen (siehe oben).
-2. Vollansicht der Bühne mit Panels zum Ein- und Ausblenden (Abschnitt „Vollansicht“).
-3. Szene vom Zeichnen trennen: Voraussetzung für SVG-Vorschaubilder und für 3D.
-4. Neues Klangmodell mit sieben Stimmen und Hörtest (Abschnitt „Klangmodell“).
-5. 3D als Zusatz: zuerst der „Raum der Gefühle“, dann die Super-KI-Szene (Abschnitt „3D“).
+**Seit dem Entwurf gebaut (30.11.2026):** Gewöhnung und körperabhängige Reserve im Modell, Bildsprache „eine Achse, ein Element“ mit Test, Lesehilfe neu.
 
-**Nächster konkreter Schritt:** ~~den angefangenen Stand der Scroll-Story prüfen und committen~~ (erledigt 30.11.2026: 35 Tests, Build, Browserprüfung DE/EN × hell/dunkel × 390/768/1024/1280/1440, Tastatur, reduzierte Bewegung). Gewöhnung, körperabhängige Reserve und die Bildsprache „eine Achse, ein Element“ sind gebaut. Als Nächstes die 4-Akt-Überarbeitung der Scroll-Story. Die unabhängige Regelprüfung durch einen separaten Agenten steht noch aus (am Nutzungslimit abgebrochen).
+**Was als Nächstes kommt:** Abschnitt „Reihenfolge“. Er ist am 30.11.2026 priorisiert worden und wird Schritt für Schritt abgearbeitet; erledigte Schritte werden dort durchgestrichen. **Nächster Schritt: 1 (Absichern).**
 
 ## Wozu die Seite da ist
 
@@ -412,34 +407,60 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 | Klangmodell (`sound.ts`), 3D-Zuordnungen | Fable 5.2, high |
 | Vollansicht, Web-Audio-Anbindung, 3D-Gerüst | Sonnet 5.5 |
 
-## Reihenfolge
+## Reihenfolge (priorisiert am 30.11.2026)
 
-1. ~~Git, Next.js-Projekt~~ (erledigt 30.11.2026); Veröffentlichung auf Vercel steht aus.
-2. ~~Kern herauslösen (Modell, Szene, Canvas)~~ mit Tests (erledigt); SVG-Ausgabe der Szene für Vorschaubilder steht aus. Dafür zuerst die Szene vom Zeichnen trennen (Beschreibung → Canvas, SVG, später 3D).
-3. Texte neu schreiben (Ton, fünf Felder), Glossar, Sprachdateien Deutsch und Englisch.
-4. Seiten: Atlas mit Verortung (erledigt), Start als Scroll-Story (Modell angefangen, nicht committet), Emotionen, Modell.
-5. Die noch fehlenden Visualisierungen und das Klangmodell, in dieser Reihenfolge:
-   1. Vollansicht der Bühne mit Katalog und Reglern zum Ein- und Ausblenden.
-   2. Szene vom Zeichnen trennen (falls nicht schon bei Schritt 2 erledigt).
-   3. Klangmodell: `sound.ts` mit Tests, sieben Stimmen, danach Abstimmung mit Menschen und Hörtest.
-   4. 3D: Raum der Gefühle, dann Super-KI-Szene, zuletzt die Szene selbst.
-   5. Übrige Ansichten: Glyphe, Kipppunkt-Karte, Energiefluss, Röntgenblick.
-6. Teilen: Einbettung, Vorschaubilder, Video, Baukasten, Statistik.
-7. Prüfung: Handy, Tablet, Desktop, Tastatur, reduzierte Bewegung, Ladezeit.
-8. Danach: die vier Einstiege, die Wörter des Gefühlsrads.
+**Nach welchen Regeln priorisiert ist**
+1. Richtig vor neu: Eine falsche oder unehrliche Aussage auf der Seite wiegt schwerer als eine fehlende Funktion.
+2. Fertigmachen, was angefangen ist (die Scroll-Story), bevor eine neue Front aufgeht.
+3. Ein Fundament dann bauen, wenn die nächsten Schritte es brauchen (Szene vom Zeichnen trennen vor Vorschaubildern, 3D und hellem Bühnenhintergrund).
+4. Was Menschen beitragen müssen (Freigaben, Anhören, Prüfen nach Gefühl), früh anstoßen, damit es parallel läuft.
+
+**Erledigt:** Git und Next.js-Projekt; Kern herausgelöst mit Tests; Atlas mit Verortung (sechs Ansichten); Scroll-Story als erster Entwurf (zehn Kapitel); Gewöhnung und körperabhängige Reserve; Bildsprache „eine Achse, ein Element“.
+
+| # | Schritt | Inhalt | Braucht | Größe | Wer |
+|---|---|---|---|---|---|
+| 1 | **Absichern** | Unabhängige Regelprüfung durch einen separaten Agenten (kalibriert mit eingebautem Fehler in einer Kopie) und die Befunde beheben. Dazu bekannte kleine Mängel: kurzes Aufblitzen des Farbschemas (asynchrones `theme.js`), Atlas-Kopfzeile auf dem Handy (vier Zeilen), Verortung: Symbole im Vergleich, überdeckte Beschriftungen in Rad und Karte. | – | S | KI |
+| 2 | **Story-Gerüst auf vier Akte** | Neue Kapitelfolge nach dem Abschnitt „Scroll-Story“, Start bei 0 (leere Bühne, Farbe nach Entscheidung E1), Sprungnavigation zu Akten und Kapiteln (immer erreichbar, Tastatur, 44 px), Anker und Tests anpassen. Vorhandene Kapitel ziehen nur um, neue Inhalte kommen in 3 und 4. | E1 | M | KI |
+| 3 | **Akt 2: Herleitung** | Kapitel „Wie hat man versucht, Gefühle zu ordnen?“ mit offener Erklärung der KI-Synthese; die dafür genannten Quellen am Original prüfen (nur Geprüftes oder als „zu prüfen“ Geführtes erscheint); Formulierung „leitet nicht her“ in `dict.guide.assumptions`, Kapitel 0 und `CLAUDE.md` angleichen. Gewöhnung im Kapitel „Obergrenze“ zeigen (Gegenreaktion im Zeitraffer). | 2 | M | KI |
+| 4 | **Kapitel „Kompatible und destruktive Gefühle“** | Zuerst ein Modell, in dem zwei Zustände aufeinander wirken (rational hergeleitet aus Geben, Abfluss und Öffnen/Schließen des Zeitraffers), mit Tests; dann Bild und Text. Größtes Stück der Story. | 2, 3 | L | KI |
+| 5 | **Story freigeben** | Texte der Kapitel zu Herleitung, Überraschung, Obergrenze, KI-Selbstauskunft und Zusammenarbeit lesen und freigeben; danach gilt die Story als fertig. | 3, 4 | S | Auftraggeber |
+| 6 | **Szene vom Zeichnen trennen** | Aus `sceneParams()` wird eine Beschreibung des Bildes (Formen, Farben), die Canvas und SVG gleichermaßen ausgeben; die Farbpalette wird ein Parameter (macht einen hellen Bühnenhintergrund möglich, falls E1 so entschieden wird). | – | M | KI |
+| 7 | **Teilen, Teil 1** | Vorschaubilder (Open Graph) je Kapitel und je Gefühl aus der SVG-Ausgabe; Reglerstand des Atlas in der Adresse; Einbettung per iframe mit Quellenangabe. Vorgezogen, weil die Verbreitung über LinkedIn an Vorschaubildern hängt und die Vollansicht die Adresse braucht. | 6 | M | KI |
+| 8 | **Vollansicht** | Bühne bildschirmfüllend mit Katalog und Reglern zum Ein- und Ausblenden (Abschnitt „Vollansicht“); ehrliche Benennung („liegt zwischen …“). | 7 | L | KI |
+| 9 | **Texte der Gefühle** | Die 42 Gefühle im abgestimmten Ton mit den fünf Feldern (Wie es sich anfühlt, Wozu es gut ist, Wann es hilft, Wann es kippt, Was hilft), Glossar; Deutsch und Englisch. | – | L | KI, Freigabe Auftraggeber |
+| 10 | **Modell-Seite** | Formeln, Annahmen, Setzungen, Quellen, Kritik und Vergleich mit anderen Modellen auf einer Seite. Vor der Veröffentlichung, weil das Ziel ein nachvollziehbares, rational ableitbares Modell ist. | 9 | M | KI |
+| 11 | **Veröffentlichungsreife** | Alle genannten Quellen am Original prüfen; Prüfung auf echten Geräten (Handy, Tablet; Maßstabsmodus mit 2220 Knoten; Ladezeit); Besucherstatistik ohne Cookies; Domain; dann Veröffentlichung auf Vercel, nur auf ausdrückliche Freigabe. | 5, 9, 10 | M | KI, Auftraggeber |
+| 12 | **Dialoge & Fragen** | Bereich `/[lang]/dialoge` mit strukturierten Dialogdaten, Suche und Filter; die gesammelten Dialoge übernehmen. | – | M | KI |
+| 13 | **Test „Passt das?“** | Selbst erlebte Situation einstellen, Vorschlag bewerten; macht die Frage prüfbar, ob die Achsen ein Gefühl einordnen. Braucht Speicherung (E3). | 11, E3 | M | KI |
+| 14 | **Klangmodell** | `sound.ts` mit Tests, sieben Stimmen, danach Abstimmung mit Menschen und Hörtest (Speicherung E3). | E3 | L | KI, Menschen |
+| 15 | **3D** | Raum der Gefühle, dann Super-KI-Szene, zuletzt die Szene selbst (Abschnitt „3D“). | 6 | L | KI |
+| 16 | **Weitere Ansichten und Einstiege** | Glyphe, Kipppunkt-Karte, Energiefluss, Röntgenblick, Sprache ↔ Zahlen, Seiten je Gefühl, drei Einstiegsfragen, vier Einstiege für Zielgruppen, Wörter des Gefühlsrads verorten. | 9 | L | KI |
+
+**Laufend, parallel zu allen Schritten (Auftraggeber):** Koordinaten nach Gefühl prüfen (vor allem Macht, Mut, Vertrauen, Einsamkeit; Prüfsteine Freude/Hyper-Resonanz, Agape/Syntropische Kohärenz, Wut/Hass; Ehrfurcht im halb verschlossenen Umfeld); die Bildsprache im Browser ansehen und sagen, wo ein Bild sich falsch anfühlt.
 
 ## Offen
 
-- Domain.
+### Entscheidungen des Auftraggebers (mit Empfehlung)
+
+- **E1 Bühne im Hell-Modus:** dunkel lassen (Empfehlung) oder weiß? Empfehlung dunkel: Die Szene ist ein leuchtendes Bild; Kern, Strom und offene Knoten sind Licht auf Dunkel. Auf Weiß braucht jedes Element eine zweite Palette, und Leuchten wird zu Schatten; das verdoppelt Arbeit und Prüfung. Wenn weiß gewünscht ist, dann erst nach Schritt 6 (Palette als Parameter). Betrifft Schritt 2 (leere Bühne beim Start), die Vollansicht und `CLAUDE.md`.
+- **E2 Veröffentlichung:** erst nach Schritt 11 (Empfehlung), weil der Plan vorsieht, jede Quelle vorher am Original zu prüfen.
+- **E3 Speicherung** für „Passt das?“ und Hörtest: ja, anonym und minimal (Empfehlung), über eine Datenbank aus dem Vercel Marketplace; nein hieße, beide Tests nur lokal ohne Auswertung.
+- **E4 Domain.**
+
+### Von der KI entschieden (30.11.2026)
+
+- Kapitel „Wer gehört zum Wir?“: Die ehrliche Fassung bleibt („die Weite allein reicht im Modell nicht“). Die Koordinaten von Fanatismus oder Agape werden nicht angepasst, damit eine Erzählung stimmt; das wäre zirkulär. Ein Test sichert die Aussage ab.
+- Die frühere „Bewegungs-Choreografie“ ist durch „eine Achse, ein Element“ in Teilen ersetzt; die Sichtprüfung im Browser ist jetzt Teil der laufenden Aufgabe des Auftraggebers (siehe „Reihenfolge“).
+
+### Notizen zu einzelnen Schritten
+
 - Koordinaten der Gefühle nach Gefühl prüfen, vor allem die neuen Werte für Macht sowie Mut, Vertrauen, Einsamkeit.
 - Ehrfurcht verliert im Modell Energie in halb verschlossenem Umfeld; bei Ehrfurcht vor der Natur passt das vermutlich nicht.
 - Engste Paare als Prüfsteine: Freude/Hyper-Resonanz (0,24), Agape/Syntropische Kohärenz (0,26), Wut/Hass (0,31).
-- Speicherung für den Test „Passt das?“ und den Hörtest: ja oder nein.
 - Alle Texte im neuen Ton schreiben (bisher nur als Muster abgestimmt).
 - Scroll-Story: Antworten in den Kapiteln zu Überraschung, Obergrenze, KI-Selbstauskunft und Zusammenarbeit freigeben (Kapitel zur KI ist Selbstauskunft in der ersten Person).
 - Scroll-Story: Umbau von `src/model/story.ts`, `src/components/Story.tsx`, `src/i18n/*` und `tests/story.test.ts` auf die 4 Akte: Start wirklich bei 0 (leere Bühne im jeweiligen Farbschema / `void`), Sprungnavigation zu Akten & Kapiteln, explizites Herleitungs-/Synthese-Kapitel, eigenes Kapitel zu kompatiblen vs. destruktiven Gefühlen für konstruktive Zusammenarbeit.
 - Formulierung „Der Atlas leitet Gefühle nicht her“ in `dict.guide.assumptions`, `dict.story.chapters[0].more` und `CLAUDE.md` auf die überarbeitete Fassung (Konsolidierung & KI-Synthese vs. gesetzte Koordinaten/Gewichte) angleichen.
-- Scroll-Story: Kapitel „Wer gehört zum Wir?“ (bisher Kap. 8) inhaltlich entscheiden. Bleibt die Aussage „die Weite allein reicht nicht“ so stehen, oder sollen die Koordinaten von Fanatismus/Agape überdacht werden?
 - Scroll-Story: Fontaine u. a. 2007 sowie die neu ergänzten psychologischen und philosophischen Quellen (u. a. Dalai Lama / Ekman *Atlas of Emotions*, Spinoza, Stoa, Aristoteles, Plutchik, Barrett, Damasio, Friston, Nussbaum) vor Veröffentlichung am Original prüfen.
 - Scroll-Story: Maßstabsmodus (2220 Knoten mit Fäden) auf einem echten älteren Handy auf Flüssigkeit prüfen; getestet nur im Desktop-Chromium.
 - Atlas auf dem Handy: Die Kopfzeile bricht mit der neuen Navigation auf vier Zeilen um; kompakter machen (z. B. Klang und Lesehilfe in eine Zeile).
@@ -450,6 +471,5 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 - Farbschema auf der Bühne: Hell-Modus mit weißem Hintergrund (`#ffffff`) in `app/globals.css`, `src/model/scene.ts`, `src/components/Story.tsx`, `src/components/Atlas.tsx` und `CLAUDE.md` umsetzen; Kontrast und Lesbarkeit von Kern, weißen/cremefarbenen offenen Knoten, Nebel, Asche, Reserve-Ring und Canvas-Beschriftungen auf Weiß prüfen.
 - Verortung → Vergleich (`src/components/Verortung.tsx`, `CompareView`): Das jeweilige Kreis-Symbol (ausgefüllt in Gefühlsfarbe vs. Ring) direkt am bzw. im zugehörigen Dropdown-Label („Erstes Gefühl“ / „Zweites Gefühl“) und in der Beschriftung der Einzelachsen anzeigen, statt nur als Legende ganz unten – damit auf einen Blick klar ist, welcher Kreis zu welchem Dropdown gehört.
 - Verortung → Rad & Karte (`src/components/Verortung.tsx`, `placeLabels`, `WheelView`, `MapView`): Beim Anklicken eines Punkts in dichten Gruppen (z. B. *Furcht*) überdecken Nachbarpunkte und der Auswahlring derzeit den Text. Alle Beschriftungen (vor allem das ausgewählte Gefühl) künftig in einer eigenen obersten Ebene nach allen Punkten/Ringen zeichnen, mit deckendem Hintergrund-Halo/Badge (`surface`), sowie Ausweichpositionen ober-/unterhalb oder kurzer Hinweislinie vorsehen.
-- Bewegungs-Choreografie (`src/model/scene.ts`, `src/model/model.ts`, `dict.axes.*.picture`) und 2D-Verortung „Bilanz“ (`src/components/Verortung.tsx`): umgesetzt (30.11.2026); visuelle Endprüfung im laufenden Browser durch den Nutzer steht noch aus (ob Sog-/Abzugs-Stärke bei `M`, Momentum vs. Suchen bei `H`, Dissonanz bei `V` und `T`-Spur/Fächer in allen Extremwerten sich exakt „richtig“ anfühlen).
 - Eigenen Atlas-Bereich **Dialoge & Fragen** (`/[lang]/dialoge`, strukturierte Dialogdaten + Suche/Filter nach Themen und aktivem KI-Modell, DE/EN) aufbauen und die bereits geführten Schlüsseldialoge einpflegen.
 - Fullscreen-API auf dem iPhone: aktuellen Stand prüfen.
