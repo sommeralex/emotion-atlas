@@ -51,6 +51,8 @@ import {
   lapseStep,
   lerp,
   smooth,
+  withContext,
+  type AxisCoords,
   type Coords,
   type EmotionPoint,
   type Habit,
@@ -190,6 +192,17 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
     setSelectedId(em.id);
     setActiveLayer(em.layer);
     setCoords(coordsOf(em));
+  }, []);
+
+  // Ein Wort aus der Verortung: das Bild auf seine Lage stellen (Kontext wie bei einem neu gewählten Gefühl)
+  const placeWord = useCallback((c: AxisCoords) => {
+    setExpPlaying(false);
+    setExperiment(null);
+    setLapse(false);
+    resetHabit();
+    setShowIntro(false);
+    setSelectedId(null);
+    setCoords(withContext(c));
   }, []);
 
   const changeAxis = (key: Key, value: string) => {
@@ -774,7 +787,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
 
             {/* VERORTUNG */}
             <div role="tabpanel" id={panelId('atlas', 'verortung')} aria-labelledby={tabId('atlas', 'verortung')} hidden={tab !== 'verortung'}>
-              <Verortung coords={feltCoords} activeId={nearest.em.id} onSelect={selectEmotion} dict={dict} lang={lang} />
+              <Verortung coords={feltCoords} activeId={nearest.em.id} onSelect={selectEmotion} onPlace={placeWord} dict={dict} lang={lang} />
             </div>
 
             {/* BILD LESEN: Gefühl, Haushalt, Legende */}

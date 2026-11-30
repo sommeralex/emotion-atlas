@@ -4,6 +4,7 @@ import type { SurpriseKind } from '@/model/surprise';
 import type { SceneElement } from '@/model/scene';
 import type { LegendGroup } from '@/model/legend';
 import type { Bearer } from '@/model/bearer';
+import type { WheelFamily, WordId, WordKind } from '@/model/words';
 
 export interface EmotionText {
   name: string;
@@ -159,7 +160,7 @@ export interface Dictionary {
   experiments: { heading: string; play: string; pause: string; resume: string; items: Record<string, ExperimentText> };
   locate: {
     heading: string;
-    tabs: Record<'profil' | 'rad' | 'karte' | 'tabelle' | 'vergleich' | 'bilanz', { label: string; hint: string }>;
+    tabs: Record<'profil' | 'rad' | 'karte' | 'tabelle' | 'vergleich' | 'bilanz' | 'woerter', { label: string; hint: string }>;
     example: string;
     horizontal: string;
     vertical: string;
@@ -189,6 +190,8 @@ export interface Dictionary {
     nameValue: string;
     labeled: string;
     pair: string;
+    /** Begriff vor einem Wert: {label} */
+    term: string;
     levelValue: string;
     axisArrow: string;
   };
@@ -201,6 +204,61 @@ export interface Dictionary {
     status: { begrenzt: string; nicht: string };
     limits: Record<'B' | 'T' | 'C', string>;
     limited: string;
+  };
+  /** Wörter verorten (F4): Gefühlsrad und Wörter aus einzelnen Sprachen (src/model/words.ts) */
+  words: {
+    levelHeading: string;
+    levels: Record<'1' | '2' | '3' | '4', string>;
+    kindHeading: string;
+    /** Mehrzahl für die Schalter */
+    kinds: Record<WordKind, string>;
+    /** Einzahl für die Beschreibung eines Worts */
+    kindNames: Record<WordKind, string>;
+    /** {n} */
+    count: string;
+    /** {x}, {y} */
+    mapLabel: string;
+    listHeading: string;
+    /** wenn die Filter nichts übrig lassen */
+    empty: string;
+    selectedHint: string;
+    /** kurze Ansage für Screenreader: {name} */
+    placedLive: string;
+    placeLabel: string;
+    /** {family}, {ring} */
+    wheelPlace: string;
+    families: Record<WheelFamily, string>;
+    rings: [string, string, string];
+    languageLabel: string;
+    nearestLabel: string;
+    /** {name}, {d} */
+    nearestValue: string;
+    findings: {
+      heading: string;
+      caveat: string;
+      spreadHeading: string;
+      /** {w}, {u} */
+      spreadText: string;
+      /** {d} */
+      pairsHeading: string;
+      /** {a}, {b}, {d} */
+      pairItem: string;
+      denseHeading: string;
+      /** {u}, {g}, {r}, {n} */
+      denseText: string;
+      farHeading: string;
+      /** {word}, {name}, {d} */
+      farItem: string;
+      familiesHeading: string;
+      familiesText: string;
+      /** {family}, {w}, {b}, {c}, {n} */
+      familyItem: string;
+      gapsHeading: string;
+      /** {n} */
+      gapsText: string;
+    };
+    /** name: das Wort; gloss: bei Wörtern aus dem Rad die Entsprechung in der anderen Sprache, bei Wörtern aus einzelnen Sprachen die Sprache; note: ein Satz */
+    items: Record<WordId, { name: string; gloss: string; note: string }>;
   };
   /** Legende: jedes Element im Bild mit Bedeutung und Grundlage */
   legend: {

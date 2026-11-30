@@ -7,7 +7,7 @@
 //
 // Herkunft des Rads: deutsche Fassung unbekannter Herkunft (vom Auftraggeber geliefert).
 // Teilweise deckungsgleich mit dem informell verbreiteten Rad, das G. Roberts zugeschrieben
-// wird; Willcox 1982 hat andere Kerngefühle. Siehe PLAN.md, Abschnitt F4.
+// wird; Willcox 1982 hat andere Kerngefühle. Siehe PLAN.md, „Ergebnis F4“.
 //
 // Achsen: V unangenehm −100 … angenehm 100 · E leer 0 … Hochspannung 100 · M ausgeliefert 0 …
 // überlegen 100 · H sicher 0 … völlig ungewiss 100 · A nach innen (annehmen) −100 … nach außen
@@ -27,10 +27,10 @@ export const WORD_KINDS: WordKind[] = ['gefuehl', 'urteil', 'zustand'];
 export const WHEEL_FAMILIES: WheelFamily[] = ['freude', 'traurigkeit', 'angst', 'wut', 'ueberraschung', 'ekel'];
 
 export interface WordPoint {
-  id: string;
-  kind: WordKind;
+  readonly id: string;
+  readonly kind: WordKind;
   /** Platz im Gefühlsrad; mehrere, wenn das Rad dasselbe Wort an mehreren Stellen führt */
-  wheel?: Array<{ family: WheelFamily; ring: WheelRing }>;
+  readonly wheel?: ReadonlyArray<{ family: WheelFamily; ring: WheelRing }>;
   /** Wörter aus einzelnen Sprachen: Sprachcode (ISO 639) */
   lang?: string;
   /** Wenn das Wort dasselbe meint wie ein Gefühl im Katalog (gleiche Koordinaten, bewusst) */
@@ -44,9 +44,9 @@ const fromCatalog = (id: string): AxisCoords => {
   if (!em) throw new Error(`Katalog-Gefühl fehlt: ${id}`);
   return { ...em.coords };
 };
-const w = (family: WheelFamily, ring: WheelRing) => ({ family, ring });
+const w = (family: WheelFamily, ring: WheelRing): { family: WheelFamily; ring: WheelRing } => ({ family, ring });
 
-export const WORDS: WordPoint[] = [
+const WORD_DATA = [
   // ---------------------------------------------------------------- FREUDE
   // Kern und „freudig“ sind dasselbe Wort in zwei Formen; Lage wie Freude im Katalog.
   { id: 'freude', kind: 'gefuehl', wheel: [w('freude', 0), w('freude', 1)], catalog: 'freude', coords: fromCatalog('freude') },
@@ -235,7 +235,11 @@ export const WORDS: WordPoint[] = [
   { id: 'naches', kind: 'gefuehl', lang: 'yi', coords: c(85, 55, 55, 10, 0, -10, 60, 90) },
   // Stolz, eine Schwierigkeit gemeistert zu haben (Italienisch; Ekman, Atlas of Emotions)
   { id: 'fiero', kind: 'gefuehl', lang: 'it', coords: c(90, 90, 90, 20, 70, -20, 25, -80) }
-];
+] as const satisfies readonly WordPoint[];
+
+/** Alle ids als Typ: Die Wörterbücher müssen zu jedem Wort einen Text haben (src/i18n/types.ts) */
+export type WordId = (typeof WORD_DATA)[number]['id'];
+export const WORDS: ReadonlyArray<WordPoint & { readonly id: WordId }> = WORD_DATA;
 
 export const WORD_IDS = WORDS.map((x) => x.id);
 
@@ -250,8 +254,10 @@ export function wordLevel(word: WordPoint): WordLevel {
   return (Math.min(...word.wheel.map((p) => p.ring)) + 1) as WordLevel;
 }
 
-export function filterWords(level: WordLevel, kinds: readonly WordKind[] = WORD_KINDS, words: readonly WordPoint[] = WORDS): WordPoint[] {
-  return words.filter((x) => wordLevel(x) <= level && kinds.includes(x.kind));
+export type Word = (typeof WORDS)[number];
+
+export function filterWords(level: WordLevel, kinds: readonly WordKind[] = WORD_KINDS): Word[] {
+  return WORDS.filter((x) => wordLevel(x) <= level && kinds.includes(x.kind));
 }
 
 // -------------------------------------------------------------------- AUSWERTUNG
@@ -264,13 +270,13 @@ export const DENSITY_RADIUS = 0.2;
 const dist = (a: AxisCoords, b: AxisCoords) => axisDistance(a, b).dist;
 
 export interface WordPair {
-  a: string;
-  b: string;
+  a: WordId;
+  b: WordId;
   dist: number;
 }
 
 /** Paare unter einem Abstand, nach Abstand sortiert. Wörter mit derselben Katalog-Lage zählen nur, wenn sie verschiedene Katalog-Gefühle meinen. */
-export function closePairs(words: readonly WordPoint[] = WORDS, below = SAME_POINT): WordPair[] {
+export function closePairs(words: readonly Word[] = WORDS, below = SAME_POINT): WordPair[] {
   const out: WordPair[] = [];
   for (let i = 0; i < words.length; i++) {
     for (let j = i + 1; j < words.length; j++) {
@@ -353,4 +359,70 @@ export function familyCohesion(words: readonly WordPoint[] = WORDS) {
     const between = no ? so / no : 0;
     return { family, within, between, ratio: between ? within / between : 0 };
   });
+}
+
+/** Für jede Familie: wie viele ihrer Wörter den nächsten Nachbarn (unter den Wörtern des Rads) in einer anderen Familie haben */
+export function crossFamilyNeighbours(words: readonly WordPoint[] = WORDS) {
+  const wheel = words.filter((x) => x.wheel?.length);
+  const families = (x: WordPoint) => new Set(x.wheel!.map((p) => p.family));
+  return WHEEL_FAMILIES.map((family) => {
+    const inside = wheel.filter((x) => families(x).has(family));
+    const crossing = inside.filter((x) => {
+      let best: WordPoint | null = null;
+      let bestD = Infinity;
+      for (const y of wheel) {
+        if (y === x) continue;
+        const d = dist(x.coords, y.coords);
+        if (d < bestD) {
+          bestD = d;
+          best = y;
+        }
+      }
+      return best ? !families(best).has(family) : false;
+    });
+    return { family, words: inside.length, crossing: crossing.length };
+  });
+}
+
+/** Liegt ein Gitterpunkt in einer Ecke (jede Achse am Rand)? */
+export const isCorner = (p: AxisCoords) => AXIS_KEYS.every((key) => p[key] === RANGE[key].min || p[key] === RANGE[key].max);
+
+/** Mittlere Zahl der Nachbarn im Umkreis, getrennt nach Art des Worts */
+export function densityByKind(words: readonly WordPoint[] = WORDS, radius = DENSITY_RADIUS): Record<WordKind, number> {
+  const counts = new Map(density(words, radius).map((d) => [d.id, d.count]));
+  const out = {} as Record<WordKind, number>;
+  for (const kind of WORD_KINDS) {
+    const of = words.filter((x) => x.kind === kind);
+    out[kind] = of.length ? of.reduce((s, x) => s + (counts.get(x.id) ?? 0), 0) / of.length : 0;
+  }
+  return out;
+}
+
+/** Halton-Folge: gleichmäßig verteilte Vergleichspunkte im Würfel der acht Achsen, ohne Zufall */
+export function uniformPoints(count: number): AxisCoords[] {
+  const primes = [2, 3, 5, 7, 11, 13, 17, 19];
+  const halton = (i: number, base: number) => {
+    let f = 1;
+    let r = 0;
+    while (i > 0) {
+      f /= base;
+      r += f * (i % base);
+      i = Math.floor(i / base);
+    }
+    return r;
+  };
+  return Array.from({ length: count }, (_, i) => {
+    const p = {} as AxisCoords;
+    AXIS_KEYS.forEach((key, j) => {
+      p[key] = RANGE[key].min + halton(i + 1, primes[j]) * (RANGE[key].max - RANGE[key].min);
+    });
+    return p;
+  });
+}
+
+/** Median des Abstands zum nächsten Nachbarn */
+export function medianNearest(points: readonly AxisCoords[]): number {
+  const nn = points.map((p, i) => Math.min(...points.filter((_, j) => j !== i).map((q) => dist(p, q))));
+  const sorted = [...nn].sort((x, y) => x - y);
+  return sorted[Math.floor(sorted.length / 2)] ?? 0;
 }

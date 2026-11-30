@@ -1,7 +1,7 @@
 'use client';
 
 // Verortung: wo ein Gefühl im Raum der acht Achsen liegt.
-// Sechs Ansichten derselben Daten: Profil, Rad, Karte, Tabelle, Vergleich, Bilanz.
+// Sieben Ansichten: Profil, Rad, Karte, Tabelle, Vergleich, Bilanz und Wörter (F4).
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Compass } from 'lucide-react';
@@ -18,10 +18,31 @@ import {
   derive,
   emotionColor,
   levelIndex,
+  type AxisCoords,
   type AxisKey,
   type Coords,
   type EmotionPoint
 } from '@/model/model';
+import {
+  DENSITY_RADIUS,
+  WORDS,
+  WORD_KINDS,
+  closePairs,
+  crossFamilyNeighbours,
+  densityByKind,
+  familyCohesion,
+  filterWords,
+  gaps,
+  isCorner,
+  medianNearest,
+  nearestCatalog,
+  uniformPoints,
+  wordLevel,
+  type WordId,
+  type WordKind,
+  type WordLevel,
+  type Word
+} from '@/model/words';
 import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
 import { Segmented } from './Segmented';
@@ -887,10 +908,359 @@ function BalanceView({ coords, activeId, onSelect, width, dict, lang }: ViewProp
   );
 }
 
-const TABS = ['profil', 'rad', 'karte', 'tabelle', 'vergleich', 'bilanz'] as const;
+// --- Wörter (F4) ------------------------------------------------------------
+// Gefühlsrad und Wörter aus einzelnen Sprachen. Detailstufe und Art filtern, die Karte zeigt
+// zwei Achsen, ein Tipp auf ein Wort stellt das Bild auf seine Lage. Form zeigt die Art:
+// Kreis = Gefühl, Quadrat = Urteil über andere, Raute = Zustand (in den Schaltern erklärt).
+const WORD_LEVEL_IDS = ['1', '2', '3', '4'] as const;
+type WordLevelId = (typeof WORD_LEVEL_IDS)[number];
+const WORD_COLORS: Record<string, string> = Object.fromEntries(WORDS.map((w) => [w.id, emotionColor(w.coords)]));
+/** Schwelle der Liste „sehr nahe Paare“ (drei Viertel eines deutlichen Unterschieds auf einer Achse) */
+const NEAR_PAIR = 0.15;
+/** Das Bild steht auf dem Wort, solange die empfundene Lage praktisch gleich ist */
+const ON_WORD = 0.02;
+
+function WordMark({ kind, color, x, y, r, active }: { kind: WordKind; color: string; x: number; y: number; r: number; active: boolean }) {
+  const common = { fill: color, strokeWidth: active ? 2 : 0.75, className: active ? 'stroke-ink' : 'stroke-ink/30' };
+  const s = active ? r + 1.5 : r;
+  if (kind === 'urteil') return <rect x={x - s} y={y - s} width={2 * s} height={2 * s} rx={1} {...common} />;
+  if (kind === 'zustand') return <polygon points={`${x},${y - s * 1.3} ${x + s * 1.3},${y} ${x},${y + s * 1.3} ${x - s * 1.3},${y}`} {...common} />;
+  return <circle cx={x} cy={y} r={s} {...common} />;
+}
+
+const MarkIcon = ({ kind, color }: { kind: WordKind; color: string }) => (
+  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden className="shrink-0">
+    <WordMark kind={kind} color={color} x={6} y={6} r={3.5} active={false} />
+  </svg>
+);
+
+function WordsView({
+  coords,
+  width,
+  dict,
+  lang,
+  onPlace
+}: {
+  coords: Coords;
+  width: number;
+  dict: Dictionary;
+  lang: string;
+  onPlace: (coords: AxisCoords) => void;
+}) {
+  const [level, setLevel] = useState<WordLevelId>('2');
+  const [kinds, setKinds] = useState<WordKind[]>(WORD_KINDS);
+  const [xKey, setXKey] = useState<AxisKey>('V');
+  const [yKey, setYKey] = useState<AxisKey>('E');
+  const [selected, setSelected] = useState<WordId | null>(null);
+  const t = dict.words;
+  const num = (x: number, digits = 2) => x.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const visible = useMemo(() => filterWords(Number(level) as WordLevel, kinds), [level, kinds]);
+  const narrow = width < 620;
+  const r = narrow ? 4 : 5;
+  const pad = narrow ? 26 : 44;
+  const height = Math.round(clamp(width * 0.62, 300, 520));
+  const iw = Math.max(100, width - 2 * pad);
+  const ih = height - 2 * pad;
+  const pos = useMemo(() => {
+    const items = [...visible]
+      .sort((p, q) => p.coords[xKey] - q.coords[xKey] || p.coords[yKey] - q.coords[yKey] || p.id.localeCompare(q.id))
+      .map((w) => ({ id: w.id, x: pad + axisNorm(xKey, w.coords[xKey]) * iw, y: pad + (1 - axisNorm(yKey, w.coords[yKey])) * ih }));
+    return packDots(items, r, 2);
+  }, [visible, xKey, yKey, iw, ih, r, pad]);
+  const findings = useMemo(() => {
+    const far = WORDS.map((w) => ({ w, n: nearestCatalog(w) }))
+      .filter((x) => !x.w.catalog)
+      .sort((a, b) => b.n.dist - a.n.dist)
+      .slice(0, 5);
+    const crossing = new Map(crossFamilyNeighbours().map((c) => [c.family, c]));
+    return {
+      spread: { w: medianNearest(WORDS.map((w) => w.coords)), u: medianNearest(uniformPoints(WORDS.length)) },
+      pairs: closePairs(WORDS, NEAR_PAIR),
+      dense: densityByKind(),
+      judgements: WORDS.filter((w) => w.kind === 'urteil').length,
+      far,
+      families: familyCohesion().map((f) => ({ ...f, crossing: crossing.get(f.family)! })),
+      cornerGaps: gaps(WORDS, 5).filter((g) => isCorner(g.coords)).length
+    };
+  }, []);
+  if (width <= 0) return null;
+
+  const name = (id: WordId) => t.items[id].name;
+  const pick = (word: Word) => {
+    setSelected(word.id);
+    onPlace(word.coords);
+  };
+  // Eine Trefferschicht statt vieler 44-px-Flächen, die sich bei dichten Punkten überdecken würden:
+  // ein Tipp wählt das nächste sichtbare Wort im Umkreis von 22 px. Per Tastatur über die Liste.
+  const onMapClick = (ev: React.MouseEvent<SVGRectElement>) => {
+    const box = ev.currentTarget.ownerSVGElement?.getBoundingClientRect();
+    if (!box) return;
+    const px = ev.clientX - box.left;
+    const py = ev.clientY - box.top;
+    let best: { w: (typeof visible)[number]; d: number } | null = null;
+    for (const w of visible) {
+      const p = pos[w.id];
+      const d = Math.hypot(p.x - px, p.y - py);
+      if (d <= 22 && (!best || d < best.d)) best = { w, d };
+    }
+    if (best) pick(best.w);
+  };
+  // Gewählt und sichtbar; „das Bild zeigt“ nur, solange es wirklich auf dem Wort steht
+  const sel = visible.find((w) => w.id === selected);
+  const onWord = sel ? axisDistance(coords, sel.coords).dist < ON_WORD : false;
+  const listed = [...visible].sort((a, b) => wordLevel(a) - wordLevel(b) || name(a.id).localeCompare(name(b.id), lang));
+  const labelled = (visible.length <= 12 ? [...visible] : visible.filter((w) => w.id === selected)).sort(
+    (a, b) => Number(a.id === selected) - Number(b.id === selected)
+  );
+  const xAx = dict.axes[xKey];
+  const yAx = dict.axes[yKey];
+  const nowX = pad + axisNorm(xKey, coords[xKey]) * iw;
+  const nowY = pad + (1 - axisNorm(yKey, coords[yKey])) * ih;
+  const otherLang = lang === 'de' ? 'en' : 'de';
+  const term = (label: string) => fmt(dict.format.term, { label });
+
+  return (
+    <div className="space-y-4">
+      <div className="sr-only" aria-live="polite">
+        {sel && onWord ? fmt(t.placedLive, { name: name(sel.id) }) : ''}
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
+        <div>
+          <div id="words-level" className="mb-1 text-xs font-semibold text-ink-2">
+            {t.levelHeading}
+          </div>
+          <Segmented ids={WORD_LEVEL_IDS} current={level} onChange={setLevel} labelledBy="words-level" className="grid grid-cols-4 gap-1 rounded-xl border border-line bg-sunken p-1">
+            {(id) => t.levels[id]}
+          </Segmented>
+        </div>
+        <div>
+          <div id="words-kind" className="mb-1 text-xs font-semibold text-ink-2">
+            {t.kindHeading}
+          </div>
+          <div role="group" aria-labelledby="words-kind" className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-sunken p-1">
+            {WORD_KINDS.map((kind) => {
+              const on = kinds.includes(kind);
+              const last = on && kinds.length === 1;
+              return (
+                <button
+                  key={kind}
+                  type="button"
+                  aria-pressed={on}
+                  aria-disabled={last}
+                  onClick={() => {
+                    if (last) return; // die letzte Art bleibt, sonst bliebe nichts übrig
+                    setKinds((ks) => (on ? ks.filter((k) => k !== kind) : WORD_KINDS.filter((k) => k === kind || ks.includes(k))));
+                  }}
+                  className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 break-words rounded-lg px-1.5 text-xs font-semibold leading-tight hyphens-auto ${
+                    on ? 'bg-accent-soft text-accent-ink' : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  <MarkIcon kind={kind} color="currentColor" />
+                  <span className="min-w-0">{t.kinds[kind]}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div className="mb-2 flex flex-wrap items-center gap-3">
+          <AxisSelect value={xKey} onChange={setXKey} exclude={yKey} label={dict.locate.horizontal} dict={dict} />
+          <AxisSelect value={yKey} onChange={setYKey} exclude={xKey} label={dict.locate.vertical} dict={dict} />
+          <span className="text-xs text-muted">{fmt(t.count, { n: visible.length.toLocaleString(lang) })}</span>
+        </div>
+        {visible.length === 0 ? (
+          <p className="rounded-xl border border-line bg-sunken p-3 text-sm text-ink-2">{t.empty}</p>
+        ) : (
+          <svg width={width} height={height} role="img" aria-label={fmt(t.mapLabel, { x: xAx.name, y: yAx.name })}>
+            <rect x={pad} y={pad} width={iw} height={ih} rx="8" className="fill-sunken stroke-line" />
+            <line x1={pad + iw / 2} y1={pad} x2={pad + iw / 2} y2={pad + ih} className="stroke-line" />
+            <line x1={pad} y1={pad + ih / 2} x2={pad + iw} y2={pad + ih / 2} className="stroke-line" />
+            <text x={pad + iw / 2} y={height - 6} fontSize="11.5" textAnchor="middle" fontWeight="600" className="fill-ink-2">
+              {fmt(dict.format.axisArrow, { axis: xAx.name })}
+            </text>
+            <text x={12} y={pad + ih / 2} fontSize="11.5" textAnchor="middle" fontWeight="600" transform={`rotate(-90 12 ${pad + ih / 2})`} className="fill-ink-2">
+              {fmt(dict.format.axisArrow, { axis: yAx.name })}
+            </text>
+            <line x1={nowX} y1={pad} x2={nowX} y2={pad + ih} strokeDasharray="2 4" className="stroke-ink/25" />
+            <line x1={pad} y1={nowY} x2={pad + iw} y2={nowY} strokeDasharray="2 4" className="stroke-ink/25" />
+            {visible.map((w) => (
+              <WordMark key={w.id} kind={w.kind} color={WORD_COLORS[w.id]} x={pos[w.id].x} y={pos[w.id].y} r={r} active={w.id === selected} />
+            ))}
+            <circle cx={nowX} cy={nowY} r={r + 6} fill="none" className="stroke-ink" strokeWidth="1.5" pointerEvents="none" />
+            {labelled.map((w) => {
+              const p = pos[w.id];
+              const text = name(w.id);
+              // Breite grob geschätzt (10,5 px Schrift); passt der Text rechts nicht, steht er links
+              const estimate = text.length * 6;
+              const right = p.x + r + 5 + estimate <= width - 2 || p.x - r - 5 - estimate < 2;
+              const active = w.id === selected;
+              return (
+                <text
+                  key={w.id}
+                  x={p.x + (right ? r + 5 : -r - 5)}
+                  y={p.y + 3.5}
+                  fontSize="10.5"
+                  fontWeight={active ? 700 : 400}
+                  textAnchor={right ? 'start' : 'end'}
+                  paintOrder="stroke"
+                  strokeWidth={active ? 5 : 3}
+                  strokeLinejoin="round"
+                  pointerEvents="none"
+                  lang={w.lang}
+                  className={`stroke-surface ${active ? 'fill-ink' : 'fill-ink-2'}`}
+                >
+                  {text}
+                </text>
+              );
+            })}
+            <rect x={0} y={0} width={width} height={height} fill="transparent" className="cursor-pointer" onClick={onMapClick} />
+          </svg>
+        )}
+      </div>
+
+      {sel && (
+        <div className="rounded-xl border border-accent/40 bg-accent-soft p-3">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <span className="text-base font-bold text-ink" lang={sel.lang}>
+              {name(sel.id)}
+            </span>
+            {!sel.lang && (
+              <span className="text-sm text-ink-2" lang={otherLang}>
+                {t.items[sel.id].gloss}
+              </span>
+            )}
+          </div>
+          <div className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-accent-ink">
+            <MarkIcon kind={sel.kind} color={WORD_COLORS[sel.id]} />
+            {t.kindNames[sel.kind]}
+          </div>
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{t.items[sel.id].note}</p>
+          <dl className="mt-2 space-y-1 text-xs text-ink-2">
+            <div className="flex flex-wrap gap-x-1">
+              <dt className="font-semibold">{term(sel.lang ? t.languageLabel : t.placeLabel)}</dt>
+              <dd>
+                {sel.wheel?.length
+                  ? sel.wheel
+                      .map((p) => fmt(t.wheelPlace, { family: t.families[p.family], ring: t.rings[p.ring] }))
+                      .reduce((a, b) => fmt(dict.format.pair, { a, b }))
+                  : t.items[sel.id].gloss}
+              </dd>
+            </div>
+            <div className="flex flex-wrap gap-x-1">
+              <dt className="font-semibold">{term(t.nearestLabel)}</dt>
+              <dd>
+                {(() => {
+                  const n = nearestCatalog(sel);
+                  return fmt(t.nearestValue, { name: dict.emotions[n.id].name, d: num(n.dist) });
+                })()}
+              </dd>
+            </div>
+          </dl>
+          {onWord && <p className="mt-2 text-xs text-muted">{t.selectedHint}</p>}
+        </div>
+      )}
+
+      {visible.length > 0 && (
+        <div>
+          <h3 className="text-xs font-semibold text-ink-2">{t.listHeading}</h3>
+          <ul className="mt-2 flex flex-wrap gap-1.5">
+            {listed.map((w) => (
+              <li key={w.id}>
+                <button
+                  type="button"
+                  aria-pressed={w.id === selected}
+                  onClick={() => pick(w)}
+                  className={`flex min-h-11 items-center gap-1.5 rounded-xl border px-3 text-xs ${
+                    w.id === selected ? 'border-accent bg-accent-soft text-ink' : 'border-line bg-sunken text-ink-2 hover:border-accent'
+                  }`}
+                >
+                  <MarkIcon kind={w.kind} color={WORD_COLORS[w.id]} />
+                  <span lang={w.lang}>{name(w.id)}</span>
+                  <span className="sr-only">{t.kindNames[w.kind]}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <details className="rounded-xl border border-line bg-sunken p-3">
+        <summary className="flex min-h-11 cursor-pointer items-center">
+          <h3 className="text-sm font-bold text-ink">{t.findings.heading}</h3>
+        </summary>
+        <div className="mt-2 space-y-3 text-sm leading-relaxed text-ink-2">
+          <p className="text-xs text-warm">{t.findings.caveat}</p>
+          <div>
+            <h4 className="font-semibold text-ink">{t.findings.spreadHeading}</h4>
+            <p>{fmt(t.findings.spreadText, { w: num(findings.spread.w), u: num(findings.spread.u) })}</p>
+          </div>
+          <div>
+            <h4 className="font-semibold text-ink">{fmt(t.findings.pairsHeading, { d: num(NEAR_PAIR) })}</h4>
+            <ul className="list-disc pl-5">
+              {findings.pairs.map((p) => (
+                <li key={`${p.a}-${p.b}`}>{fmt(t.findings.pairItem, { a: name(p.a), b: name(p.b), d: num(p.dist) })}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-ink">{t.findings.denseHeading}</h4>
+            <p>
+              {fmt(t.findings.denseText, {
+                u: num(findings.dense.urteil, 1),
+                g: num(findings.dense.gefuehl, 1),
+                r: num(DENSITY_RADIUS, 1),
+                n: findings.judgements.toLocaleString(lang)
+              })}
+            </p>
+          </div>
+          <div>
+            <h4 className="font-semibold text-ink">{t.findings.farHeading}</h4>
+            <ul className="list-disc pl-5">
+              {findings.far.map(({ w, n }) => (
+                <li key={w.id}>{fmt(t.findings.farItem, { word: name(w.id), name: dict.emotions[n.id].name, d: num(n.dist) })}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-ink">{t.findings.familiesHeading}</h4>
+            <p>{t.findings.familiesText}</p>
+            <ul className="mt-1 list-disc pl-5">
+              {findings.families.map((f) => (
+                <li key={f.family}>
+                  {fmt(t.findings.familyItem, {
+                    family: t.families[f.family],
+                    w: num(f.within),
+                    b: num(f.between),
+                    c: f.crossing.crossing.toLocaleString(lang),
+                    n: f.crossing.words.toLocaleString(lang)
+                  })}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-ink">{t.findings.gapsHeading}</h4>
+            <p>{fmt(t.findings.gapsText, { n: findings.cornerGaps.toLocaleString(lang) })}</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  );
+}
+
+const TABS = ['profil', 'rad', 'karte', 'tabelle', 'vergleich', 'bilanz', 'woerter'] as const;
 type Tab = (typeof TABS)[number];
 
-export function Verortung({ coords, activeId, onSelect, dict, lang }: Omit<ViewProps, 'width'> & { lang: string }) {
+export function Verortung({
+  coords,
+  activeId,
+  onSelect,
+  onPlace,
+  dict,
+  lang
+}: Omit<ViewProps, 'width'> & { lang: string; onPlace: (coords: AxisCoords) => void }) {
   const [tab, setTab] = useState<Tab>('profil');
   const [ref, width] = useWidth<HTMLDivElement>();
   return (
@@ -905,7 +1275,7 @@ export function Verortung({ coords, activeId, onSelect, dict, lang }: Omit<ViewP
           current={tab}
           onChange={setTab}
           labelledBy="locate-heading"
-          className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-sunken p-1 sm:grid-cols-6 lg:grid-cols-3 2xl:grid-cols-6"
+          className="grid grid-cols-4 gap-1 rounded-xl border border-line bg-sunken p-1 sm:grid-cols-7 lg:grid-cols-4 2xl:grid-cols-7"
         >
           {(id) => dict.locate.tabs[id].label}
         </Segmented>
@@ -918,6 +1288,7 @@ export function Verortung({ coords, activeId, onSelect, dict, lang }: Omit<ViewP
           {tab === 'karte' && <MapView coords={coords} activeId={activeId} onSelect={onSelect} width={width} dict={dict} />}
           {tab === 'tabelle' && <TableView activeId={activeId} onSelect={onSelect} dict={dict} />}
           {tab === 'vergleich' && <CompareView activeId={activeId} width={width} dict={dict} lang={lang} />}
+          {tab === 'woerter' && <WordsView coords={coords} width={width} dict={dict} lang={lang} onPlace={onPlace} />}
           {tab === 'bilanz' && (
             <BalanceView lang={lang} coords={coords} activeId={activeId} onSelect={onSelect} width={width} dict={dict} />
           )}

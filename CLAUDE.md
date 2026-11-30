@@ -4,7 +4,7 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 
 ## Aufbau
 
-- `src/model/`: reine Rechnung ohne React. `model.ts` (Achsen, Energiehaushalt, Zeitraffer), `color.ts`, `scene.ts` (Canvas-Szene, Optionen Körper und Maßstab), `emotions.ts` (Koordinaten), `experiments.ts`, `scale.ts` (Maßstabsmodus), `surprise.ts` (Kurve aus Kapitel 3), `story.ts` (Zielzustände der Scroll-Story).
+- `src/model/`: reine Rechnung ohne React. `model.ts` (Achsen, Energiehaushalt, Zeitraffer), `color.ts`, `scene.ts` (Canvas-Szene, Optionen Körper und Maßstab), `emotions.ts` (Koordinaten), `experiments.ts`, `scale.ts` (Maßstabsmodus), `surprise.ts` (Kurve aus Kapitel 3), `story.ts` (Zielzustände der Scroll-Story), `bearer.ts` (Träger und Kapazität), `possibility.ts` (Möglichkeitsfächer), `words.ts` (Wörter verortet; Koordinaten festgeschrieben, Prüfsumme in `tests/words.test.ts`).
 - `src/i18n/`: alle Texte. `types.ts` legt die Form fest, `de.ts` und `en.ts` füllen sie, `*-emotions.ts` enthalten die Gefühlstexte.
 - `src/components/`: Oberfläche (`Story.tsx` Startseite, `Atlas.tsx` Werkzeug). `app/[lang]/`: Startseite (Scroll-Story), `app/[lang]/atlas/`: Atlas. `proxy.ts`: leitet `/` nach Sprache des Browsers um.
 - `archiv/`: frühere Einzeldatei-Prototypen, nur zum Nachlesen; nicht bauen, nicht ändern.
