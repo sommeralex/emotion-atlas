@@ -7,7 +7,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, Link2, Pause, Play, RotateCcw } from 'lucide-react';
-import { ALL_KEYS, AXIS_KEYS, CONTEXT_KEYS, derive, emotionColor, lapseStep, levelIndex, type Coords, type Key } from '@/model/model';
+import {
+  ALL_KEYS,
+  AXIS_KEYS,
+  CONTEXT_KEYS,
+  HABIT_BASE,
+  derive,
+  emotionColor,
+  felt,
+  lapseStep,
+  levelIndex,
+  type Coords,
+  type Habit,
+  type Key
+} from '@/model/model';
 import { advancePhases, drawScene, newPhases } from '@/model/scene';
 import { scaleModel } from '@/model/scale';
 import { STORY, STORY_STEPS, LAPSE_TICK, axisPole, nearestEmotions } from '@/model/story';
@@ -20,6 +33,7 @@ type Pole = 'left' | 'right';
 interface LapseState {
   index: number;
   coords: Coords;
+  habit: Habit;
   running: boolean;
   elapsed: number;
 }
@@ -84,7 +98,7 @@ export function Story({ dict, lang, slugsByLocale }: { dict: Dictionary; lang: s
   // --- Zeitraffer: startet beim Erreichen des Schritts, außer bei reduzierter Bewegung ---
   useEffect(() => {
     const st = STORY_STEPS[active];
-    setLapse(st.lapseSeconds ? { index: active, coords: { ...st.coords }, running: !reduced, elapsed: 0 } : null);
+    setLapse(st.lapseSeconds ? { index: active, coords: { ...st.coords }, habit: { ...HABIT_BASE }, running: !reduced, elapsed: 0 } : null);
   }, [active, reduced]);
 
   const lapseRunning = lapse?.running ?? false;
@@ -95,7 +109,8 @@ export function Story({ dict, lang, slugsByLocale }: { dict: Dictionary; lang: s
         if (!prev) return prev;
         const total = STORY_STEPS[prev.index].lapseSeconds ?? 0;
         const elapsed = prev.elapsed + LAPSE_TICK;
-        return { ...prev, coords: lapseStep(prev.coords, LAPSE_TICK, { body: STORY_STEPS[prev.index].body }).next, elapsed, running: elapsed < total };
+        const r = lapseStep(prev.coords, LAPSE_TICK, { body: STORY_STEPS[prev.index].body, habit: prev.habit });
+        return { ...prev, coords: r.next, habit: r.habit ?? prev.habit, elapsed, running: elapsed < total };
       });
     }, 100);
     return () => window.clearInterval(id);
@@ -106,7 +121,7 @@ export function Story({ dict, lang, slugsByLocale }: { dict: Dictionary; lang: s
       if (!prev) return prev;
       const st = STORY_STEPS[prev.index];
       if (prev.running) return { ...prev, running: false };
-      if (prev.elapsed >= (st.lapseSeconds ?? 0)) return { index: prev.index, coords: { ...st.coords }, running: true, elapsed: 0 };
+      if (prev.elapsed >= (st.lapseSeconds ?? 0)) return { index: prev.index, coords: { ...st.coords }, habit: { ...HABIT_BASE }, running: true, elapsed: 0 };
       return { ...prev, running: true };
     });
   };
@@ -116,7 +131,8 @@ export function Story({ dict, lang, slugsByLocale }: { dict: Dictionary; lang: s
   const coords = useMemo<Coords>(() => {
     if (step.axis) return axisPole(step.axis, poles[active] ?? 'right');
     if (markerT !== null) return surpriseCoords(markerT);
-    if (lapse && lapse.index === active) return lapse.coords;
+    // Im Zeitraffer zeigt das Bild das Empfundene (mit Gewöhnung)
+    if (lapse && lapse.index === active) return felt(lapse.coords, lapse.habit);
     return step.coords;
   }, [step, active, poles, markerT, lapse]);
 
@@ -621,10 +637,16 @@ function StoryGuide({ dict }: { dict: Dictionary }) {
             />
           ))}
         </div>
+        <h3 className="mt-6 text-base font-bold text-ink">{dict.guide.rulesHeading}</h3>
+        <ol className="mt-1.5 max-w-3xl list-decimal space-y-1 pl-5 text-sm leading-relaxed text-ink-2">
+          {dict.guide.rules.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ol>
         <h3 className="mt-6 text-base font-bold text-ink">{g.bearerHeading}</h3>
         <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-2">{g.bearerNote}</p>
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[g.body, g.scale, g.curve].map((text) => (
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[g.body, g.scale, dict.guide.habit, g.curve].map((text) => (
             <GuideCard key={text.name} text={{ ...text, basis: `${dict.guide.basisLabel}: ${text.basis}` }} />
           ))}
         </div>

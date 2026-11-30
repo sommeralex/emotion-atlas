@@ -26,7 +26,7 @@ Stand: 30.11.2026, nachts.
 4. Neues Klangmodell mit sieben Stimmen und Hörtest (Abschnitt „Klangmodell“).
 5. 3D als Zusatz: zuerst der „Raum der Gefühle“, dann die Super-KI-Szene (Abschnitt „3D“).
 
-**Nächster konkreter Schritt:** ~~den angefangenen Stand der Scroll-Story prüfen und committen~~ (erledigt 30.11.2026: 35 Tests, Build, Browserprüfung DE/EN × hell/dunkel × 390/768/1024/1280/1440, Tastatur, reduzierte Bewegung). Gewöhnung und körperabhängige Reserve sind im Modell gebaut. Vor den 4-Akt-Ergänzungen kommt der Umbau der Bildsprache (Abschnitt „Bildsprache: eine Achse, ein Element – Vorschlag zur Entscheidung“), weil sie die Kapitel „Acht Fragen“ und „Wie sieht das als Bild aus?“ bestimmt. Die unabhängige Regelprüfung durch einen separaten Agenten steht noch aus (am Nutzungslimit abgebrochen).
+**Nächster konkreter Schritt:** ~~den angefangenen Stand der Scroll-Story prüfen und committen~~ (erledigt 30.11.2026: 35 Tests, Build, Browserprüfung DE/EN × hell/dunkel × 390/768/1024/1280/1440, Tastatur, reduzierte Bewegung). Gewöhnung, körperabhängige Reserve und die Bildsprache „eine Achse, ein Element“ sind gebaut. Als Nächstes die 4-Akt-Überarbeitung der Scroll-Story. Die unabhängige Regelprüfung durch einen separaten Agenten steht noch aus (am Nutzungslimit abgebrochen).
 
 ## Wozu die Seite da ist
 
@@ -237,7 +237,7 @@ Folgen daraus:
 - **Abgleich als Prüfung:** Fallen zwei Wörter, die Menschen klar unterscheiden, auf denselben Punkt, fehlt eine Achse.
 - **Transparenz der Synthese:** Die KI hat diese Linien konsolidiert und dort, wo Psychologie, Philosophie, Neurowissenschaft und Spieltheorie Lücken ließen, zu acht Achsen und zwei Kontexten synthetisiert. Was Synthese und Setzung ist, wird offen gekennzeichnet.
 
-## Bildsprache im Detail: Stimmige Bewegungs-Choreografie (freigegeben & umgesetzt am 30.11.2026)
+## Bildsprache im Detail: Stimmige Bewegungs-Choreografie (30.11.2026; teils ersetzt durch „eine Achse, ein Element“)
 
 Ziel: Alle Bewegungen in der Kreis-Darstellung (`src/model/scene.ts`) sollen ohne Widerspruch zusammenpassen und gemeinsam **eine** schlüssige Geschichte erzählen – so dass jede Regleränderung im Bild spürbar „richtig“ reagiert.
 
@@ -253,7 +253,7 @@ Ziel: Alle Bewegungen in der Kreis-Darstellung (`src/model/scene.ts`) sollen ohn
 | **Weite (`B`) & Abwehr (`S`)** | `S = 1 - b` in `model.ts` verhängt bei engem `B` auch für ruhiges, positives Alleinsein sofort hohe Abwehrkosten und Panzerplatten. | **Umgesetzt in `src/model/model.ts`:** Enge Grenze (`B` klein) panzert nur bei Unlust (`V < 0`) oder Ungewissheit (`H`) stark ab; ruhiges Alleinsein (*Gelassenheit* eng) verliert kaum Energie. |
 | **Verortung: Bilanz** | Bisher kein eigener Blick auf konstruktive Weite zusammen mit den Energiekosten (`net`). | **Umgesetzt in `Verortung.tsx` (6. Reiter `Bilanz`):** X = Wirkung für das Ganze (`B` & `V`), Y = Energiebilanz (`net`) mit Null-Linie und vier Quadranten. |
 
-## Bildsprache: eine Achse, ein Element – Vorschlag zur Entscheidung (30.11.2026)
+## Bildsprache: eine Achse, ein Element – beschlossen und gebaut am 30.11.2026
 
 Anlass: Der Auftraggeber möchte jede Achse isoliert im Bild erklären können, damit beim Verschieben eines Reglers klar ist, was sich bewegt, warum und wie; eventuell acht Elemente für acht Achsen. Dazu die Frage, ob eine Dimension fehlt (Dauer: wie lange man in einem Zustand verharrt; Energie, die sich über die Zeit erschöpft oder gesammelt werden muss).
 
@@ -276,7 +276,11 @@ Anlass: Der Auftraggeber möchte jede Achse isoliert im Bild erklären können, 
 2. *Haushalt (fünf Kosten, jeweils eine benannte Formel):* bestimmt, **wie viel** davon zu sehen ist: Abwehr = Dicke der Grenze, Ungewissheit = Dichte des Nebels, Kampf = Funken und Asche, Abfluss = Fäden zu Verschlossenen, Verfügbar = Größe des Kerns und Menge des Stroms. Die Balken unter dem Bild zeigen dieselben fünf Zahlen.
 3. *Kontext und Dynamik:* Umfeld = offene/verschlossene Knoten, Reserve = Ring, Körper und Maßstab (Story).
 
-Folgen, wenn beschlossen: Zacken (V·E·A), Gegenströmung (V), Puls-Stolpern (H) und Absinken (V·E) entfallen oder wandern in genau ein Element; der Kern zeigt nur noch „verfügbar“ (Macht nur noch über das Größenverhältnis); Zug und Entzug durch Macht brauchen eine Form, die nicht wie die Fäden der Weite aussieht. Die Lesehilfe beschreibt dann je Achse ein Element plus die Haushaltsformeln. Ein Test prüft, dass jede Achse allein (alle anderen neutral) nur ihr Element und die Haushaltsgrößen verändert.
+**Umgesetzt (30.11.2026):** `sceneParams()` in `scene.ts` ordnet alle Bildgrößen nach Elementen; das Zeichnen liest nur von dort. `tests/scene.test.ts` prüft für jede Achse an beiden Polen, dass sich nur ihr Element und der Haushalt ändern (Valenz und Energie zusätzlich der Farbton). Entfernt: Gegenströmung und Kontur-Reibung durch Valenz, Puls-Stolpern durch Ungewissheit, Zittern, Absinken (Valenz × Energie), Macht im Radius der Hülle, Verschiebung des Kerns durch die Zeitrichtung, Valenz in der Größe der Rückflüsse. Neu bzw. umgeordnet: Valenz hebt oder senkt den Kern (oben = gut); Zacken kommen aus dem Haushalt „Kampf“, skaliert mit der Energie; der Strahl zum Gegenüber hängt nur noch am Auslöser; Schweife zeigen die Richtung deutlicher. Gewöhnung hat kein eigenes Element: Atlas und Story zeichnen im Zeitraffer das Empfundene (`felt`), der Verlauf zeigt eine dritte Linie. Die Lesehilfe beschreibt je Achse ein Element und vier Regeln (`dict.guide.rules`, `dict.guide.habit`). Geprüft mit zwei Kontaktbögen (jede Achse an beiden Polen; zwölf Gefühle). Die ältere „Bewegungs-Choreografie“ ist damit in den genannten Punkten ersetzt.
+
+Bleibt offen: Richtung (einwärts/auswärts) ist nur in Bewegung unterscheidbar, nicht im Standbild; Macht ist bei mittlerer Energie zurückhaltend sichtbar.
+
+Ursprünglich genannte Folgen: Zacken (V·E·A), Gegenströmung (V), Puls-Stolpern (H) und Absinken (V·E) entfallen oder wandern in genau ein Element; der Kern zeigt nur noch „verfügbar“ (Macht nur noch über das Größenverhältnis); Zug und Entzug durch Macht brauchen eine Form, die nicht wie die Fäden der Weite aussieht. Die Lesehilfe beschreibt dann je Achse ein Element plus die Haushaltsformeln. Ein Test prüft, dass jede Achse allein (alle anderen neutral) nur ihr Element und die Haushaltsgrößen verändert.
 
 **Fehlt eine Dimension? Entschieden (30.11.2026): keine neunte Achse, sondern Dynamik. Im Modell gebaut (`model.ts`, Tests in `tests/habit.test.ts`).**
 

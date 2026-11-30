@@ -171,10 +171,11 @@ describe('Story', () => {
     expect(derive(closed).avail).toBeLessThan(derive(open).avail);
   });
 
-  it('Kapitel 5: Vorleistung mit voller Reserve öffnet das Umfeld, mit halber Reserve nicht', () => {
+  it('Kapitel 5: Vorleistung mit voller Reserve öffnet das Umfeld, mit halber Reserve nicht (mit Gewöhnung)', () => {
     const voll = runLapse(STORY[5].steps[2].coords, LAPSE_SECONDS);
-    expect(voll.R).toBeGreaterThan(90);
-    expect(voll.K).toBeGreaterThan(90);
+    expect(voll.minK).toBeLessThan(80);
+    expect(voll.K).toBeGreaterThan(voll.minK + 10);
+    expect(voll.R).toBeGreaterThan(60);
     const halb = runLapse(STORY[5].steps[3].coords, LAPSE_SECONDS);
     expect(halb.K).toBeLessThan(5);
     expect(halb.R).toBeLessThan(50);

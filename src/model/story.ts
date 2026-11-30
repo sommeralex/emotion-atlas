@@ -4,7 +4,7 @@
 
 import { EMOTIONS, emotionCoords as em } from './emotions';
 import { EXPERIMENTS, LAPSE_SCENARIOS } from './experiments';
-import { NEUTRAL, RANGE, axisDistance, lapseStep, type AxisKey, type Coords } from './model';
+import { HABIT_BASE, NEUTRAL, RANGE, axisDistance, felt, lapseStep, type AxisKey, type Coords, type Habit } from './model';
 import { KIND_T, surpriseCoords } from './surprise';
 
 export interface StoryStep {
@@ -136,9 +136,19 @@ export function nearestEmotions(coords: Coords) {
   return EMOTIONS.map((e) => ({ em: e, ...axisDistance(coords, e.coords) })).sort((a, b) => a.dist - b.dist);
 }
 
-/** Zeitraffer bis zum Ende rechnen (für Tests und für den Endstand bei reduzierter Bewegung) */
-export function runLapse(start: Coords, seconds: number, dt = LAPSE_TICK) {
+/**
+ * Zeitraffer mit dem vollständigen Modell: Reserve (nur mit Körper), Umfeld und Gewöhnung.
+ * Liefert die Lage, den Bezugspunkt der Gewöhnung und das Empfundene.
+ */
+export function runLapse(start: Coords, seconds: number, dt = LAPSE_TICK, body = 1) {
   let c = start;
-  for (let t = 0; t < seconds; t += dt) c = lapseStep(c, dt).next;
-  return c;
+  let habit: Habit = { ...HABIT_BASE };
+  let minK = c.K;
+  for (let t = 0; t < seconds; t += dt) {
+    const r = lapseStep(c, dt, { body, habit });
+    c = r.next;
+    habit = r.habit!;
+    minK = Math.min(minK, c.K);
+  }
+  return { ...c, habit, felt: felt(c, habit), minK };
 }

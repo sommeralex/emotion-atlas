@@ -39,14 +39,18 @@ import {
   RANGE,
   axisDistance,
   clamp,
+  HABIT_BASE,
   coordsOf,
   derive,
   emotionColor,
+  felt,
+  habituation,
   lapseStep,
   lerp,
   smooth,
   type Coords,
   type EmotionPoint,
+  type Habit,
   type Key
 } from '@/model/model';
 import { advancePhases, drawScene, newPhases } from '@/model/scene';
@@ -87,26 +91,39 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
   const [expPlaying, setExpPlaying] = useState(false);
 
   const [lapse, setLapse] = useState(false);
-  const [lapseHist, setLapseHist] = useState<Array<{ K: number; R: number }>>([]);
+  const [lapseHist, setLapseHist] = useState<Array<{ K: number; R: number; G: number }>>([]);
+  // Gewöhnung: Bezugspunkt, an den man sich im Zeitraffer gewöhnt. Neu gewählt = keine Gewöhnung.
+  const [habit, setHabit] = useState<Habit>(HABIT_BASE);
+  const habitRef = useRef<Habit>(HABIT_BASE);
+  const resetHabit = () => {
+    habitRef.current = { ...HABIT_BASE };
+    setHabit(habitRef.current);
+  };
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const targetRef = useRef<Coords>(coords);
   const smoothRef = useRef<Coords>({ ...coords });
+  // Das Bild zeigt das Empfundene: die eingestellte Lage im Vergleich zum Bezugspunkt der Gewöhnung
+  const feltCoords = useMemo(() => felt(coords, habit), [coords, habit]);
+  const drawRef = useRef<Coords>(feltCoords);
   const labelsRef = useRef({ self: dict.stage.canvasSelf, other: dict.stage.canvasOther });
 
   useEffect(() => {
     targetRef.current = coords;
   }, [coords]);
   useEffect(() => {
+    drawRef.current = feltCoords;
+  }, [feltCoords]);
+  useEffect(() => {
     labelsRef.current = { self: dict.stage.canvasSelf, other: dict.stage.canvasOther };
   }, [dict]);
 
-  const model = useMemo(() => derive(coords), [coords]);
+  const model = useMemo(() => derive(feltCoords), [feltCoords]);
   const sound = useSound(model);
 
   const ranked = useMemo(
-    () => EMOTIONS.map((em) => ({ em, ...axisDistance(coords, em.coords) })).sort((x, y) => x.dist - y.dist),
-    [coords]
+    () => EMOTIONS.map((em) => ({ em, ...axisDistance(feltCoords, em.coords) })).sort((x, y) => x.dist - y.dist),
+    [feltCoords]
   );
   const nearest = ranked[0];
   const second = ranked[1];
@@ -116,6 +133,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
     setExpPlaying(false);
     setExperiment(null);
     setLapse(false);
+    resetHabit();
     setShowIntro(false);
     setSelectedId(em.id);
     setActiveLayer(em.layer);
@@ -132,6 +150,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
   // --- Übergänge --------------------------------------------------------------
   const startExperiment = (exp: ExperimentDef) => {
     setLapse(false);
+    resetHabit();
     setShowIntro(false);
     setSelectedId(null);
     setExperiment(exp);
@@ -184,6 +203,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
     setExperiment(null);
     setShowIntro(false);
     if (scenario) {
+      resetHabit();
       setSelectedId(null);
       setCoords({ ...scenario });
       targetRef.current = { ...scenario };
@@ -195,15 +215,17 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
   useEffect(() => {
     if (!lapse) return undefined;
     const id = window.setInterval(() => {
-      const { next } = lapseStep(targetRef.current, 0.1 * LAPSE.speed);
+      const { next, habit: nextHabit } = lapseStep(targetRef.current, 0.1 * LAPSE.speed, { habit: habitRef.current });
       targetRef.current = next;
+      habitRef.current = nextHabit ?? habitRef.current;
       setCoords(next);
-      setLapseHist((hist) => [...hist.slice(-279), { K: next.K, R: next.R }]);
+      setHabit(habitRef.current);
+      setLapseHist((hist) => [...hist.slice(-279), { K: next.K, R: next.R, G: habituation(next, habitRef.current) * 100 }]);
     }, 100);
     return () => window.clearInterval(id);
   }, [lapse]);
 
-  const step = useMemo(() => lapseStep(coords, 1), [coords]);
+  const step = useMemo(() => lapseStep(coords, 1, { habit }), [coords, habit]);
   const verdict =
     step.dK > 0.004 && coords.K < 99.5
       ? { text: dict.lapse.up, Icon: TrendingUp, tone: 'text-good' }
@@ -249,7 +271,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       const sc = smoothRef.current;
-      const tc = targetRef.current;
+      const tc = drawRef.current;
       const k = 1 - Math.exp(-dt / 0.22);
       for (const key of ALL_KEYS) sc[key] += (tc[key] - sc[key]) * k;
       advancePhases(phases, derive(sc), dt, reduced);
@@ -298,7 +320,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
     );
   };
 
-  const sparkPath = (key: 'K' | 'R') =>
+  const sparkPath = (key: 'K' | 'R' | 'G') =>
     lapseHist.length < 2
       ? ''
       : lapseHist.map((p, i) => `${i === 0 ? 'M' : 'L'}${((i / 279) * 300).toFixed(1)},${(56 - (p[key] / 100) * 52).toFixed(1)}`).join(' ');
@@ -361,6 +383,24 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                   </div>
                 );
               })}
+            </div>
+            <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
+              <div className="rounded-xl border border-line bg-sunken p-3">
+                <div className="text-sm font-bold text-ink">{dict.guide.rulesHeading}</div>
+                <ol className="mt-1.5 list-decimal space-y-1 pl-4 text-xs leading-relaxed text-ink-2">
+                  {dict.guide.rules.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ol>
+              </div>
+              <div className="rounded-xl border border-line bg-sunken p-3">
+                <div className="text-sm font-bold text-warm">{dict.guide.habit.name}</div>
+                <div className="mt-0.5 text-xs text-muted">{dict.guide.habit.question}</div>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-2">{dict.guide.habit.picture}</p>
+                <p className="mt-1.5 text-[11px] text-faint">
+                  {dict.guide.basisLabel}: {dict.guide.habit.basis}
+                </p>
+              </div>
             </div>
             <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
               <div className="rounded-xl border border-line bg-sunken p-3">
@@ -596,6 +636,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
               <line x1="0" y1="30" x2="300" y2="30" className="stroke-line" />
               <path d={sparkPath('R')} fill="none" strokeWidth="1.5" className="stroke-warm" />
               <path d={sparkPath('K')} fill="none" strokeWidth="1.8" className="stroke-good" />
+              <path d={sparkPath('G')} fill="none" strokeWidth="1.5" strokeDasharray="3 3" className="stroke-accent" />
             </svg>
             <div className="mt-1.5 flex flex-wrap gap-x-3 text-xs">
               <span className="flex items-center gap-1 text-good">
@@ -606,6 +647,10 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                 <span className="inline-block h-0.5 w-3 bg-warm" />
                 {dict.axes.R.name} {Math.round(coords.R)}
               </span>
+              <span className="flex items-center gap-1 text-accent">
+                <span className="inline-block h-0.5 w-3 bg-accent" />
+                {dict.lapse.habit} {Math.round(habituation(coords, habit) * 100)} %
+              </span>
             </div>
             <div className={`mt-2 flex items-start gap-1.5 text-sm font-semibold ${verdict.tone}`}>
               <VerdictIcon className="h-4 w-4 shrink-0" aria-hidden />
@@ -615,7 +660,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
         </section>
       </main>
 
-      <Verortung coords={coords} activeId={nearest.em.id} onSelect={selectEmotion} dict={dict} lang={lang} />
+      <Verortung coords={feltCoords} activeId={nearest.em.id} onSelect={selectEmotion} dict={dict} lang={lang} />
 
       <section className="mx-auto max-w-[1600px] px-4 pb-10 sm:px-6">
         <h2 className="flex items-center gap-2 text-sm font-bold text-ink">

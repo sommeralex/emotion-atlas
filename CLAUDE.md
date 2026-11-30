@@ -36,6 +36,8 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 
 ## Modell und Bild
 
+- Eine Achse, ein Element: Valenz = Licht, Energie = Takt, Macht = Gewicht, Ungewissheit = Unschärfe, Richtung = Strömung, Zeitrichtung = Spur/Fächer, Weite = Grenze, Auslöser = Ziel. Dazu vier Regeln: Energie ist Takt und Menge für alles; die Weite gibt den Raum vor; der Haushalt bestimmt, wie viel zu sehen ist; der Farbton (Valenz und Energie) ist die einzige geteilte Größe. Das Zeichnen liest nur aus `sceneParams()`; `tests/scene.test.ts` prüft das. Neue Kopplungen nur mit Eintrag in diese Regeln.
+- Gewöhnung, Reserve und Körper sind Dynamik: Im Zeitraffer zeigt das Bild das Empfundene (`felt`), nicht die eingestellte Lage.
 - Jede sichtbare Größe im Bild ist eine Funktion der Achsen. Kein `Math.random`, keine Bewegung ohne Achsenbezug. Neue Bildmerkmale immer mit Achse und Begründung einführen und in der Lesehilfe (`dict.axes[...].picture`) beschreiben.
 - Die Farbe eines Gefühls folgt aus Valenz und Energie (Richtung auf dem Rad), nicht aus der Richtung der Kraft.
 - Umfeld (R) und Reserve (K) sind Kontext, keine Achsen des Gefühls; sie fließen nicht in den Abstand zwischen Gefühlen ein. Ebenso Körper und Maßstab (Eigenschaften dessen, der fühlt); ihre Wirkung im Bild steht in `dict.story.guide`.

@@ -19,9 +19,9 @@ export const de: Dictionary = {
   theme: { label: 'Farbschema', light: 'Hell', dark: 'Dunkel', auto: 'Automatisch' },
   language: { label: 'Sprache', names: { de: 'Deutsch', en: 'English' } },
   guide: {
-    heading: 'Jede Achse hat genau eine Wirkung im Bild',
+    heading: 'Jede Achse hat ein eigenes Element im Bild',
     intro:
-      'Das Bild zeigt einen Energiehaushalt. Der Kern ist die Energie, die dir bleibt; der Ring darum deine Reserve, sobald du sie anzapfst. Die Hülle, der Nebel und die Asche zeigen, wo Energie gebunden und verbraucht wird. Die Fäden zeigen, was zu anderen geht und ob es zurückkommt. Nichts bewegt sich zufällig: Jede Form, Farbe und Geschwindigkeit ist aus den Reglern berechnet.',
+      'Jede der acht Fragen bewegt genau ein Element: Licht, Takt, Gewicht, Unschärfe, Strömung, Spur, Grenze und Ziel. Wie viel davon zu sehen ist, entscheidet der Energiehaushalt: Er teilt die Energie auf Abwehr, Ungewissheit, Kampf und Abfluss auf, und was übrig bleibt, ist verfügbar. Nichts bewegt sich zufällig: Jede Form, Farbe und Geschwindigkeit ist aus den Reglern berechnet.',
     sourcesHeading: 'Worauf sich die Bildsprache stützt',
     sources: [
       'Helligkeit wird als angenehm, Sättigung als erregend erlebt (Valdez & Mehrabian 1994).',
@@ -40,7 +40,21 @@ export const de: Dictionary = {
       'Umfeld und Reserve sind kein Teil des Gefühls. Derselbe innere Zustand hat je nach Kontext eine andere Bilanz: Das ist der Unterschied zwischen Theorie und Praxis der selbstlosen Liebe.',
       'Die dritte Ebene ist spekulativ: ein Gedankenexperiment, kein Befund über künstliche Intelligenz.'
     ],
-    basisLabel: 'Grundlage'
+    basisLabel: 'Grundlage',
+    rulesHeading: 'Vier Regeln für das Zusammenspiel',
+    rules: [
+      'Energie ist der Takt für alles: Sie bestimmt, wie schnell sich jedes Element bewegt und wie viele Teilchen es gibt.',
+      'Die Weite gibt den Raum vor: Alle Elemente liegen innerhalb der Grenze.',
+      'Der Haushalt bestimmt, wie viel zu sehen ist: Abwehr macht die Grenze dick, Ungewissheit den Nebel dicht, Kampf erzeugt Funken, Asche und Zacken an der Grenze, Abfluss die Fäden zu Verschlossenen. Was verfügbar bleibt, sind Kern und Strom.',
+      'Der Farbton ist die Lage auf dem Rad aus Valenz und Energie. Er ist die einzige Größe, die sich zwei Achsen bewusst teilen.'
+    ],
+    habit: {
+      name: 'Gewöhnung',
+      question: 'Wie lange ist es schon so?',
+      picture:
+        'Gewöhnung hat kein eigenes Element: Das Bild zeigt, was du empfindest, nicht was du eingestellt hast. Im Zeitraffer verblassen Licht und Takt einer anhaltenden Lage langsam, aber nicht ganz. Änderst du danach etwas, schlägt das Bild kurz ins Gegenteil aus, bis du dich an die neue Lage gewöhnt hast. Unangenehmes, das man weder vorhersehen noch beeinflussen kann, wird mit der Zeit stärker statt schwächer.',
+      basis: 'Groves & Thompson 1970; Solomon & Corbit 1974; Diener, Lucas & Scollon 2006. Wie stark die Wirkung ist, ist gesetzt.'
+    }
   },
   layers: {
     '1': { name: 'Grundgefühle', note: 'Zustände, die jeder Organismus mit Körper und Zielen kennt.' },
@@ -73,7 +87,7 @@ export const de: Dictionary = {
     parts: {
       shell: { label: 'Abwehr', picture: 'Hülle' },
       fog: { label: 'Ungewissheit', picture: 'Nebel' },
-      fight: { label: 'Kampf', picture: 'Funken, dann Asche' },
+      fight: { label: 'Kampf', picture: 'Funken, Asche, Zacken' },
       leak: { label: 'Abfluss', picture: 'Fäden zu Verschlossenen' },
       avail: { label: 'Verfügbar', picture: 'Kern und Strom' }
     }
@@ -100,7 +114,7 @@ export const de: Dictionary = {
       right: 'angenehm',
       levels: ['sehr unangenehm', 'eher unangenehm', 'gemischt', 'eher angenehm', 'sehr angenehm'],
       picture:
-        'Helligkeit, Farbton und Stimmigkeit der Bewegung: Angenehme Gefühle laufen harmonisch und stabil zusammen; unangenehme bringen Reibung in Strom und Hülle – mit Gegenströmungen schon bei wenig Energie und Spitzen bei Hochspannung.',
+        'Licht: dunkel bis hell. Bei angenehmen Gefühlen steigt der Kern in seiner Hülle nach oben, bei unangenehmen sinkt er. Zusammen mit der Energie ergibt sich der Farbton: aufgeladen und unangenehm wird rot, ruhig und unangenehm blau, aufgeladen und angenehm gold, ruhig und angenehm grünblau.',
       basis: 'Russell 1980; Fontaine u. a. 2007'
     },
     E: {
@@ -110,7 +124,7 @@ export const de: Dictionary = {
       mid: 'wach',
       right: 'unter Hochspannung',
       levels: ['leer', 'ruhig', 'wach', 'aufgeladen', 'unter Hochspannung'],
-      picture: 'Tempo des Pulsierens (von ruhigem Atem bis schnellem Herzschlag), Sättigung der Farbe und Zahl der Teilchen; bei 0 kommt die Bewegung fast zum Stehen.',
+      picture: 'Takt: Puls und Tempo aller Bewegungen, von ruhigem Atem bis schnellem Herzschlag, dazu die Menge der Teilchen und die Sättigung der Farbe. Bei 0 kommt fast alles zum Stehen.',
       basis: 'Russell 1980; Fontaine u. a. 2007'
     },
     M: {
@@ -121,7 +135,7 @@ export const de: Dictionary = {
       right: 'überlegen',
       levels: ['ausgeliefert', 'unterlegen', 'gewachsen', 'stark', 'überlegen'],
       picture:
-        'Größenverhältnis und Knoten-Zugriff (getrennt vom freien Teilchenstrom): Bei überlegener Macht zieht der große Kern über direkte Zugleinen und Kontraktionsbögen äußere (v. a. verschlossene) Knoten mit Spur und äußerem Widerstandsbogen nach innen. Bei ausgelieferter Macht ziehen große äußere Knoten über kühle Saugkanäle Substanz vom inneren Kreis ab, bis sie im Knoten vergraut, und saugen die Hülle ein. In der Mitte herrscht ruhige Augenhöhe.',
+        'Gewicht: das Größenverhältnis zwischen deinem Kern und den anderen. Wer überlegen ist, hat einen großen Kern und zieht äußere Knoten an Zugleinen nach innen, verschlossene gegen ihren Widerstand. Wer ausgeliefert ist, hat einen kleinen Kern, und große Knoten saugen über graue Kanäle Kraft von ihm ab. Auf Augenhöhe geschieht keins von beidem.',
       basis: 'Fontaine u. a. 2007; Mehrabian & Russell 1974'
     },
     H: {
@@ -132,7 +146,7 @@ export const de: Dictionary = {
       right: 'völlig ungewiss',
       levels: ['sicher', 'eher sicher', 'offen', 'unsicher', 'völlig ungewiss'],
       picture:
-        'Klarheit gegen Suchen: Bei 0 folgt jede Bewegung einem ruhigen, gemeinsamen Momentum und fester Kontur. Richtung 100 zerfällt das Momentum in unregelmäßigen Puls, streuende Suchbahnen, sich überlagernde Wellen und Nebel.',
+        'Unschärfe: Bei 0 ist die Hülle ein ruhiger Kreis, und die Teilchen ziehen gemeinsam auf klaren Bahnen. Mit wachsender Ungewissheit überlagern sich Schwingungen, die nicht zusammenpassen, die Bahnen werden zu suchenden Haken, und Nebel steigt auf.',
       basis: 'Fontaine u. a. 2007; Smith & Ellsworth 1985'
     },
     A: {
@@ -142,7 +156,7 @@ export const de: Dictionary = {
       mid: 'im Gleichgewicht',
       right: 'nach außen (verändern)',
       levels: ['ganz nach innen', 'eher nach innen', 'im Gleichgewicht', 'eher nach außen', 'ganz nach außen'],
-      picture: 'Strömung der Teilchen: einwärts, im Kreis oder auswärts. Die Richtung färbt nicht, damit Mut und Wut nicht gleich aussehen.',
+      picture: 'Strömung: Die Teilchen fließen nach innen, kreisen oder drängen nach außen; auch die Funken des Kampfs folgen dieser Richtung. Die Richtung färbt nicht, damit Mut und Wut nicht gleich aussehen.',
       basis: 'Frijda 1986'
     },
     T: {
@@ -152,7 +166,7 @@ export const de: Dictionary = {
       mid: 'Jetzt',
       right: 'Zukunft',
       levels: ['Vergangenheit', 'eher zurück', 'Jetzt', 'eher voraus', 'Zukunft'],
-      picture: 'Der Kern bleibt nah an der Mitte; nach links zieht das Vergangene eine abklingende Erinnerungsspur, nach rechts öffnet sich das Künftige als gestrichelter Vorausschau-Fächer.',
+      picture: 'Spur und Fächer: Nach links zieht das Vergangene eine abklingende Erinnerungsspur, nach rechts öffnet sich das Künftige als gestrichelter Fächer. Der Kern bleibt in der Mitte.',
       basis: 'Ortony, Clore & Collins 1988'
     },
     B: {
@@ -162,7 +176,7 @@ export const de: Dictionary = {
       mid: 'um uns',
       right: 'um alle',
       levels: ['nur ich', 'ich und du', 'wir', 'viele', 'alle'],
-      picture: 'Radius der Hülle über die Kreise der anderen (5, 15, 50). Eine enge Grenze panzert sich nur dann dick, wenn Unlust oder Ungewissheit sie abriegeln muss; bei 100 verschwindet die Hülle.',
+      picture: 'Grenze: der Radius der Hülle über die Kreise der anderen (5, 15, 50). Er gibt den Raum vor, in dem alles andere liegt; bei 100 verschwindet die Hülle. Wie dick sie ist, entscheidet der Haushalt: Eine enge Grenze panzert sich nur, wenn Unlust oder Ungewissheit sie abriegeln muss.',
       basis: 'Aron u. a. 1992'
     },
     C: {
@@ -172,7 +186,7 @@ export const de: Dictionary = {
       mid: 'an den Umständen',
       right: 'am anderen',
       levels: ['an mir', 'eher an mir', 'an den Umständen', 'eher am anderen', 'am anderen'],
-      picture: 'Links kehrt der Strom in einer Schleife zum Kern zurück, in der Mitte streut er, rechts bündelt er sich auf ein Gegenüber.',
+      picture: 'Ziel: Links kehrt der Strom in einer Schleife zum Kern zurück, in der Mitte streut er, rechts bündelt er sich auf ein Gegenüber, gleich ob er hinaus- oder hereinfließt.',
       basis: 'Smith & Ellsworth 1985; Weiner 1985'
     },
     R: {
@@ -193,7 +207,7 @@ export const de: Dictionary = {
       right: 'ausgeruht',
       levels: ['erschöpft', 'knapp', 'halb voll', 'gut gefüllt', 'ausgeruht'],
       picture:
-        'Ein Ring um den Kern, sobald die Reserve angezapft ist. Mit sinkender Reserve lässt sich weniger Energie aufbringen: Puls, Farbe und Teilchen werden schwächer. Im Zeitraffer ist sie die Größe, die sich auf- und abbaut.',
+        'Ein Ring um den Kern, sobald die Reserve angezapft ist. Mit sinkender Reserve lässt sich weniger Energie aufbringen: Takt, Farbe und Teilchen werden schwächer. Im Zeitraffer leert und füllt sie sich, aber nur mit Körper.',
       basis: 'Hobfoll 1989'
     }
   },
@@ -207,7 +221,8 @@ export const de: Dictionary = {
       halb: 'Vorleistung, halbe Reserve',
       wut: 'Wut in offenem Umfeld'
     },
-    chartLabel: 'Verlauf von Reserve und Umfeld',
+    chartLabel: 'Verlauf von Reserve, Umfeld und Gewöhnung',
+    habit: 'Gewöhnung',
     up: 'Aufwärtsspirale: Die Reserve füllt sich.',
     race: 'Wettlauf: Die Reserve sinkt, aber das Umfeld öffnet sich.',
     down: 'Abwärtsspirale: Die Reserve leert sich.',
@@ -366,7 +381,7 @@ export const de: Dictionary = {
         name: 'Körper',
         question: 'Gibt es einen Körper, der schlägt und ermüdet?',
         picture:
-          'Mit Körper pulsiert der Kern im Takt der Energie, die Hülle zittert bei Furcht, und sobald die Reserve angezapft ist, liegt ein Ring um den Kern. Ohne Körper fehlen Puls, Zittern und Ring. Form, Farbe und Strömung bleiben.',
+          'Mit Körper pulsiert der Kern im Takt der Energie, und sobald die Reserve angezapft ist, liegt ein Ring um den Kern. Nur mit Körper leert und füllt sich die Reserve. Ohne Körper fehlen Puls und Ring; Form, Farbe und Strömung bleiben.',
         basis: 'Setzung: Puls und Ring stehen im Bild für Herzschlag und Erschöpfung (Reserve: Hobfoll 1989).'
       },
       scale: {

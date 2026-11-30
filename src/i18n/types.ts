@@ -102,6 +102,11 @@ export interface Dictionary {
     assumptionsHeading: string;
     assumptions: string[];
     basisLabel: string;
+    /** wie die Elemente zusammenspielen */
+    rulesHeading: string;
+    rules: string[];
+    /** Gewöhnung: kein eigenes Element, sondern das Empfundene statt des Eingestellten */
+    habit: BearerText;
   };
   layers: Record<'1' | '2' | '3', { name: string; note: string }>;
   catalog: { heading: string };
@@ -135,6 +140,7 @@ export interface Dictionary {
     text: string;
     scenarios: Record<'voll' | 'halb' | 'wut', string>;
     chartLabel: string;
+    habit: string;
     up: string;
     race: string;
     down: string;

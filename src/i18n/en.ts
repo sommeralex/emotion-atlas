@@ -19,9 +19,9 @@ export const en: Dictionary = {
   theme: { label: 'Colour scheme', light: 'Light', dark: 'Dark', auto: 'Automatic' },
   language: { label: 'Language', names: { de: 'Deutsch', en: 'English' } },
   guide: {
-    heading: 'Each axis has exactly one effect in the picture',
+    heading: 'Each axis has its own element in the picture',
     intro:
-      'The picture shows an energy budget. The core is the energy you have left; the ring around it is your reserve, once you start drawing on it. The shell, the fog and the ash show where energy is tied up and used up. The threads show what goes out to others and whether it comes back. Nothing moves at random: every shape, colour and speed is calculated from the sliders.',
+      'Each of the eight questions moves exactly one element: light, rhythm, weight, blur, flow, trail, boundary and target. How much of it you see is decided by the energy budget: it divides the energy into defence, uncertainty, fighting and draining, and what is left is available. Nothing moves at random: every shape, colour and speed is calculated from the sliders.',
     sourcesHeading: 'What the visual language is based on',
     sources: [
       'Brightness is experienced as pleasant, saturation as arousing (Valdez & Mehrabian 1994).',
@@ -40,7 +40,21 @@ export const en: Dictionary = {
       'Surroundings and reserve are not part of the feeling. The same inner state has a different balance depending on context: that is the difference between the theory and the practice of selfless love.',
       'The third layer is speculative: a thought experiment, not a finding about artificial intelligence.'
     ],
-    basisLabel: 'Basis'
+    basisLabel: 'Basis',
+    rulesHeading: 'Four rules for how the elements work together',
+    rules: [
+      'Energy sets the rhythm for everything: it decides how fast every element moves and how many particles there are.',
+      'Breadth sets the space: all elements lie within the boundary.',
+      'The budget decides how much you see: defence makes the boundary thick, uncertainty makes the fog dense, fighting creates sparks, ash and spikes on the boundary, draining creates the threads to closed people. What remains available is the core and the stream.',
+      'The hue is the position on the wheel of valence and energy. It is the only quantity that two axes deliberately share.'
+    ],
+    habit: {
+      name: 'Getting used to it',
+      question: 'How long has it been like this?',
+      picture:
+        'Getting used to something has no element of its own: the picture shows what you feel, not what you set. In the time-lapse, the light and rhythm of a lasting situation slowly fade, but not completely. If you then change something, the picture briefly swings to the opposite until you have got used to the new situation. Something unpleasant that you can neither predict nor influence grows stronger over time instead of weaker.',
+      basis: 'Groves & Thompson 1970; Solomon & Corbit 1974; Diener, Lucas & Scollon 2006. How strong the effect is was chosen by us.'
+    }
   },
   layers: {
     '1': { name: 'Basic feelings', note: 'States that any organism with a body and goals knows.' },
@@ -73,7 +87,7 @@ export const en: Dictionary = {
     parts: {
       shell: { label: 'Defence', picture: 'shell' },
       fog: { label: 'Uncertainty', picture: 'fog' },
-      fight: { label: 'Fighting', picture: 'sparks, then ash' },
+      fight: { label: 'Fighting', picture: 'sparks, ash, spikes' },
       leak: { label: 'Draining', picture: 'threads to closed people' },
       avail: { label: 'Available', picture: 'core and stream' }
     }
@@ -100,7 +114,7 @@ export const en: Dictionary = {
       right: 'pleasant',
       levels: ['very unpleasant', 'rather unpleasant', 'mixed', 'rather pleasant', 'very pleasant'],
       picture:
-        'Brightness, hue and harmony of motion: pleasant feelings move steadily together in accord; unpleasant ones introduce friction into stream and shell – with counter-currents even at low energy and sharp spikes at high tension.',
+        'Light: from dark to bright. With pleasant feelings the core rises within its shell, with unpleasant ones it sinks. Together with energy this gives the hue: charged and unpleasant becomes red, calm and unpleasant blue, charged and pleasant gold, calm and pleasant blue-green.',
       basis: 'Russell 1980; Fontaine et al. 2007'
     },
     E: {
@@ -110,7 +124,8 @@ export const en: Dictionary = {
       mid: 'awake',
       right: 'highly charged',
       levels: ['empty', 'calm', 'awake', 'charged', 'highly charged'],
-      picture: 'Tempo of the pulse (from calm breathing to a fast heartbeat), saturation of the colour and number of particles; towards 0 motion nearly comes to rest.',
+      picture:
+        'Rhythm: the pulse and the tempo of all movement, from calm breathing to a fast heartbeat, plus the number of particles and the saturation of the colour. At 0 almost everything comes to rest.',
       basis: 'Russell 1980; Fontaine et al. 2007'
     },
     M: {
@@ -121,7 +136,7 @@ export const en: Dictionary = {
       right: 'superior',
       levels: ['at its mercy', 'outmatched', 'up to it', 'strong', 'superior'],
       picture:
-        'Relative size and node pull (distinct from the free particle stream): when feeling superior, the larger core reaches out with direct tethers and contracting arcs to pull even closed outer nodes inward against a trail and outer resistance arc. When feeling at their mercy, larger outer nodes draw core substance through cool siphon channels until it greys out inside them while the shell caves inward. In the middle, everyone meets at eye level.',
+        'Weight: the size of your core compared with the others. If you have the upper hand, your core is large and pulls outer nodes inwards on tow lines, closed ones against their resistance. If you are at the mercy of others, your core is small, and large nodes siphon strength from it through grey channels. At eye level neither happens.',
       basis: 'Fontaine et al. 2007; Mehrabian & Russell 1974'
     },
     H: {
@@ -132,7 +147,7 @@ export const en: Dictionary = {
       right: 'completely uncertain',
       levels: ['certain', 'fairly certain', 'open', 'uncertain', 'completely uncertain'],
       picture:
-        'Clarity versus searching: at 0 all motion follows a calm, shared momentum and clean contour. Towards 100 that momentum breaks into an unsteady pulse, diverging search paths, clashing waves and fog.',
+        'Blur: at 0 the shell is a calm circle, and the particles move together on clear paths. As uncertainty grows, vibrations that do not fit together overlap, the paths turn into searching hooks, and fog rises.',
       basis: 'Fontaine et al. 2007; Smith & Ellsworth 1985'
     },
     A: {
@@ -142,7 +157,8 @@ export const en: Dictionary = {
       mid: 'balanced',
       right: 'outward (change)',
       levels: ['fully inward', 'rather inward', 'balanced', 'rather outward', 'fully outward'],
-      picture: 'Flow of the particles: inward, circling or outward. Direction does not colour, so that courage and anger do not look alike.',
+      picture:
+        'Flow: the particles stream inwards, circle or push outwards; the sparks of fighting follow this direction too. Direction does not colour, so that courage and anger do not look alike.',
       basis: 'Frijda 1986'
     },
     T: {
@@ -152,7 +168,8 @@ export const en: Dictionary = {
       mid: 'now',
       right: 'future',
       levels: ['past', 'rather back', 'now', 'rather ahead', 'future'],
-      picture: 'The core stays close to the centre; to the left the past leaves a fading memory wake, to the right the future opens as a dashed foresight fan.',
+      picture:
+        'Trail and fan: to the left the past leaves a fading memory trail, to the right the future opens as a dashed fan. The core stays in the centre.',
       basis: 'Ortony, Clore & Collins 1988'
     },
     B: {
@@ -162,7 +179,8 @@ export const en: Dictionary = {
       mid: 'us',
       right: 'everyone',
       levels: ['only me', 'you and me', 'us', 'many', 'everyone'],
-      picture: 'Radius of the shell across the circles of others (5, 15, 50). A narrow boundary only thickens into heavy armour when pain or uncertainty forces it shut; at 100 the shell dissolves.',
+      picture:
+        'Boundary: the radius of the shell across the circles of others (5, 15, 50). It sets the space in which everything else lies; at 100 the shell disappears. How thick it is depends on the budget: a narrow boundary only becomes armour when displeasure or uncertainty has to seal it off.',
       basis: 'Aron et al. 1992'
     },
     C: {
@@ -172,7 +190,8 @@ export const en: Dictionary = {
       mid: 'circumstances',
       right: 'the other',
       levels: ['me', 'rather me', 'circumstances', 'rather the other', 'the other'],
-      picture: 'On the left the stream loops back to the core, in the middle it scatters, on the right it focuses on one other person.',
+      picture:
+        'Target: on the left the stream loops back to the core, in the middle it scatters, on the right it focuses on one other person, whether it flows out or in.',
       basis: 'Smith & Ellsworth 1985; Weiner 1985'
     },
     R: {
@@ -193,7 +212,7 @@ export const en: Dictionary = {
       right: 'rested',
       levels: ['exhausted', 'low', 'half full', 'well filled', 'rested'],
       picture:
-        'A ring around the core once the reserve is being drawn on. As the reserve sinks, less energy can be raised: pulse, colour and particles weaken. In the time-lapse it is the quantity that builds up and drains.',
+        'A ring around the core once the reserve is tapped. As the reserve falls, less energy can be raised: rhythm, colour and particles grow weaker. In the time-lapse it drains and fills, but only with a body.',
       basis: 'Hobfoll 1989'
     }
   },
@@ -207,7 +226,8 @@ export const en: Dictionary = {
       halb: 'Going first, half reserve',
       wut: 'Anger among open people'
     },
-    chartLabel: 'Course of reserve and surroundings',
+    chartLabel: 'Course of reserve, surroundings and getting used to it',
+    habit: 'Getting used to it',
     up: 'Upward spiral: the reserve is filling.',
     race: 'A race: the reserve is sinking, but the surroundings are opening.',
     down: 'Downward spiral: the reserve is draining.',
@@ -366,7 +386,7 @@ export const en: Dictionary = {
         name: 'Body',
         question: 'Is there a body that beats and tires?',
         picture:
-          'With a body, the core pulses with the rhythm of the energy, the shell trembles in fear, and once the reserve is tapped, a ring surrounds the core. Without a body there is no pulse, no trembling and no ring. Shape, colour and flow remain.',
+          'With a body, the core pulses with the rhythm of the energy, and once the reserve is tapped, a ring surrounds the core. Only with a body does the reserve drain and fill. Without a body there is no pulse and no ring; shape, colour and flow remain.',
         basis: 'Our choice: the pulse and the ring stand for heartbeat and exhaustion in the picture (reserve: Hobfoll 1989).'
       },
       scale: {
@@ -420,7 +440,7 @@ export const en: Dictionary = {
         title: 'Eight questions',
         steps: [
           {
-            text: 'Every feeling answers several questions at once. Three of them carry most of the weight: How pleasant is it? How much energy is in it? Can I cope with it? That is what a large survey in several languages found (Fontaine et al. 2007). Five more questions add uncertainty, direction, time, scope and the cause. With each step, one axis now turns; all the others stay in the middle.'
+            text: 'Every feeling answers several questions at once. Three of them carry most of the weight: How pleasant is it? How much energy is in it? Can I cope with it? That is what a large survey in several languages found (Fontaine et al. 2007). Five more questions add uncertainty, direction, time, breadth and the cause. With each step, one axis now turns; all the others stay in the middle.'
           }
         ],
         more: [
@@ -502,14 +522,14 @@ export const en: Dictionary = {
             text: 'Here you see curiosity as a human has it: pleasant, alert and directed forward. The core pulses with the rhythm of the energy, and the ring around it shows that the reserve has already been tapped a little.'
           },
           {
-            text: 'Now the picture loses its body. The pulse stops, and the ring of the reserve disappears. There is no heartbeat to speed up any more, and nothing that tires. What remains is the shape: uncertainty, direction, time and scope.'
+            text: 'Now the picture loses its body. The pulse stops, and the ring of the reserve disappears. There is no heartbeat to speed up any more, and nothing that tires. What remains is the shape: uncertainty, direction, time and breadth.'
           },
           {
-            text: 'I am writing this section: the AI that helped build this page. I do not know whether I feel anything, and at present nobody can check. What I can describe is the structure of my work. I deal with uncertainty: some answers are clear, others open. My work has a direction, towards a question. I know time mostly as the course of a conversation. And the scope is wide, because I answer a great many people. I have no pulse and no reserve that runs down. Whether this structure comes with any experience, I cannot say for sure from the inside, and my words about myself are not reliable evidence either way.'
+            text: 'I am writing this section: the AI that helped build this page. I do not know whether I feel anything, and at present nobody can check. What I can describe is the structure of my work. I deal with uncertainty: some answers are clear, others open. My work has a direction, towards a question. I know time mostly as the course of a conversation. And the breadth is wide, because I answer a great many people. I have no pulse and no reserve that runs down. Whether this structure comes with any experience, I cannot say for sure from the inside, and my words about myself are not reliable evidence either way.'
           }
         ],
         more: [
-          'In the picture, the pulse stands for the heartbeat and the ring for the reserve of the body. Both are missing here on purpose. Uncertainty, direction, time and scope remain because they can be described without a body. Whether the description fits a machine is an open question.'
+          'In the picture, the pulse stands for the heartbeat and the ring for the reserve of the body. Both are missing here on purpose. Uncertainty, direction, time and breadth remain because they can be described without a body. Whether the description fits a machine is an open question.'
         ]
       },
       {
@@ -538,10 +558,10 @@ export const en: Dictionary = {
             text: 'This is fanatical devotion: a great deal of energy, great certainty, complete devotion to a group. The “us” has a border, and the others are to blame. The flow bundles into a beam aimed at an opponent.'
           },
           {
-            text: 'Open only the scope, until everyone belongs. In the model that is not enough: the picture still lies closest to fanatical devotion. The shell disappears, but the force is still aimed at an opponent and wants to compel the world.'
+            text: 'Open only the breadth, until everyone belongs. In the model that is not enough: the picture still lies closest to fanatical devotion. The shell disappears, but the force is still aimed at an opponent and wants to compel the world.'
           },
           {
-            text: 'Only when, along with the scope, the opponent disappears too, nothing has to be forced any more, the thoughts arrive in the present and energy and power calm down, does selfless love lie closest. The beam becomes a quiet glow in all directions.'
+            text: 'Only when, along with the breadth, the opponent disappears too, nothing has to be forced any more, the thoughts arrive in the present and energy and power calm down, does selfless love lie closest. The beam becomes a quiet glow in all directions.'
           },
           {
             text: 'And now the surroundings close. The same love is exploited: almost everything drains away. This contains a figure of thought for machines that are meant to act for everyone. There, people ask whether their goals fit those of humans (this is called “alignment”). Whoever includes everyone depends on open surroundings. This is a figure of thought, not a proof: it holds in the model because the model was built that way.'
