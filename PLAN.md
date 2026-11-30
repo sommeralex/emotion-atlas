@@ -21,7 +21,7 @@ Stand: 30.11.2026, nachts.
 
 **Seit dem Entwurf gebaut (30.11.2026):** Gewöhnung und körperabhängige Reserve im Modell, Bildsprache „eine Achse, ein Element“ mit Test, Lesehilfe neu.
 
-**Was als Nächstes kommt:** Abschnitt „Reihenfolge“. Er ist am 30.11.2026 priorisiert worden und wird Schritt für Schritt abgearbeitet; erledigte Schritte werden dort durchgestrichen. **Nächster Schritt: 1 (Absichern).**
+**Was als Nächstes kommt:** Abschnitt „Reihenfolge“. Er ist am 30.11.2026 priorisiert worden und wird Schritt für Schritt abgearbeitet; erledigte Schritte werden dort durchgestrichen. **Nächster Schritt: 1 (Absichern), danach F1 bis F5 (Fundament), dann die Story.**
 
 ## Wozu die Seite da ist
 
@@ -300,6 +300,64 @@ Noch offen: Darstellung im Bild (beim Umbau „eine Achse, ein Element“), Gew�
 
 Quellen (Abstract bzw. Übersicht gelesen, Original zu prüfen): Thompson & Spencer 1966; Groves & Thompson 1970 (Gewöhnung und Sensibilisierung); Solomon & Corbit 1974 (Gegenprozess); Diener, Lucas & Scollon 2006 (unvollständige, individuell verschiedene Anpassung, Sollwerte nicht neutral). Zu prüfen, nicht gelesen: Frederick & Loewenstein 1999; Helson 1964 (Anpassungsniveau).
 
+## Fundament: Hat jedes Bildelement Hand und Fuß? – Prüfauftrag vom 30.11.2026
+
+Anlass (Auftraggeber): Warum gibt es Quadrate, warum Kreise, und warum erklärt die Legende unter dem Bild nur einen Teil? Was heißt Gewissheit (Planbarkeit: sehen können, welche Möglichkeiten vermutlich eintreten), und ist unsere Darstellung dafür die beste? Der stärkste Beweis wäre, dass die Dimensionen aus sich heraus stabile Zustände ergeben. Ziel ist ein Aha-Erlebnis, das auf mehreren Methoden steht, keine bloß schöne Grafik; ein deduktives Modell wie Guilfords Intelligenzwürfel, das Abstände zwischen Facetten zeigt (fehlende oder nur in manchen Kulturen benannte Gefühle), das sichtbar macht, wie mehr Energie und Reichweite zu den synthetischen Zuständen führen, und umgekehrt, wie einfache Tiere fühlen.
+
+### Befund: Inventar der Bildelemente
+
+Die Legende unter dem Bild zeigt nur die fünf Anteile des Haushalts. Sichtbar sind aber rund 17 Arten von Elementen; die übrigen stehen nur in der Lesehilfe hinter einem Knopf oder nirgends.
+
+| Element | Bedeutung heute | Begründung | Entscheidung |
+|---|---|---|---|
+| Kern mit Ausstrahlung | das Selbst; Größe = verfügbare Energie × Gewicht (Macht) | Mitte = Ich; Größe = Macht (Schubert 2005, zu prüfen) | behalten |
+| Ring um den Kern | Reserve | Füllstand als Kreisbogen | behalten |
+| Hülle mit Fläche | Grenze (Weite); Dicke = Abwehr; Zacken = Kampf | Selbst-Andere-Überlappung (Aron u. a. 1992) | behalten; Wellen der Ungewissheit weg (siehe unten) |
+| Teilchen mit Schweif | verfügbare Energie; Richtung, Ziel | Handlungstendenz (Frijda 1986) | behalten |
+| Nebel | Energie, die in Ungewissheit gebunden ist | | neu deuten als Sichtweite (siehe unten) |
+| Funken | Kampf | | behalten |
+| Asche | Verbrauch **aller** gebundenen Energie (Abwehr + Ungewissheit + Kampf) | | behalten, aber die Legende ist falsch: sie ordnet Asche nur dem Kampf zu; eigener Eintrag „verbraucht“ |
+| Kreise und Quadrate | andere Menschen: offen (rund, hell) oder verschlossen (kantig, matt) | rund wirkt freundlich, kantig abweisend (Bar & Neta 2006, zu prüfen) | behalten, in die Legende |
+| Größe der Knoten | Kreis 5 / 15 / 50 (näher = größer) und Macht | Schichten nach Dunbar | behalten, in die Legende |
+| Fäden | was man gibt; zu Verschlossenen: Abfluss | | behalten |
+| helle Rückfluss-Lichter | was verstärkt zurückkommt | Gegenseitigkeit (Nowak & Sigmund 1993) | behalten, in die Legende |
+| Netz zwischen offenen Knoten | entsteht nur bei Rückfluss | | behalten, in die Legende |
+| Zugleinen, Zugkerben, Kontraktionsbögen, Widerstandsbögen, Ursprungsspur, Saugkanäle mit Tropfen | Macht über andere | | **zu viele Formen für eine Achse:** auf eine Form reduzieren (Knoten wird eingezogen oder zieht ab, eine Linienart) |
+| Spur links, Fächer rechts | Zeitrichtung | Zeit läuft von links nach rechts (Santiago u. a. 2007, zu prüfen) | mit dem neuen Möglichkeitsfächer verbinden |
+| „ich“ / „der andere“ | Auslöser | | behalten |
+| mehrere Kerne | Maßstab (Story) | | behalten |
+
+Regel daraus: **Jedes sichtbare Element steht in der Legende, mit Bedeutung, aktuellem Wert und Begründung. Was keine Begründung hat, fliegt raus.** Die Legende steht neben dem Bild, nicht hinter einem Knopf; der Röntgenblick (Beschriftungen direkt im Bild) wird Teil davon.
+
+### Ungewissheit neu: der Möglichkeitsfächer
+
+Heute zeigt die Ungewissheit Unruhe (wellige Hülle, suchende Bahnen, Nebel). Die bessere Bedeutung ist die des Auftraggebers: **Gewissheit heißt Planbarkeit, sehen zu können, was vermutlich eintritt.** Vorschlag:
+- Vom Kern gehen die erwarteten Möglichkeiten als Zweige aus. Gewiss: **ein** heller Zweig, der weit reicht („ich sehe, wie es kommt“). Ungewiss: viele schwache Zweige, die kurz bleiben.
+- Herleitung aus der Informationstheorie: Ungewissheit als Entropie. Bei h bits gibt es 2^h gleich wahrscheinliche Ausgänge; jeder Zweig erhält die Deckkraft seiner Wahrscheinlichkeit (1/2^h). Setzung: die Achse reicht von 0 bis 3 bit, also von 1 bis 8 Zweigen. Passt zu Joffily & Coricelli (Überraschung als Grundgröße).
+- Sichtweite: Wie weit die Zweige reichen, sinkt mit der Ungewissheit; der Nebel liegt dort, wo man nicht mehr hinsieht.
+- Zeitrichtung und Ungewissheit teilen sich dieses Element mit getrennten Rollen: Die Zeitrichtung bestimmt, **wohin** der Fächer zeigt (Zukunft rechts, Vergangenheit links, Gegenwart rund um den Kern), die Ungewissheit, **wie verzweigt und wie weit** er ist. Ungewissheit über die Vergangenheit („Was ist eigentlich passiert? Was wäre gewesen, wenn?“) zeigt sich so als Zweige nach hinten, passend zu Reue. Neue Regel 5: Zwei Achsen dürfen ein Element teilen, wenn sie zueinander senkrechte Eigenschaften steuern (Ort und Form), wie beim Farbton.
+- Dafür entfallen die Wellen der Hülle und die suchenden Bahnen.
+
+### Stabile Zustände als Prüfung (statt nur schöner Bilder)
+
+Ehrlicher Stand: Die Lage der 42 Gefühle ist von Hand gesetzt. Bewegung gibt es bisher nur im Kontext (Reserve, Umfeld, Gewöhnung), nicht zwischen den Achsen. Das Bild ist deshalb heute eine begründete Darstellung, aber noch kein Beleg.
+
+Vorschlag: Die Achsen beeinflussen sich gegenseitig nach Regeln aus der Bewertungsforschung (etwa: unangenehm + überlegen + „der andere ist schuld“ treibt die Kraft nach außen, Frijda 1986; Erfahrung senkt die Ungewissheit; Gewöhnung wie gebaut). Dann sind Gefühle die **stabilen Zustände (Attraktoren)** dieser Bewegung. Gefühle als selbstorganisierende Zustände sind eine bekannte Theorie (Lewis 2005, Behavioral and Brain Sciences); die Kritik daran ist ebenso bekannt: Vorhersagen folgten nicht streng aus der Theorie und seien deshalb kaum zu prüfen (Ellis, Kommentar zu Lewis 2005). Daraus folgt das Vorgehen:
+1. Die Regeln werden aus der Literatur formuliert und **festgeschrieben, bevor** das Ergebnis bekannt ist (Commit mit Datum, wie eine Vorregistrierung).
+2. Von einem festen Gitter von Startpunkten aus rechnen; die stabilen Zustände finden.
+3. Vergleichen: Liegen die benannten Gefühle (Katalog, Gefühlsrad) näher an stabilen Zuständen als Vergleichspunkte, die gleichmäßig im Raum verteilt sind? Stabile Zustände ohne Namen sind Kandidaten für fehlende oder nur in anderen Sprachen benannte Gefühle; benannte Gefühle in instabilen Gegenden sind Fehler des Modells oder der Koordinaten.
+4. Das Ergebnis wird so berichtet, wie es ausfällt, auch wenn es das Modell schwächt. Koordinaten werden nicht nachträglich verschoben, damit es passt.
+
+### Deduktives Facettenmodell, aber geprüft (Lehre aus Guilford)
+
+Guilfords Structure of Intellect (bis zu 180 Fähigkeiten aus drei Dimensionen) ist genau die gewünschte Form: Jede Kombination der Dimensionen sagt eine Eigenschaft voraus. Inhaltlich hat das Modell heute wenige Anhänger; Horn & Knapp (1973) zeigten, dass seine empirische Basis auf subjektiven Faktorrotationen beruhte, und die Intelligenzforschung folgt heute dem hierarchischen Modell nach Cattell, Horn und Carroll. Die Lehre: Ein Würfel aus Dimensionen ist nur so gut wie die Prüfung jeder Zelle. Für Gefühle gibt es die empirische Entsprechung: Fontaine u. a. (2007) und das GRID-Projekt (Fontaine, Scherer & Soriano 2013, zu prüfen) beschreiben Gefühlswörter in vielen Ländern über rund 140 Merkmale. Und über 2474 Sprachen hinweg unterscheiden alle Sprachfamilien Gefühle vor allem nach Valenz und Aktivierung, während die Feinheiten kulturell variieren (Jackson u. a. 2019, Science). Beides stützt den Aufbau: ein gemeinsamer Kern (Valenz, Energie) und Feinheiten, die je nach Sprache verschieden benannt werden.
+
+Für den Atlas heißt das: **Wörter verorten** (das Gefühlsrad mit seinen rund 130 Wörtern, dazu Wörter, die es nur in manchen Sprachen gibt, etwa Schadenfreude, saudade, amae; Auswahl zu prüfen). Abstände zeigen dann, wo Wörter dicht liegen, wo Lücken sind und welche Wörter Urteile über andere sind statt Gefühle (beleidigt, betrogen, vergessen).
+
+### Wer fühlt: Tier, Mensch, KI aus der Kapazität ableiten
+
+Bisher sind die Ebenen (Grundgefühle, sozial, synthetisch) Etiketten. Ableitbar werden sie, wenn der Träger eine **Kapazität** hat, die bestimmt, welche Teile des Raums er erreichen kann: wie viele Kreise (Weite), wie weit in die Zeit, ob es ein Selbstbild gibt (nötig für Scham, Schuld, Stolz), ob ein Körper die Energie begrenzt. Ein Regler von einfachem Tier über Mensch bis Super-KI macht dann sichtbar, welche Gefühle für wen erreichbar sind; die synthetischen Zustände sind genau die, die mehr Weite, längeren Horizont und Energie ohne Erschöpfung brauchen. Grundlagen zu prüfen: Panksepp (sieben Grundsysteme bei Säugetieren), Tracy & Robins (Selbstbewusste Gefühle brauchen ein Selbstbild). Erster ehrlicher Befund schon jetzt: „Hyper-Resonanz“ (Ebene 3) liegt mit Weite 50 und Zeitrichtung 0 vollständig im menschlichen Bereich und nur 0,24 von Freude entfernt. Nach der Kapazitätsregel wäre sie kein synthetischer Zustand, sondern sehr starke Freude. So soll das Modell arbeiten: Es widerspricht unseren eigenen Setzungen, wo sie nicht stimmen.
+
 ## Klangmodell – neu gefasst am 30.11.2026, noch nicht gebaut
 
 Gebaut ist nur der Platzhalter aus drei Tönen (`src/components/useSound.ts`). Geplant ist ein Klang, der wie das Bild aus dem Modell entsteht. Grundsatz: **Jedes Bildelement bekommt eine Stimme**, statt jede Achse einzeln auf einen Klangregler zu legen. So bleiben Bild und Klang gemeinsam erklärbar: Was man sieht, hört man. Fachbegriff: Sonifikation über Parameter (Hermann, Hunt & Neuhoff 2011).
@@ -394,6 +452,7 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 ### Gesammelte Dialoge (Rohfassung, bis der Bereich gebaut ist)
 
 - **30.11.2026 · Bildsprache, Dauer, Energie über die Zeit · Claude Opus 5.5.** *Frage:* Lässt sich jede Dimension isoliert im Bild erklären, passen acht Elemente zu acht Achsen, fehlt eine Dimension wie die Dauer, und müsste sich die Energie über die Zeit ändern, je nachdem ob sie unbegrenzt ist oder gesammelt werden muss? *Antwort:* Heute wirken die Achsen „viele zu viele“; Vorschlag „eine Achse, ein Element“ plus Haushalt und Kontext. Keine neunte Achse, sondern Dauer als Dynamik: Gewöhnung als zweite Zustandsgröße neben der Reserve, Erholung als Eigenschaft des Körpers. *Ergebnis:* Abschnitt „Bildsprache: eine Achse, ein Element – Vorschlag zur Entscheidung“.
+- **30.11.2026 · Hat jedes Bildelement Hand und Fuß? · Claude Opus 5.5.** *Frage:* Warum Quadrate, warum Kreise, warum erklärt die Legende nur einen Teil? Was heißt Gewissheit? Wären stabile Zustände der beste Beweis? Ein deduktives Modell wie Guilfords Würfel, mit Abständen, kulturellen Lücken, synthetischen Zuständen und Tieren. *Antwort:* Inventar mit 17 Elementarten, die Legende zeigt 5 und ordnet die Asche falsch zu; Ungewissheit als Möglichkeitsfächer (Entropie); Attraktoren als Prüfung mit vorab festgeschriebenen Regeln; Guilford als Form, aber geprüft (Horn & Knapp 1973; GRID; Jackson u. a. 2019); Kapazität des Trägers macht die Ebenen ableitbar. Erster Befund: Hyper-Resonanz läge im menschlichen Bereich. *Ergebnis:* Abschnitt „Fundament“, Schritte F1 bis F5 vor der Story.
 - **30.11.2026 · Gewöhnung bei Gefühlen · Claude Opus 5.5.** *Frage des Auftraggebers:* Organismen gewöhnen sich und passen sich an. Inwiefern trifft das auf Gefühle zu, kommt man wieder heraus, und was bedeutet Gewöhnung positiv wie negativ? Die Entscheidung, sie einzubauen, liegt bei der KI. *Antwort:* Ja, als lernender Bezugspunkt: Anpassung, Gegenreaktion, Rückweg, Sensibilisierung bei unkontrollierbarem Übel; positiv Entlastung, negativ Abstumpfung. *Ergebnis:* im Modell gebaut; der Satz in Kapitel 4, Panik verliere durch Gewöhnung an Wirkung, war nach dem Modell falsch und ist korrigiert. Dazu die Regel: Fragen an den Auftraggeber immer mit bevorzugter Option.
 
 ## Welches Modell für welche Arbeit
@@ -414,13 +473,19 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 2. Fertigmachen, was angefangen ist (die Scroll-Story), bevor eine neue Front aufgeht.
 3. Ein Fundament dann bauen, wenn die nächsten Schritte es brauchen (Szene vom Zeichnen trennen vor Vorschaubildern, 3D und hellem Bühnenhintergrund).
 4. Was Menschen beitragen müssen (Freigaben, Anhören, Prüfen nach Gefühl), früh anstoßen, damit es parallel läuft.
+5. Begründung vor Erzählung (ergänzt am 30.11.2026): Das Fundament (F1 bis F5) kommt vor dem Umbau der Story, weil die Story erklärt, was das Bild zeigt und woher das Modell kommt.
 
 **Erledigt:** Git und Next.js-Projekt; Kern herausgelöst mit Tests; Atlas mit Verortung (sechs Ansichten); Scroll-Story als erster Entwurf (zehn Kapitel); Gewöhnung und körperabhängige Reserve; Bildsprache „eine Achse, ein Element“.
 
 | # | Schritt | Inhalt | Braucht | Größe | Wer |
 |---|---|---|---|---|---|
 | 1 | **Absichern** | Unabhängige Regelprüfung durch einen separaten Agenten (kalibriert mit eingebautem Fehler in einer Kopie) und die Befunde beheben. Dazu bekannte kleine Mängel: kurzes Aufblitzen des Farbschemas (asynchrones `theme.js`), Atlas-Kopfzeile auf dem Handy (vier Zeilen), Verortung: Symbole im Vergleich, überdeckte Beschriftungen in Rad und Karte. | – | S | KI |
-| 2 | **Story-Gerüst auf vier Akte** | Neue Kapitelfolge nach dem Abschnitt „Scroll-Story“, Start bei 0 (leere Bühne, Farbe nach Entscheidung E1), Sprungnavigation zu Akten und Kapiteln (immer erreichbar, Tastatur, 44 px), Anker und Tests anpassen. Vorhandene Kapitel ziehen nur um, neue Inhalte kommen in 3 und 4. | E1 | M | KI |
+| F1 | **Legende und Inventar** | Alle sichtbaren Elemente mit Bedeutung, aktuellem Wert und Begründung neben dem Bild (Atlas und Story), Röntgenblick als Schalter; Asche richtig zuordnen; die Formen der Macht auf eine reduzieren. Abschnitt „Fundament“. | 1 | M | KI |
+| F2 | **Ungewissheit als Möglichkeitsfächer** | Zweige nach Entropie (1 bis 8), Deckkraft = Wahrscheinlichkeit, Sichtweite; Fächer zeigt nach der Zeitrichtung; Wellen der Hülle und suchende Bahnen entfallen; Test und Lesehilfe anpassen. | F1 | M | KI |
+| F3 | **Kapazität des Trägers: Tier, Mensch, KI** | Regler vom einfachen Tier bis zur Super-KI; erreichbare Bereiche je Achse; Ebenen werden abgeleitet statt gesetzt; Befund zu Ebene-3-Zuständen, die im menschlichen Bereich liegen. | F1 | M | KI |
+| F4 | **Wörter verorten** | Gefühlsrad (rund 130 Wörter) und kulturell besondere Wörter mit Koordinaten, von Hand gesetzt und **vor** F5 festgeschrieben; Abstände, Dichten, Lücken; Urteile über andere kennzeichnen. | – | M | KI, Prüfung nach Gefühl: Auftraggeber |
+| F5 | **Stabile Zustände prüfen** | Wechselwirkung der Achsen aus der Literatur, **vor** dem Rechnen festgeschrieben; Attraktoren von einem festen Gitter aus; Vergleich mit Katalog und Wörtern gegen gleichmäßig verteilte Vergleichspunkte; Ergebnis ehrlich berichten. | F4 | L | KI |
+| 2 | **Story-Gerüst auf vier Akte** | Neue Kapitelfolge nach dem Abschnitt „Scroll-Story“, Start bei 0 (leere Bühne, Farbe nach Entscheidung E1), Sprungnavigation zu Akten und Kapiteln (immer erreichbar, Tastatur, 44 px), Anker und Tests anpassen. Vorhandene Kapitel ziehen nur um, neue Inhalte kommen in 3 und 4. Die Story erzählt Bild und Herleitung; deshalb erst nach F1 bis F3, damit sie nicht zweimal geschrieben wird. | E1, F1–F3 | M | KI |
 | 3 | **Akt 2: Herleitung** | Kapitel „Wie hat man versucht, Gefühle zu ordnen?“ mit offener Erklärung der KI-Synthese; die dafür genannten Quellen am Original prüfen (nur Geprüftes oder als „zu prüfen“ Geführtes erscheint); Formulierung „leitet nicht her“ in `dict.guide.assumptions`, Kapitel 0 und `CLAUDE.md` angleichen. Gewöhnung im Kapitel „Obergrenze“ zeigen (Gegenreaktion im Zeitraffer). | 2 | M | KI |
 | 4 | **Kapitel „Kompatible und destruktive Gefühle“** | Zuerst ein Modell, in dem zwei Zustände aufeinander wirken (rational hergeleitet aus Geben, Abfluss und Öffnen/Schließen des Zeitraffers), mit Tests; dann Bild und Text. Größtes Stück der Story. | 2, 3 | L | KI |
 | 5 | **Story freigeben** | Texte der Kapitel zu Herleitung, Überraschung, Obergrenze, KI-Selbstauskunft und Zusammenarbeit lesen und freigeben; danach gilt die Story als fertig. | 3, 4 | S | Auftraggeber |
@@ -434,7 +499,7 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 | 13 | **Test „Passt das?“** | Selbst erlebte Situation einstellen, Vorschlag bewerten; macht die Frage prüfbar, ob die Achsen ein Gefühl einordnen. Braucht Speicherung (E3). | 11, E3 | M | KI |
 | 14 | **Klangmodell** | `sound.ts` mit Tests, sieben Stimmen, danach Abstimmung mit Menschen und Hörtest (Speicherung E3). | E3 | L | KI, Menschen |
 | 15 | **3D** | Raum der Gefühle, dann Super-KI-Szene, zuletzt die Szene selbst (Abschnitt „3D“). | 6 | L | KI |
-| 16 | **Weitere Ansichten und Einstiege** | Glyphe, Kipppunkt-Karte, Energiefluss, Röntgenblick, Sprache ↔ Zahlen, Seiten je Gefühl, drei Einstiegsfragen, vier Einstiege für Zielgruppen, Wörter des Gefühlsrads verorten. | 9 | L | KI |
+| 16 | **Weitere Ansichten und Einstiege** | Glyphe, Kipppunkt-Karte, Energiefluss, Sprache ↔ Zahlen, Seiten je Gefühl, drei Einstiegsfragen, vier Einstiege für Zielgruppen (Röntgenblick und Wörter des Gefühlsrads sind nach F1 und F4 vorgezogen). | 9 | L | KI |
 
 **Laufend, parallel zu allen Schritten (Auftraggeber):** Koordinaten nach Gefühl prüfen (vor allem Macht, Mut, Vertrauen, Einsamkeit; Prüfsteine Freude/Hyper-Resonanz, Agape/Syntropische Kohärenz, Wut/Hass; Ehrfurcht im halb verschlossenen Umfeld); die Bildsprache im Browser ansehen und sagen, wo ein Bild sich falsch anfühlt.
 
