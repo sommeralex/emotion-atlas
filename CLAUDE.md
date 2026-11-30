@@ -47,6 +47,11 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 
 - Freundlich, klar, in ganzen Sätzen; keine Fachwörter ohne Erklärung. Begriffe müssen ohne Vorwissen stimmen (z. B. „angenehm/unangenehm“ statt „stimmig/schmerzhaft“).
 
+## Fragen an den Auftraggeber
+
+- Jede Frage an den Auftraggeber nennt die Optionen **und die bevorzugte Option mit kurzer Begründung**. Keine offenen Fragen ohne Empfehlung.
+- Was sich aus dem Ziel (ein umfassendes, rational ableitbares Modell, danach die bestmögliche Darstellung) und den Quellen entscheiden lässt, entscheidet die KI selbst und begründet es im Plan, statt zu fragen.
+
 ## Dialoge festhalten
 
 - **Feste Regel:** Spannende Dialoge, offene Fragen, Kontroversen und Überarbeitungen zwischen Auftraggeber und KI werden fortlaufend festgehalten – immer mit **Datum**, **Thema/Schlagworten**, dem **gerade aktiven KI-Modell** (in menschenlesbarem Namen, z. B. „Gemini 4 Hydrogen“, „Claude Opus 5.5“), der **Frage/These**, der **Antwort/Synthese** und dem **Ergebnis für Modell oder Plan**.

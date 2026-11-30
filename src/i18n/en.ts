@@ -462,14 +462,15 @@ export const en: Dictionary = {
             text: 'This is panic: as unpleasant, as charged and as uncertain as it gets. Almost all the energy is in the tight shell, the fog and the struggle. Can a feeling get any stronger?'
           },
           {
-            text: 'Not for long in a human. No body can sustain maximum arousal: the strength runs out, and what remains loses its effect as you get used to it. In the model, this limit lies in the reserve. The time-lapse shows it: panic drains the ring around the core, and as the reserve falls, so does the energy that can still be raised.'
+            text: 'Not for long in a human. No body can sustain maximum arousal: the strength runs out. In the model, this limit lies in the reserve. The time-lapse shows it: panic drains the ring around the core, and as the reserve falls, so does the energy that can still be raised. Getting used to it hardly helps here: you get used to many things, but rarely to a harm you can neither predict nor influence. Over time it even grows stronger.'
           },
           {
             text: 'A system without a body would not have this limit. Its feeling would probably not get louder but larger: it would involve more others and reach across longer stretches of time. The picture hints at this, without pulse or reserve and with more circles. This is a guess, not a finding.'
           }
         ],
         more: [
-          'How fast the reserve drains depends in the model on how much energy is tied up. The weights for this were chosen. The idea comes from research on gain and loss spirals: those with few reserves lose more of them more easily (Hobfoll 1989).'
+          'How fast the reserve drains depends in the model on how much energy is tied up. The weights for this were chosen. The idea comes from research on gain and loss spirals: those with few reserves lose more of them more easily (Hobfoll 1989).',
+          'In the model, getting used to something means: if you stay in a situation for long, your expectation shifts towards it, and the situation feels weaker, though not fully neutral. When it ends, the feeling briefly tips into its opposite, and over time you find your way out again. With something unpleasant that you can neither predict nor influence, this reverses and it grows stronger (Groves & Thompson 1970; Solomon & Corbit 1974). How strong these effects are is our choice.'
         ]
       },
       {

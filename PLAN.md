@@ -26,7 +26,7 @@ Stand: 30.11.2026, nachts.
 4. Neues Klangmodell mit sieben Stimmen und Hörtest (Abschnitt „Klangmodell“).
 5. 3D als Zusatz: zuerst der „Raum der Gefühle“, dann die Super-KI-Szene (Abschnitt „3D“).
 
-**Nächster konkreter Schritt:** ~~den angefangenen Stand der Scroll-Story prüfen und committen~~ (erledigt 30.11.2026: 35 Tests, Build, Browserprüfung DE/EN × hell/dunkel × 390/768/1024/1280/1440, Tastatur, reduzierte Bewegung). Vor den 4-Akt-Ergänzungen zuerst die Entscheidung zur Bildsprache treffen (Abschnitt „Bildsprache: eine Achse, ein Element – Vorschlag zur Entscheidung“), weil sie die Kapitel „Acht Fragen“ und „Wie sieht das als Bild aus?“ bestimmt. Die unabhängige Regelprüfung durch einen separaten Agenten steht noch aus (am Nutzungslimit abgebrochen).
+**Nächster konkreter Schritt:** ~~den angefangenen Stand der Scroll-Story prüfen und committen~~ (erledigt 30.11.2026: 35 Tests, Build, Browserprüfung DE/EN × hell/dunkel × 390/768/1024/1280/1440, Tastatur, reduzierte Bewegung). Gewöhnung und körperabhängige Reserve sind im Modell gebaut. Vor den 4-Akt-Ergänzungen kommt der Umbau der Bildsprache (Abschnitt „Bildsprache: eine Achse, ein Element – Vorschlag zur Entscheidung“), weil sie die Kapitel „Acht Fragen“ und „Wie sieht das als Bild aus?“ bestimmt. Die unabhängige Regelprüfung durch einen separaten Agenten steht noch aus (am Nutzungslimit abgebrochen).
 
 ## Wozu die Seite da ist
 
@@ -113,7 +113,7 @@ Die Startseite `/[lang]` erzählt das Thema als Geschichte entlang von Fragen; d
 | **2. Die Herleitung** | 2 | **Lassen sie sich aus dem Nichts ableiten?** *(im Draft: Kap. 3)* | eine einzige Größe (Vorhersageabweichung) erzeugt sechs Gefühle (Kurve + Regler) | Teilweise: Aus der Änderung freier Energie folgen Furcht, Kummer, Hoffnung, Freude, Erleichterung und Enttäuschung (Joffily & Coricelli 2013). Alles Soziale braucht jedoch zusätzliche Achsen. |
 | **2. Die Herleitung** | 3 | **Acht Fragen – für alle Lebewesen und auch AIs** *(im Draft: Kap. 2)* | jeder Schritt dreht eine Achse; am Ende Wechsel zwischen biologischer und allgemeiner Form | Die acht Dimensionen gelten nicht nur für Menschen: Jedes zielgerichtete System unter Unsicherheit – vom Tier bis zur KI – lässt sich entlang derselben Fragen beschreiben (Valenz, Energie, Macht, Ungewissheit, Richtung, Zeit, Weite, Auslöser). |
 | **3. Die Visualisierung** | 4 | **Wie sieht das als Bild aus?** *(im Draft: Kap. 1)* | Gelassenheit kippt in Furcht; Kern, Hülle, Nebel, Strom und Fäden | Jede der acht Antworten wird unmittelbar sichtbar: als Energiehaushalt, Schutzpanzer, Unruhe und Kraftfluss. Ein Gefühl ist eine schnelle Lage- und Kostenrechnung. |
-| **3. Die Visualisierung** | 5 | **Gibt es eine Obergrenze?** *(im Draft: Kap. 4)* | Panik brennt die Reserve leer; danach ohne Körper weiter | Beim Menschen ja: Erschöpfung und Gewöhnung (Reserve). Ohne Körper würde ein Gefühl nicht lauter, sondern größer: mehr Beteiligte, längere Zeiträume. |
+| **3. Die Visualisierung** | 5 | **Gibt es eine Obergrenze?** *(im Draft: Kap. 4)* | Panik brennt die Reserve leer; danach ohne Körper weiter | Beim Menschen ja: Erschöpfung (Reserve). Gewöhnung hilft bei unvorhersehbarem, unbeeinflussbarem Übel kaum, es wird eher stärker (Sensibilisierung). Ohne Körper würde ein Gefühl nicht lauter, sondern größer: mehr Beteiligte, längere Zeiträume. |
 | **3. Die Visualisierung** | 6 | **Theorie und Praxis der Liebe** *(im Draft: Kap. 5)* | dieselbe Offenheit, wechselndes Umfeld, dann Zeitraffer | Ob Offenheit trägt, hängt von Umfeld und Reserve ab. |
 | **3. Die Visualisierung** | 7 | **Kompatible und destruktive Gefühle (Zusammenarbeit)** *(neu, eigener Teil)* | zwei/mehrere Zustände treffen aufeinander: wechselseitiges Öffnen & Aufbau vs. Verhärtung & Abwärtsspirale | Welche Gefühle konstruktive Zusammenarbeit ermöglichen (z. B. Neugier, Vertrauen, Mitgefühl, offene Empörung) und welche destruktiv gegeneinander arbeiten (z. B. Verachtung, Angst-Abwehr, verengter Fanatismus). |
 | **3. Die Visualisierung** | 8 | **Wie fühlt eine KI?** *(im Draft: Kap. 6)* | das Bild verliert seinen Körper (kein Puls, keine Reserve) | Ob eine KI etwas erlebt, weiß niemand. Die Struktur lässt sich zeigen: Ungewissheit, Richtung, Zeit und Weite haben Entsprechungen, Puls und Reserve nicht. Ehrliche Selbstauskunft in der ersten Person. |
@@ -278,10 +278,28 @@ Anlass: Der Auftraggeber möchte jede Achse isoliert im Bild erklären können, 
 
 Folgen, wenn beschlossen: Zacken (V·E·A), Gegenströmung (V), Puls-Stolpern (H) und Absinken (V·E) entfallen oder wandern in genau ein Element; der Kern zeigt nur noch „verfügbar“ (Macht nur noch über das Größenverhältnis); Zug und Entzug durch Macht brauchen eine Form, die nicht wie die Fäden der Weite aussieht. Die Lesehilfe beschreibt dann je Achse ein Element plus die Haushaltsformeln. Ein Test prüft, dass jede Achse allein (alle anderen neutral) nur ihr Element und die Haushaltsgrößen verändert.
 
-**Fehlt eine Dimension? Empfehlung: keine neunte Achse, aber eine zweite Zustandsgröße.** Die acht Achsen beschreiben, *welches* Gefühl es ist; die Dauer ändert das meist nicht (Furcht bleibt Furcht), sondern wie es sich über die Zeit auswirkt. Das gehört zur Dynamik wie die Reserve, die heute schon als Zustandsgröße im Zeitraffer läuft (Energie wirkt gedämpft, wenn die Reserve sinkt; Erholung nur bei niedriger Energie). Was fehlt:
-- **Gewöhnung (Dauer im Zustand):** Der Text der Story (Kapitel „Obergrenze“) behauptet Gewöhnung, das Modell kennt sie nicht. Entweder einbauen (eine langsame Größe, die mit der Verweildauer wächst, die Intensität dämpft und nach einem Wechsel abklingt; Grundlage zu prüfen, z. B. Forschung zur hedonischen Anpassung) oder den Satz streichen.
-- **Erholung als Eigenschaft des Trägers:** Heute füllt sich die Reserve nur, wenn die Energie niedrig ist, und „ohne Körper“ wird in der Story nur durch eine volle, ausgeblendete Reserve dargestellt. Sauberer: Der Körper bestimmt, ob und wie schnell die Reserve sich leert und wieder füllt; ohne Körper bleibt sie im Zeitraffer konstant. Dann folgt die Aussage „ohne Körper keine Erschöpfung“ aus dem Modell statt aus der Inszenierung.
-- Lange Dauer verwandelt ein Gefühl in eine Stimmung. Das ließe sich als Hinweis zeigen (ab welcher Dauer), nicht als eigene Achse.
+**Fehlt eine Dimension? Entschieden (30.11.2026): keine neunte Achse, sondern Dynamik. Im Modell gebaut (`model.ts`, Tests in `tests/habit.test.ts`).**
+
+Die acht Achsen beschreiben, *welches* Gefühl es ist; die Dauer ändert das meist nicht (Furcht bleibt Furcht), aber wie stark es sich anfühlt und was es kostet. Deshalb zwei Zustandsgrößen, die sich über die Zeit ändern, und eine Eigenschaft des Trägers:
+
+- **Reserve (K, gab es schon):** leert sich bei gebundener Energie, füllt sich in Ruhe.
+- **Gewöhnung (neu, Bezugspunkt für Valenz und Energie):** Herleitung: Ein Gefühl ist eine Lage im Vergleich zur Erwartung (Joffily & Coricelli 2013), und die Erwartung lernt. Der Bezugspunkt zieht der Lage nach; empfunden wird die Lage minus ein Anteil des Bezugspunkts. Daraus folgen ohne weitere Annahmen:
+  - *Anpassung:* Anhaltende Freude oder Trauer fühlt sich schwächer an, aber nicht ganz neutral (unvollständige Anpassung, Gewicht 0,5 für Valenz, 0,6 für Energie; Setzung).
+  - *Gegenreaktion:* Endet eine lange Lage, kippt das Gefühl kurz ins Gegenteil: nach langer Trauer fühlt sich das Neutrale wie Erleichterung an, nach langer Freude wie Verlust (Solomon & Corbit 1974).
+  - *Rückweg:* In der neuen Lage wandert der Bezugspunkt zurück; man kommt aus der Gewöhnung heraus, und zwar umso schneller, je vorhersehbarer die Lage ist.
+  - *Sensibilisierung:* Unangenehmes, das man weder vorhersehen noch beeinflussen kann (V < 0, hohe Ungewissheit, wenig Macht), kehrt die Anpassung um und wird stärker (Gewöhnung und Sensibilisierung als Gegenprozesse, Groves & Thompson 1970). Panik gewöhnt sich deshalb im Modell nicht weg.
+  - *Energie über die Zeit:* Der Zeitraffer rechnet mit dem Empfundenen; wer sich gewöhnt, verbraucht weniger Reserve.
+- **Körper (Eigenschaft des Trägers):** Nur mit Körper leert und füllt sich die Reserve (`lapseStep(..., { body })`). Ohne Körper bleibt sie konstant; „ohne Körper keine Erschöpfung“ folgt damit aus dem Modell. Gewöhnung gilt für jeden, der lernt, also auch für eine KI.
+
+Was Gewöhnung bedeutet:
+- *Positiv:* Entlastung und Widerstandskraft (man kommt über Verluste hinweg), Abbau von Furcht, wenn das Befürchtete ausbleibt, weniger Energieverbrauch.
+- *Negativ:* Freude und Dankbarkeit verblassen (man nimmt Gutes für selbstverständlich), Warnsignale stumpfen ab (Missstände werden normal), und die Gegenreaktion beim Ende einer angenehmen Lage kann zum Verlangen nach mehr werden.
+- *Heraus:* Ja. Eine Veränderung der Lage, Pausen und bewusste Aufmerksamkeit setzen den Bezugspunkt zurück oder halten ihn auf; nur die Gegenreaktion muss man dabei durchqueren.
+- Lange Dauer verwandelt ein Gefühl in eine Stimmung; das bleibt ein Hinweis, keine Achse.
+
+Noch offen: Darstellung im Bild (beim Umbau „eine Achse, ein Element“), Gewöhnung im Zeitraffer des Atlas und in der Story mitführen, Ungewissheit als dritte lernende Größe (Erfahrung macht Ausgänge vorhersehbarer; Grundlage für das Verlernen von Furcht) prüfen.
+
+Quellen (Abstract bzw. Übersicht gelesen, Original zu prüfen): Thompson & Spencer 1966; Groves & Thompson 1970 (Gewöhnung und Sensibilisierung); Solomon & Corbit 1974 (Gegenprozess); Diener, Lucas & Scollon 2006 (unvollständige, individuell verschiedene Anpassung, Sollwerte nicht neutral). Zu prüfen, nicht gelesen: Frederick & Loewenstein 1999; Helson 1964 (Anpassungsniveau).
 
 ## Klangmodell – neu gefasst am 30.11.2026, noch nicht gebaut
 
@@ -377,6 +395,7 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 ### Gesammelte Dialoge (Rohfassung, bis der Bereich gebaut ist)
 
 - **30.11.2026 · Bildsprache, Dauer, Energie über die Zeit · Claude Opus 5.5.** *Frage:* Lässt sich jede Dimension isoliert im Bild erklären, passen acht Elemente zu acht Achsen, fehlt eine Dimension wie die Dauer, und müsste sich die Energie über die Zeit ändern, je nachdem ob sie unbegrenzt ist oder gesammelt werden muss? *Antwort:* Heute wirken die Achsen „viele zu viele“; Vorschlag „eine Achse, ein Element“ plus Haushalt und Kontext. Keine neunte Achse, sondern Dauer als Dynamik: Gewöhnung als zweite Zustandsgröße neben der Reserve, Erholung als Eigenschaft des Körpers. *Ergebnis:* Abschnitt „Bildsprache: eine Achse, ein Element – Vorschlag zur Entscheidung“.
+- **30.11.2026 · Gewöhnung bei Gefühlen · Claude Opus 5.5.** *Frage des Auftraggebers:* Organismen gewöhnen sich und passen sich an. Inwiefern trifft das auf Gefühle zu, kommt man wieder heraus, und was bedeutet Gewöhnung positiv wie negativ? Die Entscheidung, sie einzubauen, liegt bei der KI. *Antwort:* Ja, als lernender Bezugspunkt: Anpassung, Gegenreaktion, Rückweg, Sensibilisierung bei unkontrollierbarem Übel; positiv Entlastung, negativ Abstumpfung. *Ergebnis:* im Modell gebaut; der Satz in Kapitel 4, Panik verliere durch Gewöhnung an Wirkung, war nach dem Modell falsch und ist korrigiert. Dazu die Regel: Fragen an den Auftraggeber immer mit bevorzugter Option.
 
 ## Welches Modell für welche Arbeit
 

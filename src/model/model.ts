@@ -121,13 +121,92 @@ export function derive(c: Coords) {
   };
 }
 
-// Zeitraffer: Reserve und Umfeld verändern sich gegenseitig (Modellannahme).
-// Die Aktivierung eines Gefühls bleibt gleich; was sich erschöpft oder auffüllt, ist die Reserve.
+// --- Gewöhnung --------------------------------------------------------------
+// Ein Gefühl ist eine Lage im Vergleich zu dem, was man erwartet; und die Erwartung
+// lernt (vgl. Joffily & Coricelli 2013: Gefühle aus der Abweichung von der Erwartung).
+// Wer lange in einer Lage bleibt, verschiebt seinen Bezugspunkt dorthin. Daraus folgt:
+//   - Anpassung: Dieselbe Lage fühlt sich mit der Zeit schwächer an, aber nicht ganz
+//     neutral (unvollständige Anpassung; Diener, Lucas & Scollon 2006).
+//   - Gegenreaktion: Endet die Lage, kippt das Gefühl kurz ins Gegenteil, weil der
+//     Bezugspunkt noch auf der alten Lage steht (Solomon & Corbit 1974).
+//   - Rückweg: Der Bezugspunkt wandert zur neuen Lage; man kommt aus der Gewöhnung heraus.
+//   - Sensibilisierung: Unangenehmes, das man weder vorhersehen noch beeinflussen kann,
+//     wird mit der Zeit eher stärker als schwächer (Groves & Thompson 1970: Gewöhnung und
+//     Sensibilisierung als zwei Gegenprozesse).
+// Gewöhnung betrifft Valenz und Energie, den Kern des Empfindens. Die übrigen Achsen
+// beschreiben den Aufbau der Lage und bleiben, wie sie sind. Alle Gewichte sind Setzungen.
+
+/** Bezugspunkt, an den man sich gewöhnt hat (in Achseneinheiten). Zustandsgröße wie die Reserve. */
+export interface Habit {
+  V: number;
+  E: number;
+}
+/** Ruhelage, zu der der Bezugspunkt ohne Erfahrung steht */
+export const HABIT_BASE: Habit = { V: 0, E: 40 };
+export const HABIT = {
+  /** wie viel einer dauerhaften Lage man höchstens „wegerwartet“ (Valenz, Energie) */
+  alphaV: 0.5,
+  alphaE: 0.6,
+  /** wie stark Sensibilisierung die Anpassung umkehren kann */
+  beta: 0.3,
+  /** Lerntempo des Bezugspunkts je Modellsekunde (Zeitkonstante 20 s) */
+  rate: 0.05
+};
+
+/** Sensibilisierung: unangenehm, unvorhersehbar und nicht beeinflussbar zugleich (0..1) */
+export function sensitization(c: Coords) {
+  return clamp(Math.max(0, -c.V / 100) * (c.H / 100) * (1 - c.M / 100));
+}
+
+/** Wirksamer Anpassungsanteil: positiv = Gewöhnung, negativ = Sensibilisierung */
+export function adaptationGain(c: Coords, alpha = HABIT.alphaV) {
+  return alpha - (alpha + HABIT.beta) * sensitization(c);
+}
+
+/** Wie schnell der Bezugspunkt nachzieht: Unvorhersehbares lernt man langsamer */
+export const adaptationRate = (c: Coords) => HABIT.rate * (1 - 0.8 * (c.H / 100));
+
+/** Was tatsächlich empfunden wird: die Lage im Vergleich zum Bezugspunkt */
+export function felt(c: Coords, habit: Habit = HABIT_BASE): Coords {
+  return {
+    ...c,
+    V: clamp(c.V - adaptationGain(c, HABIT.alphaV) * (habit.V - HABIT_BASE.V), RANGE.V.min, RANGE.V.max),
+    E: clamp(c.E - adaptationGain(c, HABIT.alphaE) * (habit.E - HABIT_BASE.E), RANGE.E.min, RANGE.E.max)
+  };
+}
+
+/** Der Bezugspunkt zieht der Lage nach */
+export function habitStep(c: Coords, habit: Habit, dtSeconds: number): Habit {
+  const k = 1 - Math.exp(-adaptationRate(c) * dtSeconds);
+  return { V: habit.V + (c.V - habit.V) * k, E: habit.E + (c.E - habit.E) * k };
+}
+
+/** Wie weit man sich an die jetzige Lage gewöhnt hat (0 = neu, 1 = ganz) */
+export function habituation(c: Coords, habit: Habit) {
+  const dv = c.V - HABIT_BASE.V;
+  const de = c.E - HABIT_BASE.E;
+  const span = Math.hypot(dv, de);
+  if (span < 1) return 0;
+  return clamp(((habit.V - HABIT_BASE.V) * dv + (habit.E - HABIT_BASE.E) * de) / (span * span));
+}
+
+// Zeitraffer: Reserve, Umfeld und (wenn mitgeführt) Gewöhnung verändern sich (Modellannahme).
+// Die Lage bleibt gleich; was sich ändert, sind Reserve, Umfeld und der Bezugspunkt.
+// Gezählt wird das Empfundene: Wer sich gewöhnt hat, verbraucht weniger.
+// Ohne Körper (body = 0) erschöpft und erholt sich nichts: Die Reserve bleibt, wie sie ist.
 export const LAPSE = { kK: 0.16, kR: 0.3, threshold: 0.14, speed: 2.5 };
 
-export function lapseStep(c: Coords, dtSeconds: number) {
-  const m = derive(c);
-  const dK = LAPSE.kK * (m.e * m.net + 0.04 * (1 - m.e));
+export interface LapseOptions {
+  /** 1 = mit Körper (Reserve leert und füllt sich), 0 = ohne */
+  body?: number;
+  /** Bezugspunkt der Gewöhnung; ohne Angabe wird keine Gewöhnung gerechnet */
+  habit?: Habit;
+}
+
+export function lapseStep(c: Coords, dtSeconds: number, options: LapseOptions = {}) {
+  const body = clamp(options.body ?? 1);
+  const m = derive(options.habit ? felt(c, options.habit) : c);
+  const dK = body * LAPSE.kK * (m.e * m.net + 0.04 * (1 - m.e));
   const opening = Math.max(0, m.give * m.e * Math.max(0, m.v) - LAPSE.threshold) * (1 - m.r);
   const closing = 0.8 * (1 - m.b) * Math.max(0, -m.v) * m.e * Math.max(0, m.a) * m.r;
   const dR = LAPSE.kR * (opening - closing);
@@ -136,7 +215,8 @@ export function lapseStep(c: Coords, dtSeconds: number) {
     K: clamp(c.K + dK * 100 * dtSeconds, 0, 100),
     R: clamp(c.R + dR * 100 * dtSeconds, 0, 100)
   };
-  return { next, dK, dR };
+  const habit = options.habit ? habitStep(c, options.habit, dtSeconds) : undefined;
+  return { next, dK, dR, habit };
 }
 
 export function axisDistance(c1: AxisCoords, c2: AxisCoords) {

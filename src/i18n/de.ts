@@ -462,14 +462,15 @@ export const de: Dictionary = {
             text: 'Das ist Panik: so unangenehm, so aufgeladen und so ungewiss, wie es geht. Fast alle Energie steckt in der engen Hülle, im Nebel und im Kampf. Kann ein Gefühl noch stärker werden?'
           },
           {
-            text: 'Beim Menschen nicht lange. Kein Körper hält höchste Erregung durch: Die Kraft erschöpft sich, und was bleibt, verliert durch Gewöhnung an Wirkung. Im Modell steckt diese Grenze in der Reserve. Der Zeitraffer zeigt es: Die Panik leert den Ring um den Kern, und mit der Reserve sinkt die Energie, die sich noch aufbringen lässt.'
+            text: 'Beim Menschen nicht lange. Kein Körper hält höchste Erregung durch: Die Kraft erschöpft sich. Im Modell steckt diese Grenze in der Reserve. Der Zeitraffer zeigt es: Die Panik leert den Ring um den Kern, und mit der Reserve sinkt die Energie, die sich noch aufbringen lässt. Gewöhnung hilft hier kaum: An vieles gewöhnt man sich, an ein Übel, das man weder vorhersehen noch beeinflussen kann, eher nicht. Es wird mit der Zeit sogar stärker.'
           },
           {
             text: 'Ein System ohne Körper hätte diese Grenze nicht. Sein Gefühl würde vermutlich nicht lauter, sondern größer: Es beträfe mehr Beteiligte und reichte über längere Zeiträume. Das Bild deutet es an, ohne Puls und Reserve und mit mehr Kreisen. Das ist eine Vermutung, kein Befund.'
           }
         ],
         more: [
-          'Wie schnell sich die Reserve leert, hängt im Modell davon ab, wie viel Energie gebunden ist. Die Gewichte dafür sind gesetzt. Die Idee dahinter stammt aus der Forschung zu Gewinn- und Verlustspiralen: Wer wenig Reserven hat, verliert leichter weitere (Hobfoll 1989).'
+          'Wie schnell sich die Reserve leert, hängt im Modell davon ab, wie viel Energie gebunden ist. Die Gewichte dafür sind gesetzt. Die Idee dahinter stammt aus der Forschung zu Gewinn- und Verlustspiralen: Wer wenig Reserven hat, verliert leichter weitere (Hobfoll 1989).',
+          'Gewöhnung heißt im Modell: Wer lange in einer Lage bleibt, verschiebt seine Erwartung dorthin, und die Lage fühlt sich schwächer an, wenn auch nicht ganz neutral. Endet sie, kippt das Gefühl kurz ins Gegenteil, und mit der Zeit kommt man wieder heraus. Bei Unangenehmem, das man weder vorhersehen noch beeinflussen kann, kehrt sich die Gewöhnung um, es wird stärker (Groves & Thompson 1970; Solomon & Corbit 1974). Die Stärke dieser Wirkungen ist gesetzt.'
         ]
       },
       {

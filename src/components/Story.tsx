@@ -95,7 +95,7 @@ export function Story({ dict, lang, slugsByLocale }: { dict: Dictionary; lang: s
         if (!prev) return prev;
         const total = STORY_STEPS[prev.index].lapseSeconds ?? 0;
         const elapsed = prev.elapsed + LAPSE_TICK;
-        return { ...prev, coords: lapseStep(prev.coords, LAPSE_TICK).next, elapsed, running: elapsed < total };
+        return { ...prev, coords: lapseStep(prev.coords, LAPSE_TICK, { body: STORY_STEPS[prev.index].body }).next, elapsed, running: elapsed < total };
       });
     }, 100);
     return () => window.clearInterval(id);
