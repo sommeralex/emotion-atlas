@@ -67,6 +67,19 @@ export const de: Dictionary = {
     }
   },
   catalog: { heading: 'Katalog ({count})' },
+  tools: {
+    label: 'Werkzeuge',
+    tabs: {
+      achsen: 'Achsen',
+      umstaende: 'Umstände',
+      ablaeufe: 'Abläufe',
+      katalog: 'Katalog',
+      verortung: 'Verortung',
+      lesen: 'Bild lesen'
+    },
+    stageSmaller: 'Bild verkleinern',
+    stageLarger: 'Bild vergrößern'
+  },
   stage: {
     nearest: 'am nächsten',
     similarity: '{p} % Übereinstimmung, danach {name} ({p2} %)',

@@ -24,6 +24,7 @@ import {
 } from '@/model/model';
 import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
+import { Segmented } from './Segmented';
 import { useWidth } from './useWidth';
 
 const COLORS: Record<string, string> = Object.fromEntries(EMOTIONS.map((em) => [em.id, emotionColor(em.coords)]));
@@ -893,27 +894,23 @@ export function Verortung({ coords, activeId, onSelect, dict, lang }: Omit<ViewP
   const [tab, setTab] = useState<Tab>('profil');
   const [ref, width] = useWidth<HTMLDivElement>();
   return (
-    <section className="mx-auto max-w-[1600px] px-4 pb-8 sm:px-6">
-      <div className="rounded-2xl border border-line bg-surface p-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
-            <Compass className="h-4 w-4 text-accent" aria-hidden />
-            {dict.locate.heading}
-          </h2>
-          <div role="tablist" className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-sunken p-1 sm:grid-cols-6">
-            {TABS.map((id) => (
-              <button
-                key={id}
-                role="tab"
-                aria-selected={tab === id}
-                onClick={() => setTab(id)}
-                className={`min-h-11 rounded-lg px-1.5 text-xs font-semibold sm:px-3 ${tab === id ? 'bg-accent-soft text-accent-ink' : 'text-muted hover:text-ink'}`}
-              >
-                {dict.locate.tabs[id].label}
-              </button>
-            ))}
-          </div>
-        </div>
+    <section aria-labelledby="locate-heading" className="rounded-2xl border border-line bg-surface p-4">
+      <div className="flex flex-col gap-3">
+        <h2 id="locate-heading" className="flex items-start gap-2 text-sm font-bold text-ink">
+          <Compass className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
+          <span className="min-w-0 break-words hyphens-auto">{dict.locate.heading}</span>
+        </h2>
+        <Segmented
+          ids={TABS}
+          current={tab}
+          onChange={setTab}
+          labelledBy="locate-heading"
+          className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-sunken p-1 sm:grid-cols-6 lg:grid-cols-3 2xl:grid-cols-6"
+        >
+          {(id) => dict.locate.tabs[id].label}
+        </Segmented>
+      </div>
+      <div>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{dict.locate.tabs[tab].hint}</p>
         <div ref={ref} className="mt-3">
           {tab === 'profil' && <ProfileView coords={coords} activeId={activeId} onSelect={onSelect} width={width} dict={dict} />}

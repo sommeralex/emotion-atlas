@@ -174,3 +174,20 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Atlas: Die Bühne steht beim Bedienen fest (Handy: oben, bis 42 % der Höhe, darunter die
+   Reiterleiste; Desktop: eigene Spalte, Reiterleiste oben in der Werkzeugspalte). Fokus und
+   Anker sollen unter der festen Fläche landen, nicht dahinter. */
+@media (max-width: 1023px) {
+  html:has(.atlas-root) {
+    scroll-padding-top: calc(42svh + 7.5rem);
+  }
+  html:has(.atlas-root[data-stage='small']) {
+    scroll-padding-top: calc(24svh + 7.5rem);
+  }
+}
+@media (min-width: 1024px) {
+  html:has(.atlas-root) {
+    scroll-padding-top: 8rem;
+  }
+}

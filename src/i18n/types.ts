@@ -113,6 +113,13 @@ export interface Dictionary {
   };
   layers: Record<'1' | '2' | '3', { name: string; note: string }>;
   catalog: { heading: string };
+  /** Reiter des Atlas: Die Bühne bleibt sichtbar, die Werkzeuge daneben bzw. darunter wechseln */
+  tools: {
+    label: string;
+    tabs: Record<'achsen' | 'umstaende' | 'ablaeufe' | 'katalog' | 'verortung' | 'lesen', string>;
+    stageSmaller: string;
+    stageLarger: string;
+  };
   stage: {
     nearest: string;
     similarity: string;

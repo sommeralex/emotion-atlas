@@ -27,10 +27,11 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 
 - Jede Seite funktioniert ab 360 px Breite ohne waagrechtes Scrollen.
 - Jedes Bedienelement hat mindestens 44 × 44 px Trefferfläche (`min-h-11`, `min-w-11`). Kleine Punkte in Grafiken bekommen eine unsichtbare größere Trefferfläche.
+- Atlas: Die Bühne bleibt beim Bedienen sichtbar (Handy oben fest, Desktop eigene Spalte); die Werkzeuge liegen in einer Ebene Reiter (`Tabs.tsx`, WAI-ARIA). Ansichten und Ebenen innerhalb eines Reiters sind Umschalter (`Segmented.tsx`, `aria-pressed`), keine zweite Reiterebene. Kein `overflow-hidden` an Vorfahren der festen Bühne (zerstört `sticky`), `overflow-x-clip` verwenden.
 - Nichts darf nur über Hover erreichbar sein. Hover und `title` dürfen nur ergänzen; alles geht auch per Tippen und per Tastatur.
 - Schieberegler nutzen die Klasse `atlas-range` (große Griffe, senkrechtes Wischen scrollt die Seite).
 - `prefers-reduced-motion` wird beachtet (die Szene läuft dann langsamer, ohne Zittern).
-- Prüfen bei 390 px (Handy), 768 px (Tablet), 1024 und 1280 px (schmale Spalten des Dreispalten-Layouts) und 1440 px (Desktop). Lange deutsche Wörter in schmalen Spalten: `min-w-0 break-words hyphens-auto`.
+- Prüfen bei 390 px (Handy), 768 px (Tablet), 1024 und 1280 px (schmale Werkzeugspalte neben der Bühne) und 1440 px (Desktop). Lange deutsche Wörter in schmalen Spalten: `min-w-0 break-words hyphens-auto`.
 - Der Sprachschalter ist ein normaler Link, kein `next/link`, damit beim Sprachwechsel `<html lang>` sauber neu geladen wird. Das Theme-Skript (`src/components/themeScript.ts`) läuft blockierend im `<head>` des Root-Layouts, damit ein gewähltes Schema nicht aufblitzt; das ist nur sicher, solange das Root-Layout nie im Browser neu gezeichnet wird, also solange der Sprachschalter eine echte Seitennavigation bleibt. „auto“ greift zusätzlich über `@media (prefers-color-scheme: dark)` in `app/globals.css`.
 - Entwicklungsserver über die Netzwerkadresse (z. B. Handy im WLAN): `next.config.ts` gibt die eigenen IPv4-Adressen frei; nach Änderungen an der Konfiguration den Server neu starten.
 
