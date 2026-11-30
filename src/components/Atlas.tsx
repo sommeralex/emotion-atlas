@@ -57,6 +57,7 @@ import { advancePhases, drawScene, newPhases } from '@/model/scene';
 import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
 import { LanguageSwitch, SiteNav, ThemeSwitch } from './HeaderControls';
+import { Legend, XrayToggle, xrayLabels } from './Legend';
 import { useSound } from './useSound';
 import { Verortung } from './Verortung';
 
@@ -73,7 +74,8 @@ const ICONS: Record<Key, LucideIcon> = {
   K: BatteryMedium
 };
 
-const BUDGET_COLORS = { shell: '#64748b', fog: '#8b85ad', fight: '#c2410c', leak: '#a8a29e', avail: '#10b981' } as const;
+// Farben der Haushaltsanteile als Tokens (globals.css), gleich in beiden Schemata gut lesbar
+const BUDGET_COLORS = { shell: 'bg-budget-shell', fog: 'bg-budget-fog', fight: 'bg-budget-fight', leak: 'bg-budget-leak', avail: 'bg-budget-avail' } as const;
 const BUDGET_KEYS = ['shell', 'fog', 'fight', 'leak', 'avail'] as const;
 const pct = (x: number) => Math.round(clamp(x) * 100);
 const intensityLevel = (x: number) => (x < 0.35 ? 0 : x < 0.55 ? 1 : x < 0.75 ? 2 : 3);
@@ -107,6 +109,12 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
   const feltCoords = useMemo(() => felt(coords, habit), [coords, habit]);
   const drawRef = useRef<Coords>(feltCoords);
   const labelsRef = useRef({ self: dict.stage.canvasSelf, other: dict.stage.canvasOther });
+  // Röntgenblick: Namen der Elemente direkt im Bild
+  const [xray, setXray] = useState(false);
+  const xrayRef = useRef<Record<string, string> | undefined>(undefined);
+  useEffect(() => {
+    xrayRef.current = xray ? xrayLabels(dict) : undefined;
+  }, [xray, dict]);
 
   useEffect(() => {
     targetRef.current = coords;
@@ -247,7 +255,8 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
     if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Bei jedem Bild neu gelesen, damit eine spätere Änderung der Einstellung sofort gilt
+    const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     const phases = newPhases();
     let frame = 0;
     let last = performance.now();
@@ -274,8 +283,8 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
       const tc = drawRef.current;
       const k = 1 - Math.exp(-dt / 0.22);
       for (const key of ALL_KEYS) sc[key] += (tc[key] - sc[key]) * k;
-      advancePhases(phases, derive(sc), dt, reduced);
-      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current);
+      advancePhases(phases, derive(sc), dt, reducedMedia.matches);
+      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current, { xray: xrayRef.current });
       frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);
@@ -307,7 +316,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
           min={RANGE[key].min}
           max={RANGE[key].max}
           value={value}
-          aria-valuetext={`${ax.levels[Math.round(((value - RANGE[key].min) / (RANGE[key].max - RANGE[key].min)) * 4)]} (${value})`}
+          aria-valuetext={fmt(dict.format.levelValue, { level: ax.levels[Math.round(((value - RANGE[key].min) / (RANGE[key].max - RANGE[key].min)) * 4)], value: value.toLocaleString(lang) })}
           onChange={(ev) => changeAxis(key, ev.target.value)}
           className="atlas-range"
         />
@@ -343,7 +352,6 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
             <button
               type="button"
               onClick={sound.toggle}
-              aria-pressed={sound.on}
               className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-sm text-ink-2 hover:text-ink"
             >
               {sound.on ? <Volume2 className="h-4 w-4 text-accent" aria-hidden /> : <VolumeX className="h-4 w-4" aria-hidden />}
@@ -378,7 +386,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                     <div className="mt-0.5 text-xs text-muted">{ax.question}</div>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-2">{ax.picture}</p>
                     <p className="mt-1.5 text-[11px] text-faint">
-                      {dict.guide.basisLabel}: {ax.basis}
+                      {fmt(dict.format.labeled, { label: dict.guide.basisLabel, text: ax.basis })}
                     </p>
                   </div>
                 );
@@ -398,7 +406,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                 <div className="mt-0.5 text-xs text-muted">{dict.guide.habit.question}</div>
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-2">{dict.guide.habit.picture}</p>
                 <p className="mt-1.5 text-[11px] text-faint">
-                  {dict.guide.basisLabel}: {dict.guide.habit.basis}
+                  {fmt(dict.format.labeled, { label: dict.guide.basisLabel, text: dict.guide.habit.basis })}
                 </p>
               </div>
             </div>
@@ -533,20 +541,33 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
             </div>
             <div className="mt-3 flex h-4 gap-px overflow-hidden rounded-full bg-sunken">
               {BUDGET_KEYS.map((key) => (
-                <div key={key} style={{ width: `${clamp(model[key]) * 100}%`, background: BUDGET_COLORS[key] }} />
+                <div key={key} className={BUDGET_COLORS[key]} style={{ width: `${clamp(model[key]) * 100}%` }} />
               ))}
             </div>
             <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3 2xl:grid-cols-5">
               {BUDGET_KEYS.map((key) => (
                 <div key={key} className="min-w-0 break-words text-xs leading-tight">
                   <div className="flex items-center gap-1.5 font-semibold text-ink">
-                    <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: BUDGET_COLORS[key] }} />
+                    <span className={`h-2.5 w-2.5 shrink-0 rounded-sm ${BUDGET_COLORS[key]}`} />
                     {dict.budget.parts[key].label}
                   </div>
-                  <div className="mt-0.5 font-mono tabular-nums text-ink">{pct(model[key])} %</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-ink">{fmt(dict.format.percent, { p: pct(model[key]).toLocaleString(lang) })}</div>
                   <div className="text-faint">{fmt(dict.budget.inPicture, { picture: dict.budget.parts[key].picture })}</div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* LEGENDE: jedes Element im Bild */}
+          <div className="rounded-2xl border border-line bg-surface p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="atlas-legend" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-2">
+                {dict.legend.heading}
+              </h2>
+              <XrayToggle dict={dict} on={xray} onChange={setXray} />
+            </div>
+            <div className="mt-2">
+              <Legend dict={dict} lang={lang} coords={feltCoords} headingId="atlas-legend" />
             </div>
           </div>
 
@@ -641,15 +662,15 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
             <div className="mt-1.5 flex flex-wrap gap-x-3 text-xs">
               <span className="flex items-center gap-1 text-good">
                 <span className="inline-block h-0.5 w-3 bg-good" />
-                {dict.axes.K.name} {Math.round(coords.K)}
+                {fmt(dict.format.nameValue, { name: dict.axes.K.name, value: Math.round(coords.K).toLocaleString(lang) })}
               </span>
               <span className="flex items-center gap-1 text-warm">
                 <span className="inline-block h-0.5 w-3 bg-warm" />
-                {dict.axes.R.name} {Math.round(coords.R)}
+                {fmt(dict.format.nameValue, { name: dict.axes.R.name, value: Math.round(coords.R).toLocaleString(lang) })}
               </span>
               <span className="flex items-center gap-1 text-accent">
                 <span className="inline-block h-0.5 w-3 bg-accent" />
-                {dict.lapse.habit} {Math.round(habituation(coords, habit) * 100)} %
+                {fmt(dict.format.nameValue, { name: dict.lapse.habit, value: fmt(dict.format.percent, { p: Math.round(habituation(coords, habit) * 100).toLocaleString(lang) }) })}
               </span>
             </div>
             <div className={`mt-2 flex items-start gap-1.5 text-sm font-semibold ${verdict.tone}`}>

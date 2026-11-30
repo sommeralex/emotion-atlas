@@ -21,7 +21,7 @@ Stand: 30.11.2026, nachts.
 
 **Seit dem Entwurf gebaut (30.11.2026):** Gewöhnung und körperabhängige Reserve im Modell, Bildsprache „eine Achse, ein Element“ mit Test, Lesehilfe neu.
 
-**Was als Nächstes kommt:** Abschnitt „Reihenfolge“. Er ist am 30.11.2026 priorisiert worden und wird Schritt für Schritt abgearbeitet; erledigte Schritte werden dort durchgestrichen. **Nächster Schritt: 1 (Absichern), danach F1 bis F5 (Fundament), dann die Story.**
+**Was als Nächstes kommt:** Abschnitt „Reihenfolge“. Er ist am 30.11.2026 priorisiert worden und wird Schritt für Schritt abgearbeitet; erledigte Schritte werden dort durchgestrichen. **Nächster Schritt: F2 (Ungewissheit als Möglichkeitsfächer), danach F3 bis F5, dann die Story.**
 
 ## Wozu die Seite da ist
 
@@ -298,6 +298,8 @@ Was Gewöhnung bedeutet:
 
 Noch offen: Darstellung im Bild (beim Umbau „eine Achse, ein Element“), Gewöhnung im Zeitraffer des Atlas und in der Story mitführen, Ungewissheit als dritte lernende Größe (Erfahrung macht Ausgänge vorhersehbarer; Grundlage für das Verlernen von Furcht) prüfen.
 
+Weitere Quellen der Lesehilfe, bisher nicht im Plan geführt (Befund der Regelprüfung vom 30.11.2026), alle zu prüfen: Valdez & Mehrabian 1994 (Helligkeit und Sättigung); Meier & Robinson 2004 (oben = gut); Fredrickson 2001 (Aufwärtsspiralen); WCAG 2.3.1 (höchstens drei Blitze pro Sekunde).
+
 Quellen (Abstract bzw. Übersicht gelesen, Original zu prüfen): Thompson & Spencer 1966; Groves & Thompson 1970 (Gewöhnung und Sensibilisierung); Solomon & Corbit 1974 (Gegenprozess); Diener, Lucas & Scollon 2006 (unvollständige, individuell verschiedene Anpassung, Sollwerte nicht neutral). Zu prüfen, nicht gelesen: Frederick & Loewenstein 1999; Helson 1964 (Anpassungsniveau).
 
 ## Fundament: Hat jedes Bildelement Hand und Fuß? – Prüfauftrag vom 30.11.2026
@@ -479,8 +481,8 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 
 | # | Schritt | Inhalt | Braucht | Größe | Wer |
 |---|---|---|---|---|---|
-| 1 | **Absichern** | Unabhängige Regelprüfung durch einen separaten Agenten (kalibriert mit eingebautem Fehler in einer Kopie) und die Befunde beheben. Dazu bekannte kleine Mängel: kurzes Aufblitzen des Farbschemas (asynchrones `theme.js`), Atlas-Kopfzeile auf dem Handy (vier Zeilen), Verortung: Symbole im Vergleich, überdeckte Beschriftungen in Rad und Karte. | – | S | KI |
-| F1 | **Legende und Inventar** | Alle sichtbaren Elemente mit Bedeutung, aktuellem Wert und Begründung neben dem Bild (Atlas und Story), Röntgenblick als Schalter; Asche richtig zuordnen; die Formen der Macht auf eine reduzieren. Abschnitt „Fundament“. | 1 | M | KI |
+| 1 | ~~**Absichern**~~ (erledigt 30.11.2026: Regelprüfung durch separaten Agenten, Kalibrierfehler gefunden; Befunde behoben, Rest unter „Offen“) | Unabhängige Regelprüfung durch einen separaten Agenten (kalibriert mit eingebautem Fehler in einer Kopie) und die Befunde beheben. Dazu bekannte kleine Mängel: kurzes Aufblitzen des Farbschemas (asynchrones `theme.js`), Atlas-Kopfzeile auf dem Handy (vier Zeilen), Verortung: Symbole im Vergleich, überdeckte Beschriftungen in Rad und Karte. | – | S | KI |
+| F1 | ~~**Legende und Inventar**~~ (erledigt 30.11.2026: `SCENE_ELEMENTS`, `legend.ts`, Legende im Atlas und als Fenster in der Story, Röntgenblick, Macht als eine Form, Regel 5, Test `tests/legend.test.ts`) | Alle sichtbaren Elemente mit Bedeutung, aktuellem Wert und Begründung neben dem Bild (Atlas und Story), Röntgenblick als Schalter; Asche richtig zuordnen; die Formen der Macht auf eine reduzieren. Abschnitt „Fundament“. | 1 | M | KI |
 | F2 | **Ungewissheit als Möglichkeitsfächer** | Zweige nach Entropie (1 bis 8), Deckkraft = Wahrscheinlichkeit, Sichtweite; Fächer zeigt nach der Zeitrichtung; Wellen der Hülle und suchende Bahnen entfallen; Test und Lesehilfe anpassen. | F1 | M | KI |
 | F3 | **Kapazität des Trägers: Tier, Mensch, KI** | Regler vom einfachen Tier bis zur Super-KI; erreichbare Bereiche je Achse; Ebenen werden abgeleitet statt gesetzt; Befund zu Ebene-3-Zuständen, die im menschlichen Bereich liegen. | F1 | M | KI |
 | F4 | **Wörter verorten** | Gefühlsrad (rund 130 Wörter) und kulturell besondere Wörter mit Koordinaten, von Hand gesetzt und **vor** F5 festgeschrieben; Abstände, Dichten, Lücken; Urteile über andere kennzeichnen. | – | M | KI, Prüfung nach Gefühl: Auftraggeber |
@@ -538,3 +540,5 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 - Verortung → Rad & Karte (`src/components/Verortung.tsx`, `placeLabels`, `WheelView`, `MapView`): Beim Anklicken eines Punkts in dichten Gruppen (z. B. *Furcht*) überdecken Nachbarpunkte und der Auswahlring derzeit den Text. Alle Beschriftungen (vor allem das ausgewählte Gefühl) künftig in einer eigenen obersten Ebene nach allen Punkten/Ringen zeichnen, mit deckendem Hintergrund-Halo/Badge (`surface`), sowie Ausweichpositionen ober-/unterhalb oder kurzer Hinweislinie vorsehen.
 - Eigenen Atlas-Bereich **Dialoge & Fragen** (`/[lang]/dialoge`, strukturierte Dialogdaten + Suche/Filter nach Themen und aktivem KI-Modell, DE/EN) aufbauen und die bereits geführten Schlüsseldialoge einpflegen.
 - Fullscreen-API auf dem iPhone: aktuellen Stand prüfen.
+- Reiter in Atlas (Ebenen) und Verortung: Das Muster für Reiter ist unvollständig (keine Pfeiltasten, kein `tabpanel`/`aria-controls`). Befund der Regelprüfung vom 30.11.2026; beim nächsten Umbau der Verortung beheben.
+- Reduzierte Bewegung: Die Szene läuft langsamer, aber Nebel und suchende Bahnen schwingen weiter; mit F2 (Möglichkeitsfächer) neu bewerten.

@@ -22,6 +22,12 @@
   --color-good: var(--good);
   --color-bad: var(--bad);
   --color-stage: #05070b;
+  /* Anteile des Energiehaushalts: Datenfarben, in beiden Schemata gleich und lesbar */
+  --color-budget-shell: #64748b;
+  --color-budget-fog: #8b85ad;
+  --color-budget-fight: #c2410c;
+  --color-budget-leak: #a8a29e;
+  --color-budget-avail: #10b981;
 }
 
 :root {
@@ -150,6 +156,14 @@ body {
   html:has(.story-root) {
     scroll-padding-top: 46svh;
   }
+}
+
+/* Punkte in den Grafiken der Verortung: Fokusring nur bei Tastaturfokus */
+.atlas-dot-focus {
+  stroke: transparent;
+}
+.atlas-dot:focus-visible .atlas-dot-focus {
+  stroke: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

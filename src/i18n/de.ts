@@ -29,7 +29,7 @@ export const de: Dictionary = {
       'Kantige Formen wirken bedrohlich, runde freundlich (Bar & Neta 2006).',
       'Größenverhältnisse werden als Macht gelesen (Schubert 2005).',
       'Oben und hell steht für gut, Absinken für Verlust (Meier & Robinson 2004). Zeit wird von links nach rechts gedacht (Santiago u. a. 2007).',
-      'Das Tempo liegt zwischen ruhigem Atem (0,1 Hz) und schnellem Puls (1,8 Hz) und bleibt unter der Flimmergrenze von 3 Hz.',
+      'Das Tempo liegt zwischen ruhigem Atem (0,1 Hz) und schnellem Puls (1,8 Hz) und bleibt unter drei Wechseln pro Sekunde, der Grenze für Blitze in den Richtlinien zur Barrierefreiheit (WCAG 2.3.1).',
       'Die anderen stehen in Kreisen von 5, 15 und 50: den Schichten, in denen Menschen Beziehungen halten (Dunbar).',
       'Gewinn- und Verlustspiralen: Wer Reserven hat, baut leichter auf, wer keine hat, verliert schneller (Hobfoll 1989; Fredrickson 2001).'
     ],
@@ -41,12 +41,13 @@ export const de: Dictionary = {
       'Die dritte Ebene ist spekulativ: ein Gedankenexperiment, kein Befund über künstliche Intelligenz.'
     ],
     basisLabel: 'Grundlage',
-    rulesHeading: 'Vier Regeln für das Zusammenspiel',
+    rulesHeading: 'Fünf Regeln für das Zusammenspiel',
     rules: [
       'Energie ist der Takt für alles: Sie bestimmt, wie schnell sich jedes Element bewegt und wie viele Teilchen es gibt.',
       'Die Weite gibt den Raum vor: Alle Elemente liegen innerhalb der Grenze.',
       'Der Haushalt bestimmt, wie viel zu sehen ist: Abwehr macht die Grenze dick, Ungewissheit den Nebel dicht, Kampf erzeugt Funken, Asche und Zacken an der Grenze, Abfluss die Fäden zu Verschlossenen. Was verfügbar bleibt, sind Kern und Strom.',
-      'Der Farbton ist die Lage auf dem Rad aus Valenz und Energie. Er ist die einzige Größe, die sich zwei Achsen bewusst teilen.'
+      'Der Farbton ist die Lage auf dem Rad aus Valenz und Energie. Er ist die einzige Größe, die sich zwei Achsen bewusst teilen.',
+      'Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen.'
     ],
     habit: {
       name: 'Gewöhnung',
@@ -300,7 +301,7 @@ export const de: Dictionary = {
       },
       bilanz: {
         label: 'Bilanz',
-        hint: 'Keine moralische Rangliste, sondern zwei messbare Größen im Modell: Waagrecht verbindet Weite und Wohlwollen (Wirkung für das Ganze), senkrecht zeigt die Energiebilanz (net), ob ein Zustand trägt oder auszehrt.'
+        hint: 'Keine moralische Rangliste, sondern zwei Größen, die das Modell aus gesetzten Gewichten berechnet: Waagrecht verbindet Weite und Valenz (Wirkung für das Ganze), senkrecht zeigt die Energiebilanz, ob ein Zustand Kraft aufbaut oder auszehrt.'
       }
     },
     example: 'z. B. {name}',
@@ -327,6 +328,119 @@ export const de: Dictionary = {
       zeroLine: 'Gleichgewicht',
       quadrants: ['eng & sparsam', 'weit & tragfähig', 'eng & kostspielig', 'weit, aber zehrend'],
       pointTitle: '{name}: Weite {breadth}, {valence}, Energiebilanz {net}'
+    }
+  },
+  format: {
+    percent: '{p} %',
+    nameValue: '{name} {value}',
+    labeled: '{label}: {text}',
+    pair: '{a} · {b}',
+    levelValue: '{level} ({value})',
+    axisArrow: '{axis} →'
+  },
+  legend: {
+    heading: 'Was du siehst',
+    intro: 'Jedes Element im Bild hat eine Bedeutung. Daneben steht, wie es gerade ausgeprägt ist; was im Moment nicht zu sehen ist, erscheint blass.',
+    hidden: 'gerade nicht zu sehen',
+    xray: 'Röntgenblick',
+    open: 'Was du siehst',
+    close: 'Schließen',
+    basisLabel: 'Grundlage',
+    pct: '{p} %',
+    count: '{n} andere',
+    cores: '{n} Kerne',
+    groups: { ich: 'Du selbst', grenze: 'Deine Grenze', verbrauch: 'Was verbraucht wird', andere: 'Die anderen', traeger: 'Wer fühlt' },
+    items: {
+      kern: {
+        name: 'Kern',
+        meaning: 'Du selbst. Seine Größe ist die Energie, die dir verfügbar bleibt, verstärkt durch dein Gewicht (Macht). Bei Angenehmem steigt er, bei Unangenehmem sinkt er (Valenz); sein Puls ist der Takt (Energie).',
+        basis: 'Größe als Macht: Schubert 2005; oben als gut: Meier & Robinson 2004'
+      },
+      ring: {
+        name: 'Ring um den Kern',
+        meaning: 'Deine Reserve, sobald du sie anzapfst. Ein voller Bogen heißt ausgeruht. Den Ring gibt es nur mit Körper.',
+        basis: 'Hobfoll 1989'
+      },
+      strom: {
+        name: 'Teilchen mit Schweif',
+        meaning: 'Die frei verfügbare Energie. Sie fließt nach innen, kreist oder drängt nach außen (Richtung); die Schweife zeigen, wohin.',
+        basis: 'Handlungstendenzen: Frijda 1986'
+      },
+      zeit: {
+        name: 'Spur und Fächer',
+        meaning: 'Wo du mit den Gedanken bist (Zeitrichtung): links eine verblassende Spur des Vergangenen, rechts ein gestrichelter Fächer des Kommenden.',
+        basis: 'Ortony, Clore & Collins 1988; Zeit von links nach rechts: Santiago u. a. 2007'
+      },
+      ziel: {
+        name: '„ich“ und „der andere“',
+        meaning: 'Woran es liegt (Auslöser): Bei „ich“ kehrt der Strom in einer Schleife zu dir zurück, bei „der andere“ bündelt er sich auf ein Gegenüber.',
+        basis: 'Smith & Ellsworth 1985; Weiner 1985'
+      },
+      huelle: {
+        name: 'Hülle',
+        meaning: 'Deine Grenze: wen du einschließt (Weite). Bei voller Weite verschwindet sie. Wellig wird sie, wenn du nicht weißt, wie es ausgeht (Ungewissheit).',
+        basis: 'Aron u. a. 1992'
+      },
+      panzer: {
+        name: 'Dicke Hülle mit Platten',
+        meaning: 'Abwehr: Energie, die gebunden ist, um eine enge Grenze zu halten. Nötig nur, wenn Unangenehmes oder Ungewisses sie abriegeln muss.',
+        basis: 'Setzung im Energiehaushalt'
+      },
+      kampf: {
+        name: 'Funken und Zacken',
+        meaning: 'Kampf: Energie, die sich am Unangenehmen abarbeitet. Die Funken fliegen in die Richtung der Kraft; mit viel Energie wird die Hülle kantig.',
+        basis: 'Kantig wirkt bedrohlich: Bar & Neta 2006'
+      },
+      nebel: {
+        name: 'Nebel',
+        meaning: 'Energie, die in Ungewissheit gebunden ist: Man sieht nicht klar, was kommt.',
+        basis: 'Setzung im Energiehaushalt'
+      },
+      asche: {
+        name: 'Asche',
+        meaning: 'Verbrauchte Energie aus Abwehr, Ungewissheit und Kampf zusammen. Sie glüht kurz und sinkt grau ab.',
+        basis: 'Setzung im Energiehaushalt'
+      },
+      offen: {
+        name: 'Runde helle Punkte',
+        meaning: 'Andere, die offen sind (Umfeld). Sie nehmen auf, was du gibst, und geben verstärkt zurück.',
+        basis: 'Rund wirkt freundlich: Bar & Neta 2006; Gegenseitigkeit: Nowak & Sigmund 1993'
+      },
+      verschlossen: {
+        name: 'Kantige matte Rauten',
+        meaning: 'Andere, die verschlossen sind (Umfeld). Sie schlucken, was sie bekommen, und geben nichts zurück.',
+        basis: 'Kantig wirkt abweisend: Bar & Neta 2006; Gegenseitigkeit: Nowak & Sigmund 1993'
+      },
+      kreise: {
+        name: 'Drei Kreise der anderen',
+        meaning: 'Die Menschen um dich: innen 5 Nahestehende, dann 15 Vertraute, außen 50 im weiteren Kreis. Wer näher ist, ist größer gezeichnet.',
+        basis: 'Schichten nach Dunbar'
+      },
+      faeden: {
+        name: 'Fäden',
+        meaning: 'Was du anderen gibst. Was zu Verschlossenen geht, fließt ab; der Wert ist dieser Abfluss.',
+        basis: 'Setzung im Energiehaushalt'
+      },
+      rueckfluss: {
+        name: 'Helle Lichter auf den Fäden',
+        meaning: 'Was von Offenen verstärkt zurückkommt.',
+        basis: 'Gegenseitigkeit: Nowak & Sigmund 1993'
+      },
+      netz: {
+        name: 'Netz zwischen den anderen',
+        meaning: 'Entsteht nur, wenn etwas zurückkommt: Die Offenen verbinden sich untereinander.',
+        basis: 'Setzung'
+      },
+      zugleinen: {
+        name: 'Gestrichelte Zugleinen',
+        meaning: 'Gewicht (Macht): Die Marken zeigen, wer an wem zieht. Laufen sie zu dir, ziehst du andere heran; laufen sie von dir weg, wird dir Kraft abgezogen. Auf Augenhöhe gibt es keine.',
+        basis: 'Fontaine u. a. 2007; Mehrabian & Russell 1974'
+      },
+      kerne: {
+        name: 'Mehrere Kerne',
+        meaning: 'Maßstab: Ein sehr großes System hätte vielleicht kein einzelnes Ich. Die Kerne teilen sich dieselbe Energie; zusammen sind sie so groß wie einer.',
+        basis: 'Setzung eines Gedankenexperiments'
+      }
     }
   },
   story: {

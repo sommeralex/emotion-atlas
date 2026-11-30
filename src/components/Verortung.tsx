@@ -139,9 +139,25 @@ function Dot({
   children?: ReactNode;
 }) {
   return (
-    <g className="cursor-pointer" onClick={() => onSelect(em)}>
+    <g
+      className="atlas-dot cursor-pointer outline-none"
+      role="button"
+      tabIndex={0}
+      aria-label={title}
+      aria-pressed={active}
+      onClick={() => onSelect(em)}
+      onKeyDown={(ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          onSelect(em);
+        }
+      }}
+    >
       <title>{title}</title>
-      <circle cx={x} cy={y} r={Math.max(r + 5, 11)} fill="transparent" />
+      {/* Trefferfläche 44 px für Finger, unsichtbar */}
+      <circle cx={x} cy={y} r={22} fill="transparent" />
+      {/* Fokusring für die Tastatur (nur sichtbar bei Fokus, siehe globals.css) */}
+      <circle cx={x} cy={y} r={r + 5} fill="none" className="atlas-dot-focus" strokeWidth="2.5" />
       <circle
         cx={x}
         cy={y}
@@ -265,7 +281,7 @@ function ProfileView({ coords, activeId, onSelect, width, dict }: ViewProps) {
                   y={yc(i) + pos.y}
                   r={r}
                   active={em.id === activeId}
-                  title={`${dict.emotions[em.id].name}: ${levelWord(dict, key, em.coords[key])}`}
+                  title={fmt(dict.format.labeled, { label: dict.emotions[em.id].name, text: levelWord(dict, key, em.coords[key]) })}
                   onSelect={onSelect}
                 />
               );
@@ -384,7 +400,7 @@ function WheelView({ coords, activeId, onSelect, width, dict }: ViewProps) {
             y={pt.y}
             r={r}
             active={active}
-            title={`${dict.emotions[em.id].name}: ${levelWord(dict, 'V', em.coords.V)}, ${levelWord(dict, 'E', em.coords.E)}, ${levelWord(dict, 'B', em.coords.B)}`}
+            title={fmt(dict.format.labeled, { label: dict.emotions[em.id].name, text: [levelWord(dict, 'V', em.coords.V), levelWord(dict, 'E', em.coords.E), levelWord(dict, 'B', em.coords.B)].join(', ') })}
             onSelect={onSelect}
           ></Dot>
         );
@@ -474,7 +490,7 @@ function MapView({ coords, activeId, onSelect, width, dict }: ViewProps) {
           textAnchor="middle"
           fontWeight="600"
           className="fill-ink-2"
-        >{`${xAx.name} →`}</text>
+        >{fmt(dict.format.axisArrow, { axis: xAx.name })}</text>
         <text
           x={12}
           y={pad + ih / 2}
@@ -484,7 +500,7 @@ function MapView({ coords, activeId, onSelect, width, dict }: ViewProps) {
           transform={`rotate(-90 12 ${pad + ih / 2})`}
           className="fill-ink-2"
         >
-          {`${yAx.name} →`}
+          {fmt(dict.format.axisArrow, { axis: yAx.name })}
         </text>
         <line x1={nowX} y1={pad} x2={nowX} y2={pad + ih} strokeDasharray="2 4" className="stroke-ink/25" />
         <line x1={pad} y1={nowY} x2={pad + iw} y2={nowY} strokeDasharray="2 4" className="stroke-ink/25" />
@@ -499,7 +515,7 @@ function MapView({ coords, activeId, onSelect, width, dict }: ViewProps) {
               y={pt.y}
               r={r}
               active={active}
-              title={`${dict.emotions[em.id].name}: ${levelWord(dict, xKey, em.coords[xKey])}, ${levelWord(dict, yKey, em.coords[yKey])}`}
+              title={fmt(dict.format.labeled, { label: dict.emotions[em.id].name, text: [levelWord(dict, xKey, em.coords[xKey]), levelWord(dict, yKey, em.coords[yKey])].join(', ') })}
               onSelect={onSelect}
             ></Dot>
           );
@@ -652,10 +668,22 @@ function EmotionSelect({
 function CompareView({ activeId, width, dict, lang }: Pick<ViewProps, 'activeId' | 'width' | 'dict'> & { lang: string }) {
   const [aId, setAId] = useState(activeId);
   const [bId, setBId] = useState(() => nearestOther(activeId));
+  // Folgt dem gewählten Gefühl nur, bis man selbst ein Paar wählt; danach bleibt das Paar stehen,
+  // auch wenn Zeitraffer oder Regler das nächste Gefühl ändern
+  const [pinned, setPinned] = useState(false);
   useEffect(() => {
+    if (pinned) return;
     setAId(activeId);
     setBId(nearestOther(activeId));
-  }, [activeId]);
+  }, [activeId, pinned]);
+  const pickA = (id: string) => {
+    setPinned(true);
+    setAId(id);
+  };
+  const pickB = (id: string) => {
+    setPinned(true);
+    setBId(id);
+  };
   const a = byId(aId);
   const b = byId(bId);
   const diffs = AXIS_KEYS.map((key) => ({ key, diff: Math.abs(a.coords[key] - b.coords[key]) / (RANGE[key].max - RANGE[key].min) }));
@@ -669,14 +697,14 @@ function CompareView({ activeId, width, dict, lang }: Pick<ViewProps, 'activeId'
       <div className="flex flex-col gap-3 sm:flex-row">
         <EmotionSelect
           value={aId}
-          onChange={setAId}
+          onChange={pickA}
           label={dict.locate.compare.first}
           marker={<span className="inline-block h-3 w-3 rounded-full border border-ink" style={{ background: COLORS[a.id] }} />}
           dict={dict}
         />
         <EmotionSelect
           value={bId}
-          onChange={setBId}
+          onChange={pickB}
           label={dict.locate.compare.second}
           marker={<span className="inline-block h-3 w-3 rounded-full border-2 border-ink" />}
           dict={dict}
@@ -815,7 +843,7 @@ function BalanceView({ coords, activeId, onSelect, width, dict, lang }: ViewProp
         {q[3]}
       </text>
       <text x={pad + iw / 2} y={height - 6} fontSize="11.5" textAnchor="middle" fontWeight="600" className="fill-ink-2">
-        {`${dict.locate.balance.xAxis} →`}
+        {fmt(dict.format.axisArrow, { axis: dict.locate.balance.xAxis })}
       </text>
       <text
         x={12}
@@ -826,7 +854,7 @@ function BalanceView({ coords, activeId, onSelect, width, dict, lang }: ViewProp
         transform={`rotate(-90 12 ${pad + ih / 2})`}
         className="fill-ink-2"
       >
-        {`${dict.locate.balance.yAxis} →`}
+        {fmt(dict.format.axisArrow, { axis: dict.locate.balance.yAxis })}
       </text>
       <line x1={nowX} y1={pad} x2={nowX} y2={pad + ih} strokeDasharray="2 4" className="stroke-ink/25" />
       <line x1={pad} y1={nowY} x2={pad + iw} y2={nowY} strokeDasharray="2 4" className="stroke-ink/25" />

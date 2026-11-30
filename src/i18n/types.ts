@@ -1,6 +1,8 @@
 import type { Key } from '@/model/model';
 import type { HorizonUnit } from '@/model/scale';
 import type { SurpriseKind } from '@/model/surprise';
+import type { SceneElement } from '@/model/scene';
+import type { LegendGroup } from '@/model/legend';
 
 export interface EmotionText {
   name: string;
@@ -172,6 +174,30 @@ export interface Dictionary {
       /** Beschreibung eines Punkts: {name}, {breadth}, {valence}, {net} */
       pointTitle: string;
     };
+  };
+  /** Muster zum Zusammensetzen, damit kein Satzteil im Code geklebt wird */
+  format: {
+    percent: string;
+    nameValue: string;
+    labeled: string;
+    pair: string;
+    levelValue: string;
+    axisArrow: string;
+  };
+  /** Legende: jedes Element im Bild mit Bedeutung und Grundlage */
+  legend: {
+    heading: string;
+    intro: string;
+    hidden: string;
+    xray: string;
+    open: string;
+    close: string;
+    basisLabel: string;
+    pct: string;
+    count: string;
+    cores: string;
+    groups: Record<LegendGroup, string>;
+    items: Record<SceneElement, { name: string; meaning: string; basis: string }>;
   };
   story: StoryText;
   emotions: EmotionTexts;

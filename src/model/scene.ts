@@ -15,6 +15,8 @@
 // Ungewissheit = Dichte des Nebels, Kampf = Funken, Asche und Zacken an der Grenze,
 // Abfluss = Fäden zu Verschlossenen, Verfügbar = Kern und Strom. (4) Der Farbton ist die
 // Lage auf dem Rad aus Valenz und Energie (color.ts), die einzige bewusst gemeinsame Größe.
+// (5) Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und
+// Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen.
 // Kontext: Umfeld = offene/verschlossene Knoten, Reserve = Ring (und Dämpfung der Energie),
 // Körper und Maßstab = Eigenschaften dessen, der fühlt. Gewöhnung wirkt, indem der Aufrufer
 // die empfundene statt der eingestellten Lage übergibt (felt() in model.ts).
@@ -154,7 +156,36 @@ export interface SceneLabels {
 export interface SceneOptions {
   body?: number;
   scale?: number;
+  /** Röntgenblick: Beschriftungen direkt an den Elementen (Texte aus dict.legend) */
+  xray?: Partial<Record<SceneElement, string>>;
 }
+
+/**
+ * Alle Elemente, die die Szene zeichnet. Wer ein neues Element zeichnet, trägt es hier ein;
+ * ein Test prüft, dass jedes in der Legende (legend.ts) und in beiden Sprachen beschrieben ist.
+ */
+export const SCENE_ELEMENTS = [
+  'kern',
+  'ring',
+  'strom',
+  'zeit',
+  'ziel',
+  'huelle',
+  'panzer',
+  'kampf',
+  'nebel',
+  'asche',
+  'offen',
+  'verschlossen',
+  'kreise',
+  'faeden',
+  'rueckfluss',
+  'netz',
+  'zugleinen',
+  'kerne'
+] as const;
+export type SceneElement = (typeof SCENE_ELEMENTS)[number];
+type Anchor = { x: number; y: number };
 
 /**
  * Macht im Umfeld (auch gegen Widerstand):
@@ -266,6 +297,11 @@ export function drawScene(
   const pulse = Math.sin(ph.pulse) * body;
   const vital = clamp(H.avail + 0.5 * H.gain);
   const rc = U * (0.022 + 0.095 * Math.sqrt(clamp(e * vital))) * coreScale * (1 + 0.07 * pulse);
+  // Ankerpunkte für den Röntgenblick: wo jedes Element gerade zu sehen ist
+  const anchors: Partial<Record<SceneElement, Anchor>> = { kern: { x: coreX, y: coreY } };
+  const mark = (id: SceneElement, x: number, y: number) => {
+    if (!anchors[id]) anchors[id] = { x, y };
+  };
 
   // --- 1. Ausstrahlung: so weit wie die eigene Weite reicht ------------------
   {
@@ -286,21 +322,15 @@ export function drawScene(
     if (vis < 0.01) return null;
     const ang = n.ang;
     const baseNormR = ringRadius(n.ring, sm.s) + n.band * ringBand(n.ring, sm.s);
-    const open = smooth((sc.R - n.thr + 8) / 16);
-    const { normR, shift } = powerNodeRadius(baseNormR, ang, open, powerModel, focusAngle);
-    const baseD = baseNormR * U;
+    const open = smooth((P.kontext.r * 100 - n.thr + 8) / 16);
+    const { normR } = powerNodeRadius(baseNormR, ang, open, powerModel, focusAngle);
     const d = normR * U;
-    const baseX = cx + Math.cos(ang) * baseD;
-    const baseY = cy + Math.sin(ang) * baseD;
     const x = cx + Math.cos(ang) * d;
     const y = cy + Math.sin(ang) * d;
     return {
       x,
       y,
-      baseX,
-      baseY,
       d,
-      shift: shift * U,
       ang,
       vis,
       size: ringSize(n.ring, sm.s),
@@ -311,99 +341,55 @@ export function drawScene(
   type Pt = NonNullable<(typeof pts)[number]>;
   const p0 = pts[0] as Pt;
 
-  // --- 1b. Macht-Dynamik an Knoten: Einziehen (M > 50) vs. Abzug (M < 50) --
-  // Arbeitet mit Zugleinen bzw. Saugkanälen an den Knoten statt mit freien Teilchen,
-  // damit es sich sofort vom freien Teilchenstrom (Richtung A) unterscheidet.
-  if (pullStrength > 0.08) {
-    // Überlegene Macht: einziehende Kontraktions-Bögen außen + Zugleinen direkt zu äußeren Knoten
-    const waveRMax = Math.min(0.92 * U, Math.max(field * 1.12, 0.62 * U));
-    const spread = lerp(Math.PI, 0.72, cPos);
-    for (let k = 0; k < 2; k++) {
-      const p = frac(ph.link * 0.4 + k * 0.5);
-      const wr = lerp(waveRMax, Math.max(rc * 2.4, waveRMax * 0.52), p);
-      const wa = p * (1 - p) * 2.2 * pullStrength * 0.28;
-      if (wa < 0.012) continue;
-      ctx.beginPath();
-      if (cPos > 0.2) ctx.arc(coreX, coreY, wr, focusAngle - spread, focusAngle + spread);
-      else ctx.arc(coreX, coreY, wr, 0, TAU);
-      ctx.strokeStyle = rgba(light, wa);
-      ctx.lineWidth = 1 + 1.2 * pullStrength * (1 - p * 0.5);
-      ctx.stroke();
-    }
-    for (let i = 0; i < NODES.length; i++) {
-      const n = NODES[i];
-      if (n.ring > 1) continue;
-      const p = pts[i];
-      if (!p || p.vis < 0.05) continue;
-      const wRing = n.ring === 0 ? 1 : 0.45;
-      const dirW = lerp(1, 0.25 + 1.0 * Math.pow((1 + Math.cos(wrapPi(p.ang - focusAngle))) / 2, 2), cPos);
-      const ps = pullStrength * wRing * dirW * p.vis;
-      if (ps < 0.08) continue;
-      const endR = Math.min(p.d * 0.7, Math.max(rc * 1.5, p.d * 0.32));
-      const ex = coreX + Math.cos(p.ang) * endR;
-      const ey = coreY + Math.sin(p.ang) * endR;
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(ex, ey);
-      ctx.strokeStyle = `rgba(176,186,204,${(0.24 * ps).toFixed(3)})`;
-      ctx.lineWidth = 0.8 + 0.8 * ps;
-      ctx.stroke();
-      // Wandernde Zugkerbe (kleiner Bogen senkrecht zur Zuglinie, vom äußeren Knoten zum Kern laufend)
-      const knots = n.ring === 0 ? 2 : 1;
-      const normAng = Math.atan2(ey - p.y, ex - p.x);
-      for (let k = 0; k < knots; k++) {
-        const u = frac(ph.link * (0.45 + 0.25 * n.seed) + n.seed * 4 + k * 0.5);
-        const kx = lerp(p.x, ex, u);
-        const ky = lerp(p.y, ey, u);
-        const ka = Math.sin(Math.PI * u) * 0.65 * ps;
-        if (ka < 0.03) continue;
+  // --- 1b. Gewicht (Macht): eine Form, die Zugleine ---------------------------
+  // Zwischen dem Kern und den nahen anderen (Kreise 5 und 15) liegen gestrichelte Leinen.
+  // Die Marken darauf zeigen, wer an wem zieht:
+  //   überlegen (M > 50): Marken laufen zum Kern, der Knoten wird hereingezogen (powerNodeRadius),
+  //                       verschlossene stärker, weil sie sich nicht freiwillig nähern;
+  //   ausgeliefert (M < 50): Marken laufen vom Kern zum Knoten, Kraft wird abgezogen,
+  //                       von verschlossenen stärker, weil sie nichts zurückgeben;
+  //   Augenhöhe (M = 50): keine Leinen.
+  // Energie gibt die Stärke (Regel 1), der Auslöser bündelt sie auf das Gegenüber (Ziel).
+  {
+    const inward = pullStrength >= drainStrength;
+    const strength = Math.max(pullStrength, drainStrength);
+    if (strength > 0.05) {
+      for (let i = 0; i < NODES.length; i++) {
+        const n = NODES[i];
+        if (n.ring > 1) continue;
+        const p = pts[i];
+        if (!p || p.vis < 0.05) continue;
+        const wRing = n.ring === 0 ? 1 : 0.5;
+        const dirW = lerp(1, 0.25 + Math.pow((1 + Math.cos(wrapPi(p.ang - focusAngle))) / 2, 2), cPos);
+        const closedBias = 0.45 + 0.55 * (1 - p.open);
+        const s = strength * wRing * dirW * closedBias * p.vis;
+        if (s < 0.04) continue;
+        const startR = Math.min(p.d * 0.65, rc * 1.3);
+        const sx = coreX + Math.cos(p.ang) * startR;
+        const sy = coreY + Math.sin(p.ang) * startR;
         ctx.beginPath();
-        ctx.arc(kx, ky, 3.2 + 2.2 * ps, normAng - 0.85, normAng + 0.85);
-        ctx.strokeStyle = rgba(light, ka);
-        ctx.lineWidth = 1.25;
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = `rgba(176,186,204,${(0.35 * s).toFixed(3)})`;
+        ctx.lineWidth = 0.8 + 1.2 * s;
         ctx.stroke();
-      }
-    }
-  } else if (drainStrength > 0.05) {
-    // Ausgelieferte Macht: kühle Saugkanäle ziehen Substanz vom Kern ab, die im äußeren Knoten grau erlischt
-    for (let i = 0; i < NODES.length; i++) {
-      const n = NODES[i];
-      if (n.ring > 1) continue;
-      const p = pts[i];
-      if (!p || p.vis < 0.05) continue;
-      const wRing = n.ring === 0 ? 1 : 0.5;
-      const pullBias = 0.45 + 0.55 * (1 - p.open);
-      const ds = drainStrength * wRing * pullBias * p.vis;
-      if (ds < 0.04) continue;
-      const startR = Math.min(p.d * 0.65, rc * 1.15);
-      const sx = coreX + Math.cos(p.ang) * startR;
-      const sy = coreY + Math.sin(p.ang) * startR;
-      const grad = ctx.createLinearGradient(sx, sy, p.x, p.y);
-      grad.addColorStop(0, rgba(dim, 0.34 * ds));
-      grad.addColorStop(1, `rgba(104,112,130,${(0.45 * ds).toFixed(3)})`);
-      ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.lineTo(p.x, p.y);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.4 + 2.2 * ds;
-      ctx.stroke();
-
-      const drops = n.ring === 0 ? 2 : 1;
-      for (let k = 0; k < drops; k++) {
-        const u = frac(ph.link * (0.48 + 0.3 * n.seed) + n.seed * 5 + k * 0.5);
-        const px = lerp(sx, p.x, u);
-        const py = lerp(sy, p.y, u);
-        const cool = smooth(u);
-        const siphon: RGB = [
-          Math.round(lerp(main[0], 108, cool)),
-          Math.round(lerp(main[1], 116, cool)),
-          Math.round(lerp(main[2], 134, cool))
-        ];
-        const dropA = ds * (1 - u * 0.3) * 0.78;
+        ctx.setLineDash([]);
+        if (s > 0.15) mark('zugleinen', lerp(sx, p.x, 0.55), lerp(sy, p.y, 0.55));
+        // Marke: ein kleiner Winkel, der in Zugrichtung zeigt und wandert
+        const dir = Math.atan2(p.y - sy, p.x - sx) + (inward ? Math.PI : 0);
+        const u0 = frac(ph.link * (0.45 + 0.25 * n.seed) + n.seed * 4);
+        const u = inward ? 1 - u0 : u0;
+        const mx = lerp(sx, p.x, u);
+        const my = lerp(sy, p.y, u);
+        const len = 3 + 3 * s;
         ctx.beginPath();
-        ctx.arc(px, py, (1.6 + 1.4 * ds) * (1 - 0.35 * u), 0, TAU);
-        ctx.fillStyle = rgba(siphon, dropA);
-        ctx.fill();
+        ctx.moveTo(mx - Math.cos(dir - 0.6) * len, my - Math.sin(dir - 0.6) * len);
+        ctx.lineTo(mx, my);
+        ctx.lineTo(mx - Math.cos(dir + 0.6) * len, my - Math.sin(dir + 0.6) * len);
+        ctx.strokeStyle = `rgba(214,220,232,${(0.75 * s * Math.sin(Math.PI * u0)).toFixed(3)})`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
       }
     }
   }
@@ -421,6 +407,7 @@ export function drawScene(
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
       ctx.lineTo(q.x, q.y);
+      if (s > 0.1) mark('netz', (p.x + q.x) / 2, (p.y + q.y) / 2);
       ctx.strokeStyle = rgba(light, 0.6 * s);
       ctx.lineWidth = 0.6 + 1.2 * s;
       ctx.stroke();
@@ -443,6 +430,7 @@ export function drawScene(
       ctx.strokeStyle = p.open > 0.5 ? rgba(light, 0.1 + 0.45 * s * p.open) : `rgba(120,126,140,${(0.1 + 0.2 * s).toFixed(3)})`;
       ctx.lineWidth = (0.5 + 1.4 * s * (0.3 + 0.7 * p.open)) * (n.ring < HUMAN_RING_COUNT ? 1 : 0.6);
       ctx.stroke();
+      if (n.ring === 1 && s > 0.1) mark('faeden', lerp(fromX, p.x, 0.5), lerp(fromY, p.y, 0.5));
       // In den großen Kreisen nur die Fäden, ohne Teilchen: sonst wären es tausende
       if (n.ring > HUMAN_RING_COUNT) return;
 
@@ -459,6 +447,7 @@ export function drawScene(
         ctx.arc(lerp(fromX, p.x, pb), lerp(fromY, p.y, pb), (1.3 + 1.2 * s) * (1 + clamp(H.gain * 3) * 0.7), 0, TAU);
         ctx.fillStyle = rgba(light, s * p.open * clamp(0.3 + H.gain * 2));
         ctx.fill();
+        if (n.ring === 1 && s > 0.1) mark('rueckfluss', lerp(fromX, p.x, pb), lerp(fromY, p.y, pb));
       }
     });
   }
@@ -468,25 +457,16 @@ export function drawScene(
   pts.forEach((p, i) => {
     if (!p) return;
     const linkS = giveS * p.inR;
-    // Ohne Körper läuft keine Pulswelle durch die anderen
-    const wave = lerp(0.5, 0.5 + 0.5 * Math.sin(ph.pulse - (p.d / U) * 3.2), body);
+    // Die anderen pulsieren nicht mit dem eigenen Takt (sie sind nicht man selbst)
+    const wave = 0.5;
     const baseA = (0.3 + 0.55 * p.inR) * p.vis;
     // Die Punkte der großen Kreise werden vereinfacht gezeichnet; die menschlichen bleiben wie im Atlas
     const tiny = NODES[i].ring >= HUMAN_RING_COUNT;
-    if (!tiny && Math.abs(p.shift) > 2) {
-      ctx.beginPath();
-      ctx.setLineDash([2, 3]);
-      ctx.moveTo(p.baseX, p.baseY);
-      ctx.lineTo(p.x, p.y);
-      ctx.strokeStyle = `rgba(148,163,184,${(0.32 * p.vis).toFixed(3)})`;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.beginPath();
-      ctx.arc(p.baseX, p.baseY, 1.4, 0, TAU);
-      ctx.fillStyle = `rgba(148,163,184,${(0.28 * p.vis).toFixed(3)})`;
-      ctx.fill();
+    if (NODES[i].ring === 1 && p.inR > 0.5) {
+      if (p.open > 0.6) mark('offen', p.x, p.y);
+      if (p.open < 0.4) mark('verschlossen', p.x, p.y);
     }
+    if (NODES[i].ring === HUMAN_RING_COUNT - 1 && p.ang > 1.2) mark('kreise', p.x, p.y);
     if (p.open < 0.98) {
       const sz = p.size * nodeScale * (1 + 0.7 * linkS * (1 - p.open));
       const closedA = baseA * (1 - p.open);
@@ -502,14 +482,6 @@ export function drawScene(
         ctx.lineWidth = 1;
         ctx.strokeRect(-sz * 0.8, -sz * 0.8, sz * 1.6, sz * 1.6);
         ctx.restore();
-        if (p.shift < -2 && 1 - p.open > 0.2) {
-          // Widerstandsbogen an der Außenseite zeigt: wird gegen den Willen vom Platz nach innen gezogen
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, sz * 1.85 + 2, p.ang - 0.85, p.ang + 0.85);
-          ctx.strokeStyle = rgba(light, 0.55 * (1 - p.open) * p.vis * clamp(-p.shift / (0.12 * U)));
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        }
       }
     }
     if (p.open > 0.02) {
@@ -538,6 +510,7 @@ export function drawScene(
       const rr = fogR * Math.sqrt(sd.s2) * (0.85 + 0.15 * wob1);
       const th = sd.ang + 0.4 * wob2;
       const fx = cx + Math.cos(th) * rr;
+      if (i === 0) mark('nebel', fx, cy + Math.sin(th) * rr);
       const fy = cy + Math.sin(th) * rr;
       const fr = U * (0.08 + 0.09 * sd.s3);
       const fg = ctx.createRadialGradient(fx, fy, 0, fx, fy, fr);
@@ -560,7 +533,7 @@ export function drawScene(
     // (kantige Formen wirken bedrohlich, Bar & Neta 2006)
     // Menge nach Regel 1: Kampf mit wenig Energie (Trauer) bleibt fast rund, mit viel Energie (Wut) wird er schroff
     const spikeAmp = H.fight * e * 0.45;
-    const spike = spikeAmp > 0.01 ? spikeAmp * Math.pow(1 - Math.abs(Math.sin(th * 6 + ph.orbit * 0.3)), 3) : 0;
+    const spike = spikeAmp > 0.01 ? spikeAmp * Math.pow(1 - Math.abs(Math.sin(th * 6 + ph.noise * 0.2)), 3) : 0;
     return Math.max(0.45, 1 + wobble + spike + 0.025 * pulse);
   };
   const memA = clamp((1 - b) * 1.5 + 0.06) * smooth((1 - b) / 0.06);
@@ -576,6 +549,16 @@ export function drawScene(
       else ctx.lineTo(x, y);
     }
     ctx.closePath();
+    {
+      const th = -2.3;
+      const rr = reach * contour(th);
+      mark('huelle', cx + Math.cos(th) * rr, cy + Math.sin(th) * rr);
+      if (H.shell > 0.08) {
+        const th2 = 2.5;
+        const rr2 = reach * contour(th2);
+        mark('panzer', cx + Math.cos(th2) * rr2, cy + Math.sin(th2) * rr2);
+      }
+    }
     ctx.fillStyle = rgba(main, (0.04 + 0.08 * e) * memA);
     ctx.fill();
     const width = 1 + 11 * Math.pow(H.shell, 0.7) * (0.4 + 0.6 * e);
@@ -600,6 +583,7 @@ export function drawScene(
     const count = Math.ceil(5 + 7 * sm.s);
     if (t < 0) {
       const maxSpan = lerp(0.36, 0.56, sm.s) * U * tAbs;
+      mark('zeit', coreX - maxSpan * 0.8, coreY);
       const wakeGrad = ctx.createLinearGradient(coreX, coreY, coreX - maxSpan, coreY);
       wakeGrad.addColorStop(0, rgba(main, 0.34 * tAbs));
       wakeGrad.addColorStop(1, rgba(main, 0));
@@ -624,6 +608,7 @@ export function drawScene(
       }
     } else {
       const span = lerp(0.38, 0.62, sm.s) * U * tAbs;
+      mark('zeit', coreX + span * 0.8, coreY);
       const spread = lerp(0.46, 0.68, sm.s) * (0.65 + 0.35 * tAbs);
       ctx.beginPath();
       ctx.setLineDash([2, 4]);
@@ -709,6 +694,7 @@ export function drawScene(
       }
       ctx.beginPath();
       ctx.arc(x, y, 1.1 + 1.6 * sd.s4, 0, TAU);
+      if (alpha > 0.4 && Math.hypot(x - coreX, y - coreY) > rc * 3) mark('strom', x, y);
       ctx.fillStyle = rgba(light, alpha);
       ctx.fill();
     }
@@ -732,6 +718,7 @@ export function drawScene(
       }
       const rad = Math.max(rc, rb + a * 0.3 * U * p);
       const x1 = coreX + Math.cos(th) * rad;
+      if (i === 0) mark('kampf', x1, coreY + Math.sin(th) * rad);
       const y1 = coreY + Math.sin(th) * rad;
       ctx.beginPath();
       ctx.moveTo(x1, y1);
@@ -758,6 +745,7 @@ export function drawScene(
       const ember: RGB = [Math.round(lerp(light[0], 132, cool)), Math.round(lerp(light[1], 136, cool)), Math.round(lerp(light[2], 146, cool))];
       ctx.beginPath();
       ctx.arc(x, y, 2.1 - 0.8 * p, 0, TAU);
+      if (p < 0.3) mark('asche', x, y);
       ctx.fillStyle = rgba(ember, 0.85 * (1 - p));
       ctx.fill();
     }
@@ -773,6 +761,7 @@ export function drawScene(
     const kx = coreX + Math.cos(ang) * dist;
     const ky = coreY + Math.sin(ang) * dist;
     const kr = rc * Math.sqrt(wgt);
+    if (j === 1) mark('kerne', kx, ky);
     const g = ctx.createRadialGradient(kx, ky, 0, kx, ky, kr * 3.2);
     const hot = clamp(0.25 + 0.75 * Math.max(0, v)) * clamp(H.avail + 0.3);
     g.addColorStop(0, `rgba(255,255,255,${(0.3 + 0.65 * hot).toFixed(3)})`);
@@ -787,6 +776,7 @@ export function drawScene(
   // --- Reserve: ein Ring um den Kern, sobald sie angezapft ist (nur mit Körper) ---
   if (P.kontext.k < 0.99 && body > 0.01) {
     const gr = rc * 3.4 + 6;
+    mark('ring', coreX + gr * Math.cos(-0.8), coreY + gr * Math.sin(-0.8));
     ctx.beginPath();
     ctx.arc(coreX, coreY, gr, 0, TAU);
     ctx.strokeStyle = `rgba(255,255,255,${(0.12 * body).toFixed(3)})`;
@@ -812,6 +802,7 @@ export function drawScene(
     ctx.setLineDash([]);
     ctx.fillStyle = `rgba(226,232,240,${(0.75 * cNeg).toFixed(3)})`;
     ctx.fillText(labels.self, coreX, coreY - rc * 2.3 - 9);
+    mark('ziel', coreX + rc * 2.3 + 4, coreY);
   }
   if (cPos > 0.2) {
     const p = p0;
@@ -822,5 +813,64 @@ export function drawScene(
     ctx.stroke();
     ctx.fillStyle = `rgba(226,232,240,${(0.75 * cPos).toFixed(3)})`;
     ctx.fillText(labels.other, p.x, p.y - 14 - p.size * nodeScale);
+    mark('ziel', p.x + 8 + p.size * nodeScale, p.y);
   }
+
+  // --- Röntgenblick: Beschriftungen mit Hinweislinien ------------------------
+  if (options.xray) drawXray(ctx, w, h, anchors, options.xray);
+}
+
+/** Beschriftet jedes sichtbare Element an seinem Anker; Beschriftungen weichen einander aus. */
+function drawXray(ctx: CanvasRenderingContext2D, w: number, h: number, anchors: Partial<Record<SceneElement, Anchor>>, texts: Partial<Record<SceneElement, string>>) {
+  const cx = w / 2;
+  const cy = h / 2;
+  const placed: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
+  ctx.font = '600 11px ui-sans-serif, system-ui, sans-serif';
+  ctx.textBaseline = 'middle';
+  for (const id of SCENE_ELEMENTS) {
+    const a = anchors[id];
+    const text = texts[id];
+    if (!a || !text) continue;
+    let dx = a.x - cx;
+    let dy = a.y - cy;
+    const len = Math.hypot(dx, dy);
+    if (len < 4) {
+      dx = -0.7;
+      dy = -0.7;
+    } else {
+      dx /= len;
+      dy /= len;
+    }
+    const tw = ctx.measureText(text).width;
+    let box = null;
+    for (let k = 0; k < 4 && !box; k++) {
+      const dist = 26 + k * 16;
+      const lx = a.x + dx * dist;
+      const ly = a.y + dy * dist;
+      const left = dx >= 0;
+      const cand = { x0: left ? lx : lx - tw, x1: left ? lx + tw : lx, y0: ly - 8, y1: ly + 8, lx, ly, left };
+      const inside = cand.x0 > 4 && cand.x1 < w - 4 && cand.y0 > 4 && cand.y1 < h - 4;
+      const free = placed.every((p) => cand.x1 < p.x0 || cand.x0 > p.x1 || cand.y1 < p.y0 || cand.y0 > p.y1);
+      if (inside && free) box = cand;
+    }
+    if (!box) continue;
+    placed.push(box);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(box.lx, box.ly);
+    ctx.strokeStyle = 'rgba(241,245,249,0.55)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(a.x, a.y, 2.2, 0, TAU);
+    ctx.fillStyle = 'rgba(241,245,249,0.9)';
+    ctx.fill();
+    ctx.textAlign = box.left ? 'left' : 'right';
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = 'rgba(5,7,11,0.9)';
+    ctx.strokeText(text, box.lx + (box.left ? 3 : -3), box.ly);
+    ctx.fillStyle = 'rgba(241,245,249,0.97)';
+    ctx.fillText(text, box.lx + (box.left ? 3 : -3), box.ly);
+  }
+  ctx.textBaseline = 'alphabetic';
 }

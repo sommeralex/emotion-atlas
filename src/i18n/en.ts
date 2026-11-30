@@ -29,7 +29,7 @@ export const en: Dictionary = {
       'Angular shapes feel threatening, round ones friendly (Bar & Neta 2006).',
       'Relative size is read as power (Schubert 2005).',
       'Up and bright stand for good, sinking for loss (Meier & Robinson 2004). Time is imagined from left to right (Santiago et al. 2007).',
-      'The tempo ranges from calm breathing (0.1 Hz) to a fast pulse (1.8 Hz) and stays below the 3 Hz flicker limit.',
+      'The tempo ranges from calm breathing (0.1 Hz) to a fast pulse (1.8 Hz) and stays below three changes per second, the limit for flashes in the accessibility guidelines (WCAG 2.3.1).',
       'The others stand in circles of 5, 15 and 50: the layers in which people keep relationships (Dunbar).',
       'Gain and loss spirals: whoever has reserves builds up more easily, whoever has none loses faster (Hobfoll 1989; Fredrickson 2001).'
     ],
@@ -41,12 +41,13 @@ export const en: Dictionary = {
       'The third layer is speculative: a thought experiment, not a finding about artificial intelligence.'
     ],
     basisLabel: 'Basis',
-    rulesHeading: 'Four rules for how the elements work together',
+    rulesHeading: 'Five rules for how the elements work together',
     rules: [
       'Energy sets the rhythm for everything: it decides how fast every element moves and how many particles there are.',
       'Breadth sets the space: all elements lie within the boundary.',
       'The budget decides how much you see: defence makes the boundary thick, uncertainty makes the fog dense, fighting creates sparks, ash and spikes on the boundary, draining creates the threads to closed people. What remains available is the core and the stream.',
-      'The hue is the position on the wheel of valence and energy. It is the only quantity that two axes deliberately share.'
+      'The hue is the position on the wheel of valence and energy. It is the only quantity that two axes deliberately share.',
+      'Direction and cause apply to everything directed: direction decides where the stream and the sparks flow; cause decides what the stream, the sparks and the tow lines aim at.'
     ],
     habit: {
       name: 'Getting used to it',
@@ -305,7 +306,7 @@ export const en: Dictionary = {
       },
       bilanz: {
         label: 'Balance',
-        hint: 'Not a moral ranking, but two measurable effects inside the model: across combines breadth and goodwill (orientation towards the whole), vertical shows the energy balance (net) — whether a state sustains or drains.'
+        hint: 'Not a moral ranking, but two quantities that the model calculates from weights we chose: across combines breadth and valence (effect for the whole), vertical shows the energy balance, whether a state builds up strength or drains it.'
       }
     },
     example: 'e.g. {name}',
@@ -334,6 +335,119 @@ export const en: Dictionary = {
       pointTitle: '{name}: breadth {breadth}, {valence}, energy balance {net}'
     }
   },
+  format: {
+    percent: '{p}%',
+    nameValue: '{name} {value}',
+    labeled: '{label}: {text}',
+    pair: '{a} · {b}',
+    levelValue: '{level} ({value})',
+    axisArrow: '{axis} →'
+  },
+  legend: {
+    heading: 'What you see',
+    intro: 'Every element in the picture has a meaning. Next to it is how strong it is right now; what cannot be seen at the moment appears faded.',
+    hidden: 'not visible right now',
+    xray: 'X-ray view',
+    open: 'What you see',
+    close: 'Close',
+    basisLabel: 'Basis',
+    pct: '{p}%',
+    count: '{n} others',
+    cores: '{n} cores',
+    groups: { ich: 'You', grenze: 'Your boundary', verbrauch: 'What is used up', andere: 'The others', traeger: 'Who feels' },
+    items: {
+      kern: {
+        name: 'Core',
+        meaning: 'You. Its size is the energy that remains available to you, enlarged by your weight (power). It rises with pleasant feelings and sinks with unpleasant ones (valence); its pulse is the rhythm (energy).',
+        basis: 'Size as power: Schubert 2005; up as good: Meier & Robinson 2004'
+      },
+      ring: {
+        name: 'Ring around the core',
+        meaning: 'Your reserve, once you draw on it. A full arc means well rested. The ring exists only with a body.',
+        basis: 'Hobfoll 1989'
+      },
+      strom: {
+        name: 'Particles with tails',
+        meaning: 'The freely available energy. It flows inwards, circles or pushes outwards (direction); the tails show where to.',
+        basis: 'Action tendencies: Frijda 1986'
+      },
+      zeit: {
+        name: 'Trail and fan',
+        meaning: 'Where your thoughts are (time focus): on the left a fading trail of the past, on the right a dashed fan of what is to come.',
+        basis: 'Ortony, Clore & Collins 1988; time runs left to right: Santiago et al. 2007'
+      },
+      ziel: {
+        name: '“me” and “the other”',
+        meaning: 'What it comes from (cause): with “me” the stream loops back to you, with “the other” it focuses on one person.',
+        basis: 'Smith & Ellsworth 1985; Weiner 1985'
+      },
+      huelle: {
+        name: 'Shell',
+        meaning: 'Your boundary: whom you include (breadth). At full breadth it disappears. It turns wavy when you do not know how things will turn out (uncertainty).',
+        basis: 'Aron et al. 1992'
+      },
+      panzer: {
+        name: 'Thick shell with plates',
+        meaning: 'Defence: energy tied up in holding a narrow boundary. Needed only when something unpleasant or uncertain has to be sealed off.',
+        basis: 'Our choice in the energy budget'
+      },
+      kampf: {
+        name: 'Sparks and spikes',
+        meaning: 'Fighting: energy spent struggling with something unpleasant. The sparks fly in the direction of the force; with a lot of energy the shell turns jagged.',
+        basis: 'Jagged looks threatening: Bar & Neta 2006'
+      },
+      nebel: {
+        name: 'Fog',
+        meaning: 'Energy tied up in uncertainty: you cannot see clearly what is coming.',
+        basis: 'Our choice in the energy budget'
+      },
+      asche: {
+        name: 'Ash',
+        meaning: 'Energy used up by defence, uncertainty and fighting together. It glows briefly and sinks away grey.',
+        basis: 'Our choice in the energy budget'
+      },
+      offen: {
+        name: 'Round bright dots',
+        meaning: 'Others who are open (surroundings). They take in what you give and give back more.',
+        basis: 'Round looks friendly: Bar & Neta 2006; reciprocity: Nowak & Sigmund 1993'
+      },
+      verschlossen: {
+        name: 'Angular dull diamonds',
+        meaning: 'Others who are closed (surroundings). They swallow what they receive and give nothing back.',
+        basis: 'Jagged looks repellent: Bar & Neta 2006; reciprocity: Nowak & Sigmund 1993'
+      },
+      kreise: {
+        name: 'Three circles of others',
+        meaning: 'The people around you: inside 5 close ones, then 15 trusted ones, outside 50 in the wider circle. Those closer are drawn larger.',
+        basis: 'Layers after Dunbar'
+      },
+      faeden: {
+        name: 'Threads',
+        meaning: 'What you give to others. What goes to closed people drains away; the value is this drain.',
+        basis: 'Our choice in the energy budget'
+      },
+      rueckfluss: {
+        name: 'Bright lights on the threads',
+        meaning: 'What comes back stronger from open people.',
+        basis: 'Reciprocity: Nowak & Sigmund 1993'
+      },
+      netz: {
+        name: 'Web between the others',
+        meaning: 'Forms only when something comes back: the open people connect with each other.',
+        basis: 'Our choice'
+      },
+      zugleinen: {
+        name: 'Dashed tow lines',
+        meaning: 'Weight (power): the marks show who pulls at whom. If they run towards you, you draw others in; if they run away from you, strength is drawn off you. At eye level there are none.',
+        basis: 'Fontaine et al. 2007; Mehrabian & Russell 1974'
+      },
+      kerne: {
+        name: 'Several cores',
+        meaning: 'Scale: a very large system might have no single self. The cores share the same energy; together they are as large as one.',
+        basis: 'Our choice for a thought experiment'
+      }
+    }
+  },
   story: {
     chapterLabel: 'Chapter {n}',
     share: 'Share link',
@@ -345,7 +459,7 @@ export const en: Dictionary = {
     axisStep: 'Question {n} of 8',
     poleLabel: 'Which side to show?',
     stage: {
-      match: '{p} % match',
+      match: '{p}% match',
       noBody: 'without a body',
       nodes: '{n} others',
       horizon: 'Time horizon: {unit}',
@@ -363,7 +477,7 @@ export const en: Dictionary = {
       centuries: 'centuries',
       millennia: 'millennia'
     },
-    lapse: { play: 'Play time-lapse', stop: 'Pause', replay: 'Play again' },
+    lapse: { play: 'Play time-lapse', stop: 'Stop', replay: 'Play again' },
     surprise: {
       chartLabel: 'Surprise over time. At the marked point: {name}.',
       yAxis: 'Surprise',
@@ -480,7 +594,7 @@ export const en: Dictionary = {
         title: 'Is there an upper limit?',
         steps: [
           {
-            text: 'This is panic: as unpleasant, as charged and as uncertain as it gets. Almost all the energy is in the tight shell, the fog and the struggle. Can a feeling get any stronger?'
+            text: 'This is panic: as unpleasant, as charged and as uncertain as it gets. Almost all the energy is in the tight shell, the fog and the fighting. Can a feeling get any stronger?'
           },
           {
             text: 'Not for long in a human. No body can sustain maximum arousal: the strength runs out. In the model, this limit lies in the reserve. The time-lapse shows it: panic drains the ring around the core, and as the reserve falls, so does the energy that can still be raised. Getting used to it hardly helps here: you get used to many things, but rarely to a harm you can neither predict nor influence. Over time it even grows stronger.'
@@ -569,7 +683,7 @@ export const en: Dictionary = {
           }
         ],
         more: [
-          'The way from fanatical devotion to selfless love changes seven of the eight axes; only uncertainty stays the same. In the atlas you can put the two side by side under “Location”, in the “Compare” tab.'
+          'The way from fanatical devotion to selfless love changes seven of the eight axes; only uncertainty stays the same. In the atlas you can put the two side by side under “Placing it”, in the “Compare” tab.'
         ]
       },
       {

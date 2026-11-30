@@ -58,6 +58,7 @@ export function LanguageSwitch({
           lang={locale}
           aria-current={locale === lang ? 'page' : undefined}
           title={dict.language.names[locale]}
+          aria-label={dict.language.names[locale]}
           className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 text-xs font-bold uppercase ${
             locale === lang ? 'bg-accent-soft text-accent-ink' : 'text-muted hover:text-ink'
           }`}

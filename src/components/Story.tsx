@@ -6,7 +6,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Link2, Pause, Play, RotateCcw } from 'lucide-react';
+import { ArrowRight, Check, Link2, ListTree, Pause, Play, RotateCcw, ScanEye, X } from 'lucide-react';
 import {
   ALL_KEYS,
   AXIS_KEYS,
@@ -28,6 +28,7 @@ import { kindAt, surpriseAt, surpriseCoords } from '@/model/surprise';
 import { fmt } from '@/i18n/config';
 import type { BearerText, Dictionary } from '@/i18n/types';
 import { LanguageSwitch, SiteNav, ThemeSwitch } from './HeaderControls';
+import { Legend, xrayLabels } from './Legend';
 
 type Pole = 'left' | 'right';
 interface LapseState {
@@ -143,7 +144,7 @@ export function Story({ dict, lang, slugsByLocale }: { dict: Dictionary; lang: s
   // bei den Achsen die Achse und ihre Stufe, bei neutralen Zuständen nur das Kapitel
   const stageLabel: StageLabel = step.axis
     ? {
-        kicker: `${chapterLabel} · ${fmt(dict.story.axisStep, { n: AXIS_KEYS.indexOf(step.axis) + 1 })}`,
+        kicker: fmt(dict.format.pair, { a: chapterLabel, b: fmt(dict.story.axisStep, { n: AXIS_KEYS.indexOf(step.axis) + 1 }) }),
         title: dict.axes[step.axis].name,
         sub: dict.axes[step.axis].levels[levelIndex(step.axis, coords[step.axis])]
       }
@@ -152,7 +153,7 @@ export function Story({ dict, lang, slugsByLocale }: { dict: Dictionary; lang: s
       : step.neutral
         ? { kicker: chapterLabel, title: dict.story.chapters[chapterIndex].title, sub: '' }
         : {
-            kicker: `${chapterLabel} · ${dict.stage.nearest}`,
+            kicker: fmt(dict.format.pair, { a: chapterLabel, b: dict.stage.nearest }),
             title: dict.emotions[nearest.em.id].name,
             sub: fmt(dict.story.stage.match, { p: nearest.similarity }),
             color: emotionColor(nearest.em.coords)
@@ -450,6 +451,27 @@ interface StageProps {
 
 function StoryStage(props: StageProps) {
   const { dict, coords, body, scale, reduced, lang } = props;
+  // Legende über dem Bild und Röntgenblick (Namen der Elemente im Bild)
+  const [legendOpen, setLegendOpen] = useState(false);
+  const [xray, setXray] = useState(false);
+  const xrayRef = useRef<Record<string, string> | undefined>(undefined);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    xrayRef.current = xray ? xrayLabels(dict) : undefined;
+  }, [xray, dict]);
+  useEffect(() => {
+    if (!legendOpen) return undefined;
+    closeRef.current?.focus();
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') {
+        setLegendOpen(false);
+        openRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [legendOpen]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const targetRef = useRef<Coords>(coords);
   const optsRef = useRef({ body, scale });
@@ -508,7 +530,7 @@ function StoryStage(props: StageProps) {
       so.body += (to.body - so.body) * kSlow;
       so.scale += (to.scale - so.scale) * kSlow;
       advancePhases(phases, derive(sc), dt, reducedRef.current);
-      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current, so);
+      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current, { ...so, xray: xrayRef.current });
       frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);
@@ -552,10 +574,10 @@ function StoryStage(props: StageProps) {
           {props.lapse && (
             <>
               <span className="text-emerald-300">
-                {dict.axes.K.name} {nf(props.lapse.K)}
+                {fmt(dict.format.nameValue, { name: dict.axes.K.name, value: nf(props.lapse.K) })}
               </span>
               <span className="text-amber-200">
-                {dict.axes.R.name} {nf(props.lapse.R)}
+                {fmt(dict.format.nameValue, { name: dict.axes.R.name, value: nf(props.lapse.R) })}
               </span>
             </>
           )}
@@ -563,6 +585,60 @@ function StoryStage(props: StageProps) {
       </div>
 
       {props.markerT !== null && <SurpriseChart dict={dict} t={props.markerT} />}
+
+      {/* Legende und Röntgenblick: über dem Diagramm von Kapitel 3, sonst am unteren Rand */}
+      <div className={`absolute right-2 z-20 flex gap-1.5 ${props.markerT !== null ? 'bottom-[calc(42%+0.25rem)]' : 'bottom-2'}`}>
+        <button
+          type="button"
+          aria-pressed={xray}
+          aria-label={dict.legend.xray}
+          title={dict.legend.xray}
+          onClick={() => setXray((x) => !x)}
+          className={`flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-semibold backdrop-blur ${
+            xray ? 'border-cyan-300/70 bg-cyan-400/20 text-cyan-100' : 'border-white/20 bg-black/40 text-slate-200 hover:text-white'
+          }`}
+        >
+          <ScanEye className="h-4 w-4" aria-hidden />
+          <span className="hidden sm:inline">{dict.legend.xray}</span>
+        </button>
+        <button
+          ref={openRef}
+          type="button"
+          aria-expanded={legendOpen}
+          aria-label={dict.legend.open}
+          title={dict.legend.open}
+          onClick={() => setLegendOpen(true)}
+          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-black/40 px-2 text-xs font-semibold text-slate-200 backdrop-blur hover:text-white"
+        >
+          <ListTree className="h-4 w-4" aria-hidden />
+          <span className="hidden sm:inline">{dict.legend.open}</span>
+        </button>
+      </div>
+      {legendOpen && (
+        <div role="dialog" aria-modal="false" aria-labelledby="story-legend" className="absolute inset-2 z-30 overflow-y-auto rounded-xl border border-line bg-surface p-4 text-ink shadow-lg">
+          <div className="flex items-start justify-between gap-2">
+            <h2 id="story-legend" className="text-base font-bold text-ink">
+              {dict.legend.heading}
+            </h2>
+            <button
+              ref={closeRef}
+              type="button"
+              aria-label={dict.legend.close}
+              title={dict.legend.close}
+              onClick={() => {
+                setLegendOpen(false);
+                openRef.current?.focus();
+              }}
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line bg-sunken text-ink-2 hover:text-ink"
+            >
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+          <div className="mt-1">
+            <Legend dict={dict} lang={lang} coords={coords} options={{ body, scale }} bearer headingId="story-legend" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -593,7 +669,7 @@ function SurpriseChart({ dict, t }: { dict: Dictionary; t: number }) {
           {s.yAxis}
         </text>
         <text x={CX1} y={109} fill="#cbd5e1" fontSize="10" textAnchor="end">
-          {s.xAxis} →
+          {fmt(dict.format.axisArrow, { axis: s.xAxis })}
         </text>
         {CURVE.slice(1).map((p, i) => (
           <line key={p.t} x1={CURVE[i].x} y1={CURVE[i].y} x2={p.x} y2={p.y} stroke={p.color} strokeWidth={3} strokeLinecap="round" />
@@ -633,7 +709,7 @@ function StoryGuide({ dict }: { dict: Dictionary }) {
             <GuideCard
               key={key}
               warm={(CONTEXT_KEYS as Key[]).includes(key)}
-              text={{ ...dict.axes[key], basis: `${dict.guide.basisLabel}: ${dict.axes[key].basis}` }}
+              text={{ ...dict.axes[key], basis: fmt(dict.format.labeled, { label: dict.guide.basisLabel, text: dict.axes[key].basis }) }}
             />
           ))}
         </div>
@@ -647,7 +723,7 @@ function StoryGuide({ dict }: { dict: Dictionary }) {
         <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-2">{g.bearerNote}</p>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[g.body, g.scale, dict.guide.habit, g.curve].map((text) => (
-            <GuideCard key={text.name} text={{ ...text, basis: `${dict.guide.basisLabel}: ${text.basis}` }} />
+            <GuideCard key={text.name} text={{ ...text, basis: fmt(dict.format.labeled, { label: dict.guide.basisLabel, text: text.basis }) }} />
           ))}
         </div>
         <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
