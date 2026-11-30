@@ -85,7 +85,13 @@ function placeLabels(
 ) {
   const boxes: Box[] = [
     ...reserved,
-    ...EMOTIONS.map((em) => ({ id: em.id, x0: pos[em.id].x - r - 1, x1: pos[em.id].x + r + 1, y0: pos[em.id].y - r - 1, y1: pos[em.id].y + r + 1 }))
+    ...EMOTIONS.map((em) => ({
+      id: em.id,
+      x0: pos[em.id].x - r - 1,
+      x1: pos[em.id].x + r + 1,
+      y0: pos[em.id].y - r - 1,
+      y1: pos[em.id].y + r + 1
+    }))
   ];
   const labels: Record<string, { text: string; x: number; anchor: 'start' | 'end' }> = {};
   const order = [...EMOTIONS].sort((p, q) => Number(q.id === activeId) - Number(p.id === activeId));
@@ -149,6 +155,51 @@ function Dot({
   );
 }
 
+/**
+ * Beschriftungen in einer eigenen obersten Ebene, nach allen Punkten und Ringen gezeichnet,
+ * mit einem Hof in der Flächenfarbe, damit Nachbarpunkte sie nicht verdecken. Die gewählte
+ * Beschriftung kommt zuletzt und liegt damit ganz oben. Ein Tipp auf den Namen wählt das Gefühl.
+ */
+function LabelLayer({
+  labels,
+  pos,
+  activeId,
+  onSelect
+}: {
+  labels: Record<string, { text: string; x: number; anchor: 'start' | 'end' }>;
+  pos: Record<string, { x: number; y: number }>;
+  activeId: string;
+  onSelect: (em: EmotionPoint) => void;
+}) {
+  const order = [...EMOTIONS].sort((p, q) => Number(p.id === activeId) - Number(q.id === activeId));
+  return (
+    <g>
+      {order.map((em) => {
+        const label = labels[em.id];
+        if (!label) return null;
+        const active = em.id === activeId;
+        return (
+          <text
+            key={em.id}
+            x={label.x}
+            y={pos[em.id].y + 3.5}
+            fontSize="10.5"
+            fontWeight={active ? 700 : 400}
+            textAnchor={label.anchor}
+            paintOrder="stroke"
+            strokeWidth={active ? 5 : 3}
+            strokeLinejoin="round"
+            className={`cursor-pointer stroke-surface ${active ? 'fill-ink' : 'fill-ink-2'}`}
+            onClick={() => onSelect(em)}
+          >
+            {label.text}
+          </text>
+        );
+      })}
+    </g>
+  );
+}
+
 // --- Profil -----------------------------------------------------------------
 function ProfileView({ coords, activeId, onSelect, width, dict }: ViewProps) {
   const narrow = width < 620;
@@ -201,7 +252,9 @@ function ProfileView({ coords, activeId, onSelect, width, dict }: ViewProps) {
               {levelWord(dict, key, coords[key])}
             </text>
             <line x1={padX} y1={yc(i)} x2={padX + inner} y2={yc(i)} className="stroke-line" />
-            {RANGE[key].min < 0 && <line x1={padX + inner / 2} y1={yc(i) - 26} x2={padX + inner / 2} y2={yc(i) + 26} className="stroke-line" />}
+            {RANGE[key].min < 0 && (
+              <line x1={padX + inner / 2} y1={yc(i) - 26} x2={padX + inner / 2} y2={yc(i) + 26} className="stroke-line" />
+            )}
             {EMOTIONS.map((em) => {
               const pos = packs[i][em.id];
               return (
@@ -251,8 +304,20 @@ function WheelView({ coords, activeId, onSelect, width, dict }: ViewProps) {
   const diag = R * 0.7;
   const [qBegeistert, qAufgewuehlt, qNieder, qGeloest] = dict.locate.wheel.quadrants;
   const fixed = [
-    { text: dict.axes.V.right, x: narrow ? cx + R - 8 : cx + R + 4, y: narrow ? cy - 6 : cy + 4, anchor: narrow ? 'end' : 'start', strong: true },
-    { text: dict.axes.V.left, x: narrow ? cx - R + 8 : cx - R - 4, y: narrow ? cy - 6 : cy + 4, anchor: narrow ? 'start' : 'end', strong: true },
+    {
+      text: dict.axes.V.right,
+      x: narrow ? cx + R - 8 : cx + R + 4,
+      y: narrow ? cy - 6 : cy + 4,
+      anchor: narrow ? 'end' : 'start',
+      strong: true
+    },
+    {
+      text: dict.axes.V.left,
+      x: narrow ? cx - R + 8 : cx - R - 4,
+      y: narrow ? cy - 6 : cy + 4,
+      anchor: narrow ? 'start' : 'end',
+      strong: true
+    },
     { text: dict.axes.E.levels[3], x: cx, y: cy - R - 8, anchor: 'middle', strong: true },
     { text: dict.axes.E.levels[1], x: cx, y: cy + R + 18, anchor: 'middle', strong: true },
     { text: qBegeistert, x: cx + diag, y: cy - diag, anchor: 'middle', strong: false },
@@ -311,7 +376,6 @@ function WheelView({ coords, activeId, onSelect, width, dict }: ViewProps) {
       {EMOTIONS.map((em) => {
         const pt = layout.pos[em.id];
         const active = em.id === activeId;
-        const label = layout.labels[em.id];
         return (
           <Dot
             key={em.id}
@@ -322,25 +386,36 @@ function WheelView({ coords, activeId, onSelect, width, dict }: ViewProps) {
             active={active}
             title={`${dict.emotions[em.id].name}: ${levelWord(dict, 'V', em.coords.V)}, ${levelWord(dict, 'E', em.coords.E)}, ${levelWord(dict, 'B', em.coords.B)}`}
             onSelect={onSelect}
-          >
-            {label && (
-              <text x={label.x} y={pt.y + 3.5} fontSize="10.5" fontWeight={active ? 700 : 400} textAnchor={label.anchor} className={active ? 'fill-ink' : 'fill-ink-2'}>
-                {label.text}
-              </text>
-            )}
-          </Dot>
+          ></Dot>
         );
       })}
       <circle cx={now.x} cy={now.y} r={r + 6} fill="none" className="stroke-ink" strokeWidth="1.5" pointerEvents="none" />
+      <LabelLayer labels={layout.labels} pos={layout.pos} activeId={activeId} onSelect={onSelect} />
     </svg>
   );
 }
 
-function AxisSelect({ value, onChange, exclude, label, dict }: { value: AxisKey; onChange: (key: AxisKey) => void; exclude: AxisKey; label: string; dict: Dictionary }) {
+function AxisSelect({
+  value,
+  onChange,
+  exclude,
+  label,
+  dict
+}: {
+  value: AxisKey;
+  onChange: (key: AxisKey) => void;
+  exclude: AxisKey;
+  label: string;
+  dict: Dictionary;
+}) {
   return (
     <label className="flex items-center gap-2 text-xs text-ink-2">
       {label}
-      <select value={value} onChange={(ev) => onChange(ev.target.value as AxisKey)} className="min-h-11 rounded-lg border border-line bg-sunken px-2 text-sm text-ink">
+      <select
+        value={value}
+        onChange={(ev) => onChange(ev.target.value as AxisKey)}
+        className="min-h-11 rounded-lg border border-line bg-sunken px-2 text-sm text-ink"
+      >
         {AXIS_KEYS.filter((key) => key !== exclude).map((key) => (
           <option key={key} value={key}>
             {dict.axes[key].name}
@@ -392,8 +467,23 @@ function MapView({ coords, activeId, onSelect, width, dict }: ViewProps) {
         {corner(yAx.right, xAx.right, pad + iw - 8, pad + 16, 'end')}
         {corner(yAx.left, xAx.left, pad + 8, pad + ih - 8, 'start')}
         {corner(yAx.left, xAx.right, pad + iw - 8, pad + ih - 8, 'end')}
-        <text x={pad + iw / 2} y={height - 6} fontSize="11.5" textAnchor="middle" fontWeight="600" className="fill-ink-2">{`${xAx.name} →`}</text>
-        <text x={12} y={pad + ih / 2} fontSize="11.5" textAnchor="middle" fontWeight="600" transform={`rotate(-90 12 ${pad + ih / 2})`} className="fill-ink-2">
+        <text
+          x={pad + iw / 2}
+          y={height - 6}
+          fontSize="11.5"
+          textAnchor="middle"
+          fontWeight="600"
+          className="fill-ink-2"
+        >{`${xAx.name} →`}</text>
+        <text
+          x={12}
+          y={pad + ih / 2}
+          fontSize="11.5"
+          textAnchor="middle"
+          fontWeight="600"
+          transform={`rotate(-90 12 ${pad + ih / 2})`}
+          className="fill-ink-2"
+        >
           {`${yAx.name} →`}
         </text>
         <line x1={nowX} y1={pad} x2={nowX} y2={pad + ih} strokeDasharray="2 4" className="stroke-ink/25" />
@@ -401,7 +491,6 @@ function MapView({ coords, activeId, onSelect, width, dict }: ViewProps) {
         {EMOTIONS.map((em) => {
           const pt = layout.pos[em.id];
           const active = em.id === activeId;
-          const label = layout.labels[em.id];
           return (
             <Dot
               key={em.id}
@@ -412,16 +501,11 @@ function MapView({ coords, activeId, onSelect, width, dict }: ViewProps) {
               active={active}
               title={`${dict.emotions[em.id].name}: ${levelWord(dict, xKey, em.coords[xKey])}, ${levelWord(dict, yKey, em.coords[yKey])}`}
               onSelect={onSelect}
-            >
-              {label && (
-                <text x={label.x} y={pt.y + 3.5} fontSize="10.5" fontWeight={active ? 700 : 400} textAnchor={label.anchor} className={active ? 'fill-ink' : 'fill-ink-2'}>
-                  {label.text}
-                </text>
-              )}
-            </Dot>
+            ></Dot>
           );
         })}
         <circle cx={nowX} cy={nowY} r={r + 6} fill="none" className="stroke-ink" strokeWidth="1.5" pointerEvents="none" />
+        <LabelLayer labels={layout.labels} pos={layout.pos} activeId={activeId} onSelect={onSelect} />
       </svg>
     </div>
   );
@@ -459,7 +543,10 @@ function TableView({ activeId, onSelect, dict }: Omit<ViewProps, 'width' | 'coor
                 aria-sort={sortKey === key ? (descending ? 'descending' : 'ascending') : 'none'}
                 className="whitespace-nowrap px-3 py-1 font-semibold"
               >
-                <button onClick={() => sortBy(key)} className={`min-h-11 min-w-11 text-left ${sortKey === key ? 'text-accent' : 'text-ink-2 hover:text-ink'}`}>
+                <button
+                  onClick={() => sortBy(key)}
+                  className={`min-h-11 min-w-11 text-left ${sortKey === key ? 'text-accent' : 'text-ink-2 hover:text-ink'}`}
+                >
                   {dict.axes[key].name} {sortKey === key ? (descending ? '↓' : '↑') : ''}
                 </button>
               </th>
@@ -471,7 +558,11 @@ function TableView({ activeId, onSelect, dict }: Omit<ViewProps, 'width' | 'coor
           {rows.map((em) => {
             const active = em.id === activeId;
             return (
-              <tr key={em.id} onClick={() => onSelect(em)} className={`cursor-pointer border-t border-line ${active ? 'bg-accent-soft' : 'hover:bg-sunken'}`}>
+              <tr
+                key={em.id}
+                onClick={() => onSelect(em)}
+                className={`cursor-pointer border-t border-line ${active ? 'bg-accent-soft' : 'hover:bg-sunken'}`}
+              >
                 <td className={`sticky left-0 z-10 px-3 py-0 font-semibold text-ink ${active ? 'bg-sunken' : 'bg-surface'}`}>
                   {/* Eigener Knopf, damit die Zeile auch per Tastatur wählbar ist; die ganze Zeile bleibt antippbar */}
                   <button
@@ -483,7 +574,10 @@ function TableView({ activeId, onSelect, dict }: Omit<ViewProps, 'width' | 'coor
                     }}
                     className="flex min-h-11 w-full items-center text-left"
                   >
-                    <span className="mr-2 inline-block h-2.5 w-2.5 shrink-0 rounded-full border border-line" style={{ background: COLORS[em.id] }} />
+                    <span
+                      className="mr-2 inline-block h-2.5 w-2.5 shrink-0 rounded-full border border-line"
+                      style={{ background: COLORS[em.id] }}
+                    />
                     {shortName(dict, em)}
                   </button>
                 </td>
@@ -517,11 +611,30 @@ const nearestOther = (id: string) =>
     .map((em) => ({ id: em.id, d: axisDistance(byId(id).coords, em.coords).dist }))
     .sort((p, q) => p.d - q.d)[0].id;
 
-function EmotionSelect({ value, onChange, label, dict }: { value: string; onChange: (id: string) => void; label: string; dict: Dictionary }) {
+function EmotionSelect({
+  value,
+  onChange,
+  label,
+  marker,
+  dict
+}: {
+  value: string;
+  onChange: (id: string) => void;
+  label: string;
+  marker: ReactNode;
+  dict: Dictionary;
+}) {
   return (
     <label className="flex min-w-0 flex-1 flex-col gap-1 text-xs text-ink-2">
-      {label}
-      <select value={value} onChange={(ev) => onChange(ev.target.value)} className="min-h-11 w-full rounded-lg border border-line bg-sunken px-2 text-sm text-ink">
+      <span className="flex items-center gap-1.5">
+        {marker}
+        {label}
+      </span>
+      <select
+        value={value}
+        onChange={(ev) => onChange(ev.target.value)}
+        className="min-h-11 w-full rounded-lg border border-line bg-sunken px-2 text-sm text-ink"
+      >
         {(['1', '2', '3'] as const).map((layer) => (
           <optgroup key={layer} label={dict.layers[layer].name}>
             {EMOTIONS.filter((em) => String(em.layer) === layer).map((em) => (
@@ -554,8 +667,20 @@ function CompareView({ activeId, width, dict, lang }: Pick<ViewProps, 'activeId'
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <EmotionSelect value={aId} onChange={setAId} label={dict.locate.compare.first} dict={dict} />
-        <EmotionSelect value={bId} onChange={setBId} label={dict.locate.compare.second} dict={dict} />
+        <EmotionSelect
+          value={aId}
+          onChange={setAId}
+          label={dict.locate.compare.first}
+          marker={<span className="inline-block h-3 w-3 rounded-full border border-ink" style={{ background: COLORS[a.id] }} />}
+          dict={dict}
+        />
+        <EmotionSelect
+          value={bId}
+          onChange={setBId}
+          label={dict.locate.compare.second}
+          marker={<span className="inline-block h-3 w-3 rounded-full border-2 border-ink" />}
+          dict={dict}
+        />
       </div>
       <p className="mt-3 text-sm leading-relaxed text-ink">
         {clear.length > 0
@@ -567,9 +692,15 @@ function CompareView({ activeId, width, dict, lang }: Pick<ViewProps, 'activeId'
                 .map((x) => dict.axes[x.key].name)
                 .join(', ')
             })}{' '}
-        <span className="text-muted">({fmt(dict.locate.compare.distance, { d: dist.toLocaleString(lang, { maximumFractionDigits: 2 }) })})</span>
+        <span className="text-muted">
+          ({fmt(dict.locate.compare.distance, { d: dist.toLocaleString(lang, { maximumFractionDigits: 2 }) })})
+        </span>
       </p>
-      {dist < CLOSE_PAIR && <p className="mt-2 rounded-lg border border-warm/40 bg-warm-soft p-3 text-sm leading-relaxed text-ink">{dict.locate.compare.closeWarning}</p>}
+      {dist < CLOSE_PAIR && (
+        <p className="mt-2 rounded-lg border border-warm/40 bg-warm-soft p-3 text-sm leading-relaxed text-ink">
+          {dict.locate.compare.closeWarning}
+        </p>
+      )}
       {width > 0 && (
         <svg width={width} height={AXIS_KEYS.length * rowH + 8} className="mt-3" role="img" aria-label={dict.locate.tabs.vergleich.label}>
           {AXIS_KEYS.map((key, i) => {
@@ -584,10 +715,25 @@ function CompareView({ activeId, width, dict, lang }: Pick<ViewProps, 'activeId'
                   {dict.axes[key].name}
                 </text>
                 <text x={width - padX} y={y0 + 14} fontSize="11" textAnchor="end" className={strong ? 'fill-ink-2' : 'fill-faint'}>
-                  {`${levelWord(dict, key, a.coords[key])} · ${levelWord(dict, key, b.coords[key])}`}
+                  <tspan fill={COLORS[a.id]} className="stroke-ink" strokeWidth="0.6">
+                    ●
+                  </tspan>
+                  {` ${levelWord(dict, key, a.coords[key])} · `}
+                  <tspan className="fill-none stroke-ink" strokeWidth="1.2">
+                    ●
+                  </tspan>
+                  {` ${levelWord(dict, key, b.coords[key])}`}
                 </text>
                 <line x1={padX} y1={yc} x2={padX + inner} y2={yc} className="stroke-line" />
-                <line x1={xa} y1={yc} x2={xb} y2={yc} strokeWidth={strong ? 4 : 2} strokeLinecap="round" className={strong ? 'stroke-accent' : 'stroke-ink/25'} />
+                <line
+                  x1={xa}
+                  y1={yc}
+                  x2={xb}
+                  y2={yc}
+                  strokeWidth={strong ? 4 : 2}
+                  strokeLinecap="round"
+                  className={strong ? 'stroke-accent' : 'stroke-ink/25'}
+                />
                 <circle cx={xa} cy={yc} r="6.5" fill={COLORS[a.id]} className="stroke-ink" strokeWidth="1.5" />
                 <circle cx={xb} cy={yc} r="6.5" fill="none" className="stroke-ink" strokeWidth="2" />
               </g>
@@ -612,7 +758,7 @@ function CompareView({ activeId, width, dict, lang }: Pick<ViewProps, 'activeId'
 // --- Bilanz: Wirkung für das Ganze vs. Energiebilanz (net) -------------------
 const wholeScore = (c: Pick<Coords, 'B' | 'V'>) => clamp(0.6 * (c.B / 100) + 0.4 * ((c.V + 100) / 200));
 
-function BalanceView({ coords, activeId, onSelect, width, dict }: ViewProps) {
+function BalanceView({ coords, activeId, onSelect, width, dict, lang }: ViewProps & { lang: string }) {
   const narrow = width < 620;
   const r = narrow ? 4 : 5.5;
   const pad = narrow ? 28 : 46;
@@ -671,7 +817,15 @@ function BalanceView({ coords, activeId, onSelect, width, dict }: ViewProps) {
       <text x={pad + iw / 2} y={height - 6} fontSize="11.5" textAnchor="middle" fontWeight="600" className="fill-ink-2">
         {`${dict.locate.balance.xAxis} →`}
       </text>
-      <text x={12} y={pad + ih / 2} fontSize="11.5" textAnchor="middle" fontWeight="600" transform={`rotate(-90 12 ${pad + ih / 2})`} className="fill-ink-2">
+      <text
+        x={12}
+        y={pad + ih / 2}
+        fontSize="11.5"
+        textAnchor="middle"
+        fontWeight="600"
+        transform={`rotate(-90 12 ${pad + ih / 2})`}
+        className="fill-ink-2"
+      >
         {`${dict.locate.balance.yAxis} →`}
       </text>
       <line x1={nowX} y1={pad} x2={nowX} y2={pad + ih} strokeDasharray="2 4" className="stroke-ink/25" />
@@ -679,8 +833,7 @@ function BalanceView({ coords, activeId, onSelect, width, dict }: ViewProps) {
       {layout.entries.map(({ em, net }) => {
         const pt = layout.pos[em.id];
         const active = em.id === activeId;
-        const label = layout.labels[em.id];
-        const signNet = `${net >= 0 ? '+' : ''}${net.toFixed(2)}`;
+        const signNet = net.toLocaleString(lang, { maximumFractionDigits: 2, signDisplay: 'always' });
         return (
           <Dot
             key={em.id}
@@ -689,18 +842,18 @@ function BalanceView({ coords, activeId, onSelect, width, dict }: ViewProps) {
             y={pt.y}
             r={r}
             active={active}
-            title={`${dict.emotions[em.id].name}: B=${em.coords.B}, V=${em.coords.V}, net=${signNet}`}
+            title={fmt(dict.locate.balance.pointTitle, {
+              name: dict.emotions[em.id].name,
+              breadth: levelWord(dict, 'B', em.coords.B),
+              valence: levelWord(dict, 'V', em.coords.V),
+              net: signNet
+            })}
             onSelect={onSelect}
-          >
-            {label && (
-              <text x={label.x} y={pt.y + 3.5} fontSize="10.5" fontWeight={active ? 700 : 400} textAnchor={label.anchor} className={active ? 'fill-ink' : 'fill-ink-2'}>
-                {label.text}
-              </text>
-            )}
-          </Dot>
+          ></Dot>
         );
       })}
       <circle cx={nowX} cy={nowY} r={r + 6} fill="none" className="stroke-ink" strokeWidth="1.5" pointerEvents="none" />
+      <LabelLayer labels={layout.labels} pos={layout.pos} activeId={activeId} onSelect={onSelect} />
     </svg>
   );
 }
@@ -740,7 +893,9 @@ export function Verortung({ coords, activeId, onSelect, dict, lang }: Omit<ViewP
           {tab === 'karte' && <MapView coords={coords} activeId={activeId} onSelect={onSelect} width={width} dict={dict} />}
           {tab === 'tabelle' && <TableView activeId={activeId} onSelect={onSelect} dict={dict} />}
           {tab === 'vergleich' && <CompareView activeId={activeId} width={width} dict={dict} lang={lang} />}
-          {tab === 'bilanz' && <BalanceView coords={coords} activeId={activeId} onSelect={onSelect} width={width} dict={dict} />}
+          {tab === 'bilanz' && (
+            <BalanceView lang={lang} coords={coords} activeId={activeId} onSelect={onSelect} width={width} dict={dict} />
+          )}
         </div>
       </div>
     </section>

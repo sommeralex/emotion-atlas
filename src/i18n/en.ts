@@ -328,9 +328,10 @@ export const en: Dictionary = {
     },
     balance: {
       xAxis: 'Effect for the whole (breadth & valence)',
-      yAxis: 'Energy balance (net)',
-      zeroLine: 'net = 0 (break-even)',
-      quadrants: ['narrow & sparing', 'wide & sustaining', 'narrow & costly', 'wide yet draining']
+      yAxis: 'Energy balance: builds up or drains',
+      zeroLine: 'Break-even',
+      quadrants: ['narrow & sparing', 'wide & sustaining', 'narrow & costly', 'wide yet draining'],
+      pointTitle: '{name}: breadth {breadth}, {valence}, energy balance {net}'
     }
   },
   story: {

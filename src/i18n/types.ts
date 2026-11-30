@@ -169,6 +169,8 @@ export interface Dictionary {
       yAxis: string;
       zeroLine: string;
       quadrants: [string, string, string, string];
+      /** Beschreibung eines Punkts: {name}, {breadth}, {valence}, {net} */
+      pointTitle: string;
     };
   };
   story: StoryText;

@@ -323,9 +323,10 @@ export const de: Dictionary = {
     },
     balance: {
       xAxis: 'Wirkung für das Ganze (Weite & Valenz)',
-      yAxis: 'Energiebilanz (net)',
-      zeroLine: 'net = 0 (Gleichgewicht)',
-      quadrants: ['eng & sparsam', 'weit & tragfähig', 'eng & kostspielig', 'weit, aber zehrend']
+      yAxis: 'Energiebilanz: baut auf oder zehrt',
+      zeroLine: 'Gleichgewicht',
+      quadrants: ['eng & sparsam', 'weit & tragfähig', 'eng & kostspielig', 'weit, aber zehrend'],
+      pointTitle: '{name}: Weite {breadth}, {valence}, Energiebilanz {net}'
     }
   },
   story: {

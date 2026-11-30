@@ -353,10 +353,10 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
               type="button"
               onClick={() => setShowGuide((x) => !x)}
               aria-expanded={showGuide}
-              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-accent/40 bg-accent-soft px-3 text-sm font-semibold text-accent-ink"
+              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-accent/40 bg-accent-soft px-3 text-sm font-semibold text-accent-ink"
             >
               <Info className="h-4 w-4" aria-hidden />
-              {showGuide ? dict.header.guideClose : dict.header.guideOpen}
+              <span className="sr-only sm:not-sr-only">{showGuide ? dict.header.guideClose : dict.header.guideOpen}</span>
             </button>
             <ThemeSwitch dict={dict} />
             <LanguageSwitch lang={lang} dict={dict} path="/atlas" />

@@ -31,7 +31,7 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 - Schieberegler nutzen die Klasse `atlas-range` (große Griffe, senkrechtes Wischen scrollt die Seite).
 - `prefers-reduced-motion` wird beachtet (die Szene läuft dann langsamer, ohne Zittern).
 - Prüfen bei 390 px (Handy), 768 px (Tablet), 1024 und 1280 px (schmale Spalten des Dreispalten-Layouts) und 1440 px (Desktop). Lange deutsche Wörter in schmalen Spalten: `min-w-0 break-words hyphens-auto`.
-- Der Sprachschalter ist ein normaler Link, kein `next/link`, damit beim Sprachwechsel `<html lang>` sauber neu geladen wird. Das Theme-Skript liegt unter `public/theme.js` und wird per `<script src="/theme.js" async />` (hoistbar für React 19, ohne „Encountered a script tag“-Fehler) eingebunden; „auto“ greift zusätzlich direkt über `@media (prefers-color-scheme: dark)` in `app/globals.css`.
+- Der Sprachschalter ist ein normaler Link, kein `next/link`, damit beim Sprachwechsel `<html lang>` sauber neu geladen wird. Das Theme-Skript (`src/components/themeScript.ts`) läuft blockierend im `<head>` des Root-Layouts, damit ein gewähltes Schema nicht aufblitzt; das ist nur sicher, solange das Root-Layout nie im Browser neu gezeichnet wird, also solange der Sprachschalter eine echte Seitennavigation bleibt. „auto“ greift zusätzlich über `@media (prefers-color-scheme: dark)` in `app/globals.css`.
 - Entwicklungsserver über die Netzwerkadresse (z. B. Handy im WLAN): `next.config.ts` gibt die eigenen IPv4-Adressen frei; nach Änderungen an der Konfiguration den Server neu starten.
 
 ## Modell und Bild

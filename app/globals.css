@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Dunkles Schema hängt am Attribut data-theme (siehe public/theme.js) oder bei „auto“ direkt am Systemschema */
+/* Dunkles Schema hängt am Attribut data-theme (siehe themeScript.ts) oder bei „auto“ direkt am Systemschema */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /* Farben nur über diese Tokens. Die Bühne (bg-stage) bleibt in beiden Schemata dunkel:
