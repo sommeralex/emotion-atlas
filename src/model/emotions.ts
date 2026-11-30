@@ -1,6 +1,6 @@
 // Lage der Gefühle im Raum der acht Achsen. Die Werte sind Vorschläge und werden nach Gefühl geprüft.
 // R (Umfeld) und K (Reserve) stehen nur dort, wo sie zur Beschreibung des Gefühls gehören.
-import type { EmotionPoint } from './model';
+import { coordsOf, type Coords, type EmotionPoint } from './model';
 
 export const EMOTIONS: EmotionPoint[] = [
   { id: 'furcht', layer: 1, coords: { V: -80, E: 85, M: 20, H: 80, A: 65, T: 50, B: 10, C: 40 } },
@@ -48,3 +48,10 @@ export const EMOTIONS: EmotionPoint[] = [
 ];
 
 export const EMOTION_IDS = EMOTIONS.map((em) => em.id);
+
+/** Liefert die vollständigen Koordinaten (inkl. Kontext R/K) eines Gefühls anhand seiner ID. */
+export function emotionCoords(id: string): Coords {
+  const found = EMOTIONS.find((em) => em.id === id);
+  if (!found) throw new Error(`Gefühl fehlt: ${id}`);
+  return coordsOf(found);
+}

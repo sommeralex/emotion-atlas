@@ -1,4 +1,6 @@
 import type { Key } from '@/model/model';
+import type { HorizonUnit } from '@/model/scale';
+import type { SurpriseKind } from '@/model/surprise';
 
 export interface EmotionText {
   name: string;
@@ -29,9 +31,67 @@ export interface ExperimentText {
   steps: Array<{ title: string; text: string }>;
 }
 
+/** Eine Größe, die nicht das Gefühl beschreibt, sondern den, der es hat (Körper, Maßstab) */
+export interface BearerText {
+  name: string;
+  question: string;
+  picture: string;
+  basis: string;
+}
+
+export interface StoryChapterText {
+  /** Anker in der Adresse, z. B. kapitel-liebe (nur a–z, 0–9, Bindestrich) */
+  slug: string;
+  title: string;
+  /** ein Text je Schritt; Achsenschritte in Kapitel 2 nehmen ihren Text aus dict.axes */
+  steps: Array<{ text: string }>;
+  /** Vertiefung hinter „Mehr dazu“ */
+  more?: string[];
+}
+
+export interface StoryText {
+  chapterLabel: string;
+  share: string;
+  shareLabel: string;
+  shareCopied: string;
+  shareFailed: string;
+  more: string;
+  speculative: string;
+  axisStep: string;
+  poleLabel: string;
+  stage: {
+    match: string;
+    noBody: string;
+    nodes: string;
+    horizon: string;
+    cores: string;
+    curveSource: string;
+  };
+  horizonUnits: Record<HorizonUnit, string>;
+  lapse: { play: string; stop: string; replay: string };
+  surprise: {
+    chartLabel: string;
+    yAxis: string;
+    xAxis: string;
+    slider: string;
+    current: string;
+    kinds: Record<SurpriseKind, { name: string; rule: string }>;
+  };
+  guide: {
+    bearerHeading: string;
+    bearerNote: string;
+    body: BearerText;
+    scale: BearerText;
+    curve: BearerText;
+  };
+  cta: { question: string; button: string };
+  chapters: StoryChapterText[];
+}
+
 export interface Dictionary {
   meta: { title: string; description: string };
   header: { kicker: string; title: string; guideOpen: string; guideClose: string; soundOn: string; soundOff: string };
+  nav: { label: string; story: string; atlas: string; atlasTitle: string };
   theme: { label: string; light: string; dark: string; auto: string };
   language: { label: string; names: Record<string, string> };
   guide: {
@@ -83,7 +143,7 @@ export interface Dictionary {
   experiments: { heading: string; play: string; pause: string; resume: string; items: Record<string, ExperimentText> };
   locate: {
     heading: string;
-    tabs: Record<'profil' | 'rad' | 'karte' | 'tabelle' | 'vergleich', { label: string; hint: string }>;
+    tabs: Record<'profil' | 'rad' | 'karte' | 'tabelle' | 'vergleich' | 'bilanz', { label: string; hint: string }>;
     example: string;
     horizontal: string;
     vertical: string;
@@ -98,6 +158,13 @@ export interface Dictionary {
       distance: string;
       closeWarning: string;
     };
+    balance: {
+      xAxis: string;
+      yAxis: string;
+      zeroLine: string;
+      quadrants: [string, string, string, string];
+    };
   };
+  story: StoryText;
   emotions: EmotionTexts;
 }

@@ -81,7 +81,9 @@ export function derive(c: Coords) {
   const e = eRaw * (0.3 + 0.7 * k);
 
   // --- Energiehaushalt -----------------------------------------------------
-  const S = 1 - b; // Abwehr: eine enge Grenze muss gehalten werden
+  // Abwehr: eine enge Grenze kostet erst dann Panzerung, wenn Unlust oder Ungewissheit sie abriegeln muss
+  const defenseNeed = clamp(0.12 + 0.88 * clamp(Math.max(0, -v) * 1.1 + h * 0.7 * (1 - 0.4 * Math.max(0, v))));
+  const S = (1 - b) * defenseNeed;
   const U = h * (1 - 0.6 * b); // Ungewissheit kostet vor allem den, der allein kontrollieren muss
   // Kampf gegen das Unangenehme; er kostet mehr, wenn man sich der Lage nicht gewachsen fühlt
   const F = clamp(Math.max(0, -v) * (0.4 + 0.6 * Math.abs(a)) * (1.25 - 0.5 * pw));

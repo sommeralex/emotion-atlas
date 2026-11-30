@@ -52,7 +52,7 @@ import {
 import { advancePhases, drawScene, newPhases } from '@/model/scene';
 import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
-import { LanguageSwitch, ThemeSwitch } from './HeaderControls';
+import { LanguageSwitch, SiteNav, ThemeSwitch } from './HeaderControls';
 import { useSound } from './useSound';
 import { Verortung } from './Verortung';
 
@@ -317,6 +317,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
             <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{dict.header.title}</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <SiteNav lang={lang} dict={dict} current="atlas" />
             <button
               type="button"
               onClick={sound.toggle}
@@ -336,7 +337,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
               {showGuide ? dict.header.guideClose : dict.header.guideOpen}
             </button>
             <ThemeSwitch dict={dict} />
-            <LanguageSwitch lang={lang} dict={dict} />
+            <LanguageSwitch lang={lang} dict={dict} path="/atlas" />
           </div>
         </div>
       </header>

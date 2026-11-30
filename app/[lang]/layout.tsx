@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { LOCALES, hasLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
-import { THEME_SCRIPT } from '@/components/themeScript';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -36,10 +35,10 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   if (!hasLocale(lang)) notFound();
   return (
     <html lang={lang} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
-      <body>{children}</body>
+      <body>
+        <script src="/theme.js" async />
+        {children}
+      </body>
     </html>
   );
 }

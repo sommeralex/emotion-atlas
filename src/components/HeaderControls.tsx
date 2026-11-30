@@ -32,13 +32,28 @@ export function ThemeSwitch({ dict }: { dict: Dictionary }) {
   );
 }
 
-export function LanguageSwitch({ lang, dict }: { lang: string; dict: Dictionary }) {
+/**
+ * Sprachschalter. Bewusst ein normaler Link statt next/link: Der Wechsel ändert das
+ * Root-Layout (<html lang>) sauber beim Laden des Dokuments.
+ * path: Zusatz nach der Sprache, z. B. '/atlas'; hrefs: ganzes Ziel je Sprache (überschreibt path)
+ */
+export function LanguageSwitch({
+  lang,
+  dict,
+  path = '',
+  hrefs
+}: {
+  lang: string;
+  dict: Dictionary;
+  path?: string;
+  hrefs?: Partial<Record<string, string>>;
+}) {
   return (
     <nav aria-label={dict.language.label} className="flex rounded-xl border border-line bg-sunken p-1">
       {LOCALES.map((locale) => (
-        <Link
+        <a
           key={locale}
-          href={`/${locale}`}
+          href={hrefs?.[locale] ?? `/${locale}${path}`}
           hrefLang={locale}
           lang={locale}
           aria-current={locale === lang ? 'page' : undefined}
@@ -48,6 +63,30 @@ export function LanguageSwitch({ lang, dict }: { lang: string; dict: Dictionary 
           }`}
         >
           {locale}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+/** Hauptnavigation zwischen Geschichte und Atlas */
+export function SiteNav({ lang, dict, current }: { lang: string; dict: Dictionary; current: 'story' | 'atlas' }) {
+  const items: Array<{ id: 'story' | 'atlas'; href: string; label: string }> = [
+    { id: 'story', href: `/${lang}`, label: dict.nav.story },
+    { id: 'atlas', href: `/${lang}/atlas`, label: dict.nav.atlas }
+  ];
+  return (
+    <nav aria-label={dict.nav.label} className="flex rounded-xl border border-line bg-sunken p-1">
+      {items.map((item) => (
+        <Link
+          key={item.id}
+          href={item.href}
+          aria-current={item.id === current ? 'page' : undefined}
+          className={`flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold ${
+            item.id === current ? 'bg-accent-soft text-accent-ink' : 'text-muted hover:text-ink'
+          }`}
+        >
+          {item.label}
         </Link>
       ))}
     </nav>

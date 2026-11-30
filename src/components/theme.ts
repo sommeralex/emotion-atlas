@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 export type ThemePref = 'light' | 'dark' | 'auto';
 const STORAGE_KEY = 'theme';
@@ -46,4 +46,9 @@ function subscribe(onChange: () => void) {
   };
 }
 
-export const useThemePref = () => useSyncExternalStore(subscribe, readPref, () => 'auto' as ThemePref);
+export function useThemePref() {
+  useEffect(() => {
+    apply(readPref());
+  }, []);
+  return useSyncExternalStore(subscribe, readPref, () => 'auto' as ThemePref);
+}

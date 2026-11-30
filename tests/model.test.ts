@@ -3,6 +3,7 @@ import { EMOTIONS } from '@/model/emotions';
 import { LAPSE_SCENARIOS } from '@/model/experiments';
 import { AXIS_KEYS, RANGE, coordsOf, derive, lapseStep, withContext, type Coords } from '@/model/model';
 import { feelingHue } from '@/model/color';
+import { powerNodeRadius } from '@/model/scene';
 import { de } from '@/i18n/de';
 import { en } from '@/i18n/en';
 
@@ -84,5 +85,55 @@ describe('Zeitraffer', () => {
   it('Wut verschließt ein offenes Umfeld', () => {
     const end = run(scenario('wut'), 24);
     expect(end.R).toBeLessThan(10);
+  });
+});
+
+describe('Macht im Umfeld', () => {
+  it('auf Augenhöhe (M = 50) gibt es keine erzwungene Verschiebung', () => {
+    const m = derive(withContext({ ...byId('agape').coords, M: 50 }));
+    expect(powerNodeRadius(0.36, 0, 0, m, 0).shift).toBe(0);
+    expect(powerNodeRadius(0.6, 1.2, 1, m, 0).shift).toBe(0);
+  });
+
+  it('hohe Macht zieht äußere Knoten nach innen – verschlossene stärker als offene', () => {
+    const m = derive(withContext({ ...byId('wut').coords, M: 95 }));
+    const closed = powerNodeRadius(0.36, 0, 0, m, 0);
+    const open = powerNodeRadius(0.36, 0, 1, m, 0);
+    const scaledInner = powerNodeRadius(0.12, 0, 0, m, 0);
+    expect(closed.shift).toBeLessThan(-0.1);
+    expect(Math.abs(closed.shift)).toBeGreaterThan(Math.abs(open.shift) * 2);
+    expect(scaledInner.normR).toBeGreaterThan(0.04);
+  });
+
+  it('Auslöser „der andere“ bündelt den Einzug auf den Fokuswinkel', () => {
+    const m = derive(withContext({ ...byId('wut').coords, M: 90, C: 95 }));
+    const front = powerNodeRadius(0.36, 0, 0, m, 0);
+    const back = powerNodeRadius(0.36, Math.PI, 0, m, 0);
+    expect(Math.abs(front.shift)).toBeGreaterThan(Math.abs(back.shift) * 2);
+  });
+
+  it('ausgelieferte Macht (M < 50) zieht keine fremden Knoten ein sondern saugt Substanz nach außen ab', () => {
+    const m = derive(withContext({ ...byId('panik').coords, M: 0 }));
+    expect(powerNodeRadius(0.36, 0, 0, m, 0).shift).toBe(0);
+    expect(powerNodeRadius(0.12, 0, 0, m, 0).shift).toBe(0);
+  });
+
+  it('Macht-Verschiebung hängt nicht von der Kraft-Richtung (A) ab', () => {
+    const inward = derive(withContext({ ...byId('stolz').coords, M: 90, A: -80 }));
+    const outward = derive(withContext({ ...byId('stolz').coords, M: 90, A: 80 }));
+    expect(powerNodeRadius(0.36, 0, 0, inward, 0).shift).toBeCloseTo(powerNodeRadius(0.36, 0, 0, outward, 0).shift, 10);
+  });
+});
+
+describe('Abwehrkosten bei enger Weite (B)', () => {
+  it('ruhige, angenehme Enge braucht kaum Panzer; Unlust oder Ungewissheit schon', () => {
+    const calmNarrow = derive(withContext({ ...byId('gelassenheit').coords, B: 15 }));
+    const panik = derive(withContext(byId('panik').coords));
+    const ekel = derive(withContext(byId('ekel').coords));
+    const wut = derive(withContext(byId('wut').coords));
+    expect(calmNarrow.shell).toBeLessThan(0.08);
+    expect(panik.shell).toBeGreaterThan(0.2);
+    expect(ekel.shell).toBeGreaterThan(0.25);
+    expect(wut.shell).toBeGreaterThan(0.15);
   });
 });

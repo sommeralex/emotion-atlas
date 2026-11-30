@@ -15,6 +15,7 @@ export const en: Dictionary = {
     soundOn: 'Sound on',
     soundOff: 'Sound off'
   },
+  nav: { label: 'Pages', story: 'Story', atlas: 'Atlas', atlasTitle: 'Atlas · Emotion Atlas 2.0' },
   theme: { label: 'Colour scheme', light: 'Light', dark: 'Dark', auto: 'Automatic' },
   language: { label: 'Language', names: { de: 'Deutsch', en: 'English' } },
   guide: {
@@ -26,7 +27,7 @@ export const en: Dictionary = {
       'Brightness is experienced as pleasant, saturation as arousing (Valdez & Mehrabian 1994).',
       'Hue is set by valence and energy together: happy is seen as yellow, sad as blue, angry as red (Palmer et al. 2013). The colour of a feeling is therefore its direction on the wheel.',
       'Angular shapes feel threatening, round ones friendly (Bar & Neta 2006).',
-      'Height and size are read as power (Schubert 2005).',
+      'Relative size is read as power (Schubert 2005).',
       'Up and bright stand for good, sinking for loss (Meier & Robinson 2004). Time is imagined from left to right (Santiago et al. 2007).',
       'The tempo ranges from calm breathing (0.1 Hz) to a fast pulse (1.8 Hz) and stays below the 3 Hz flicker limit.',
       'The others stand in circles of 5, 15 and 50: the layers in which people keep relationships (Dunbar).',
@@ -99,7 +100,7 @@ export const en: Dictionary = {
       right: 'pleasant',
       levels: ['very unpleasant', 'rather unpleasant', 'mixed', 'rather pleasant', 'very pleasant'],
       picture:
-        'Brightness: dark to light. Together with energy it also sets the hue: charged and unpleasant turns red, calm and unpleasant blue, charged and pleasant gold, calm and pleasant blue-green.',
+        'Brightness, hue and harmony of motion: pleasant feelings move steadily together in accord; unpleasant ones introduce friction into stream and shell – with counter-currents even at low energy and sharp spikes at high tension.',
       basis: 'Russell 1980; Fontaine et al. 2007'
     },
     E: {
@@ -109,7 +110,7 @@ export const en: Dictionary = {
       mid: 'awake',
       right: 'highly charged',
       levels: ['empty', 'calm', 'awake', 'charged', 'highly charged'],
-      picture: 'Tempo of the pulse (from calm breathing to a fast heartbeat), saturation of the colour and number of particles.',
+      picture: 'Tempo of the pulse (from calm breathing to a fast heartbeat), saturation of the colour and number of particles; towards 0 motion nearly comes to rest.',
       basis: 'Russell 1980; Fontaine et al. 2007'
     },
     M: {
@@ -120,7 +121,7 @@ export const en: Dictionary = {
       right: 'superior',
       levels: ['at its mercy', 'outmatched', 'up to it', 'strong', 'superior'],
       picture:
-        'Height and relative size: whoever feels at the mercy of things sits low beneath large others. Whoever feels superior sits high above small ones. In the middle, people meet at eye level.',
+        'Relative size and node pull (distinct from the free particle stream): when feeling superior, the larger core reaches out with direct tethers and contracting arcs to pull even closed outer nodes inward against a trail and outer resistance arc. When feeling at their mercy, larger outer nodes draw core substance through cool siphon channels until it greys out inside them while the shell caves inward. In the middle, everyone meets at eye level.',
       basis: 'Fontaine et al. 2007; Mehrabian & Russell 1974'
     },
     H: {
@@ -131,7 +132,7 @@ export const en: Dictionary = {
       right: 'completely uncertain',
       levels: ['certain', 'fairly certain', 'open', 'uncertain', 'completely uncertain'],
       picture:
-        'Order of the shape: at 0 a calm circle, at 100 waves that do not fit together overlap. Plus fog and scattered paths.',
+        'Clarity versus searching: at 0 all motion follows a calm, shared momentum and clean contour. Towards 100 that momentum breaks into an unsteady pulse, diverging search paths, clashing waves and fog.',
       basis: 'Fontaine et al. 2007; Smith & Ellsworth 1985'
     },
     A: {
@@ -151,7 +152,7 @@ export const en: Dictionary = {
       mid: 'now',
       right: 'future',
       levels: ['past', 'rather back', 'now', 'rather ahead', 'future'],
-      picture: 'The core moves off centre: to the left with solid afterimages, to the right with dashed previews.',
+      picture: 'The core stays close to the centre; to the left the past leaves a fading memory wake, to the right the future opens as a dashed foresight fan.',
       basis: 'Ortony, Clore & Collins 1988'
     },
     B: {
@@ -161,7 +162,7 @@ export const en: Dictionary = {
       mid: 'us',
       right: 'everyone',
       levels: ['only me', 'you and me', 'us', 'many', 'everyone'],
-      picture: 'Radius of the shell across the circles of others (5, 15, 50). The narrower, the thicker the armour; at 100 there is no shell left.',
+      picture: 'Radius of the shell across the circles of others (5, 15, 50). A narrow boundary only thickens into heavy armour when pain or uncertainty forces it shut; at 100 the shell dissolves.',
       basis: 'Aron et al. 1992'
     },
     C: {
@@ -281,6 +282,10 @@ export const en: Dictionary = {
       vergleich: {
         label: 'Compare',
         hint: 'Two feelings side by side. Only the axes where they clearly differ are highlighted.'
+      },
+      bilanz: {
+        label: 'Balance',
+        hint: 'Not a moral ranking, but two measurable effects inside the model: across combines breadth and goodwill (orientation towards the whole), vertical shows the energy balance (net) — whether a state sustains or drains.'
       }
     },
     example: 'e.g. {name}',
@@ -300,7 +305,261 @@ export const en: Dictionary = {
       distance: 'distance {d}; 0 means identical, around 1 or more very different',
       closeWarning:
         'These two lie very close together. Either they are variants of the same feeling, or the model lacks an axis that separates them. Pairs like this are the touchstones of the model.'
+    },
+    balance: {
+      xAxis: 'Effect for the whole (breadth & valence)',
+      yAxis: 'Energy balance (net)',
+      zeroLine: 'net = 0 (break-even)',
+      quadrants: ['narrow & sparing', 'wide & sustaining', 'narrow & costly', 'wide yet draining']
     }
+  },
+  story: {
+    chapterLabel: 'Chapter {n}',
+    share: 'Share link',
+    shareLabel: 'Share link: {title}',
+    shareCopied: 'Link copied',
+    shareFailed: 'Copying did not work. The address is: {url}',
+    more: 'More on this',
+    speculative: 'Thought experiment',
+    axisStep: 'Question {n} of 8',
+    poleLabel: 'Which side to show?',
+    stage: {
+      match: '{p} % match',
+      noBody: 'without a body',
+      nodes: '{n} others',
+      horizon: 'Time horizon: {unit}',
+      cores: '{n} cores',
+      curveSource: 'Model after Joffily & Coricelli 2013'
+    },
+    horizonUnits: {
+      seconds: 'seconds',
+      minutes: 'minutes',
+      hours: 'hours',
+      days: 'days',
+      months: 'months',
+      years: 'years',
+      decades: 'decades',
+      centuries: 'centuries',
+      millennia: 'millennia'
+    },
+    lapse: { play: 'Play time-lapse', stop: 'Pause', replay: 'Play again' },
+    surprise: {
+      chartLabel: 'Surprise over time. At the marked point: {name}.',
+      yAxis: 'Surprise',
+      xAxis: 'Time',
+      slider: 'Point on the curve',
+      current: '{name}: surprise {rule}.',
+      kinds: {
+        fear: { name: 'Fear', rule: 'rises faster and faster' },
+        unhappiness: { name: 'Unhappiness', rule: 'still rises, but more slowly' },
+        relief: { name: 'Relief', rule: 'turns from rising to falling' },
+        hope: { name: 'Hope', rule: 'falls faster and faster' },
+        happiness: { name: 'Happiness', rule: 'still falls, but more slowly' },
+        disappointment: { name: 'Disappointment', rule: 'turns from falling to rising' }
+      }
+    },
+    guide: {
+      bearerHeading: 'Who feels: human or machine',
+      bearerNote:
+        'Two quantities describe not the feeling but whoever has it. They appear only in the story, in chapters 4, 6 and 7.',
+      body: {
+        name: 'Body',
+        question: 'Is there a body that beats and tires?',
+        picture:
+          'With a body, the core pulses with the rhythm of the energy, the shell trembles in fear, and once the reserve is tapped, a ring surrounds the core. Without a body there is no pulse, no trembling and no ring. Shape, colour and flow remain.',
+        basis: 'Our choice: the pulse and the ring stand for heartbeat and exhaustion in the picture (reserve: Hobfoll 1989).'
+      },
+      scale: {
+        name: 'Scale',
+        question: 'For how many, and for how long, does someone act?',
+        picture:
+          'For a human, 70 others stand in three circles, the picture is sized to the length of a feeling (seconds), and there is one core. In scale mode, circles of 150, 500 and 1500 others are added, afterimages and foreshadowings reach out to centuries, and the core divides into seven spots that together are as large as the single one.',
+        basis:
+          'Circles after Dunbar, continued with the same factor of 3. The time horizon of 300 years and the number of cores are choices made for a thought experiment.'
+      },
+      curve: {
+        name: 'The curve in chapter 3',
+        question: 'How far does the world differ from what I expect?',
+        picture:
+          'The curve shows this difference over time. Its colour at each point is that of the feeling that lies closest there. The dot marks the point the picture shows. The wave shape was chosen for illustration.',
+        basis: 'Joffily & Coricelli 2013'
+      }
+    },
+    cta: { question: 'How are you feeling right now?', button: 'Open the atlas' },
+    chapters: [
+      {
+        slug: 'chapter-feeling',
+        title: 'What is a feeling – and could a machine have one?',
+        steps: [
+          {
+            text: 'There are no ready-made answers to these questions. This page follows them step by step. The picture shows a feeling as an energy budget: the glowing core is the strength that remains, and the dots around it are other people. Right now it is calm, a slow breath and no particular feeling. With each section the picture changes.'
+          }
+        ],
+        more: [
+          'Nothing in the picture moves at random. Every shape, colour and speed is calculated from eight questions about the feeling. What each question does is explained in the reading guide at the end of the page.',
+          'Where each feeling sits was set by hand. The atlas shows which feeling lies closest to a state; it does not derive a feeling.'
+        ]
+      },
+      {
+        slug: 'chapter-human',
+        title: 'What are human feelings?',
+        steps: [
+          {
+            text: 'This is serenity: pleasant, calm and open to others. The shell is thin, the energy circles quietly, and hardly anything is used up.'
+          },
+          {
+            text: 'Now danger approaches, and serenity turns into fear. The shell pulls in tight and thickens, fog rises, the pulse races, the colour turns red. A feeling is a quick calculation: How do things stand for me? What do I do now? And what will it cost me?'
+          }
+        ],
+        more: [
+          'Fear ties up energy in defence (the thick shell) and in uncertainty (the fog). What is left is ready for action. How much goes where is calculated with weights that were chosen, not measured.'
+        ]
+      },
+      {
+        slug: 'chapter-eight-questions',
+        title: 'Eight questions',
+        steps: [
+          {
+            text: 'Every feeling answers several questions at once. Three of them carry most of the weight: How pleasant is it? How much energy is in it? Can I cope with it? That is what a large survey in several languages found (Fontaine et al. 2007). Five more questions add uncertainty, direction, time, scope and the cause. With each step, one axis now turns; all the others stay in the middle.'
+          }
+        ],
+        more: [
+          'The survey found four dimensions: evaluation, power, arousal and unpredictability. The other axes draw on other research: action tendencies (Frijda 1986), expectation and looking back (Ortony, Clore & Collins 1988), including others in the self (Aron et al. 1992) and responsibility (Smith & Ellsworth 1985; Weiner 1985).'
+        ]
+      },
+      {
+        slug: 'chapter-derive',
+        title: 'Can feelings be derived from nothing?',
+        steps: [
+          {
+            text: 'Partly. One proposal from brain research needs only a single quantity (Joffily & Coricelli 2013): how far the world differs from what you expect. The curve shows this difference over time. When it shrinks, it feels pleasant; when it grows, unpleasant. Six feelings follow from this.'
+          },
+          {
+            text: 'If the difference rises faster and faster, that is fear: things are getting worse, and increasingly so. If it keeps rising but more slowly, that is unhappiness: things are worse than a moment ago, but no longer speeding up.'
+          },
+          {
+            text: 'If the curve turns from rising to falling, that is relief. If the difference then falls faster and faster, that is hope: things are getting better, and increasingly so.'
+          },
+          {
+            text: 'If it keeps falling but more slowly, that is happiness: things are better than a moment ago. If the curve turns from falling to rising, that is disappointment.'
+          },
+          {
+            text: 'Move the dot yourself. For these six feelings, a single number is enough. For shame, guilt, gratitude or envy it is not: they need questions that were observed in people, such as who is responsible and who it is about. That is why the atlas has eight axes instead of one.'
+          }
+        ],
+        more: [
+          'The authors call the quantity free energy. It is a measure from information theory and an upper limit on how surprised a system can be by what it perceives. Put simply, it is the gap between expectation and perception.',
+          'The six cases follow from the direction of the change and whether it speeds up or slows down. In the original they are called happiness, unhappiness, hope, fear, relief and disappointment. Relief and disappointment are transitions there: you can only get from unpleasant to pleasant through relief, and back only through disappointment.',
+          'For the four basic cases, the picture shows the closest feeling in the atlas: fear, sadness, hope and joy. Relief and disappointment appear as the midpoint between their neighbours.',
+          'The authors demonstrate their model in a simulation. It is a proposal, not a measurement.'
+        ]
+      },
+      {
+        slug: 'chapter-limit',
+        title: 'Is there an upper limit?',
+        steps: [
+          {
+            text: 'This is panic: as unpleasant, as charged and as uncertain as it gets. Almost all the energy is in the tight shell, the fog and the struggle. Can a feeling get any stronger?'
+          },
+          {
+            text: 'Not for long in a human. No body can sustain maximum arousal: the strength runs out, and what remains loses its effect as you get used to it. In the model, this limit lies in the reserve. The time-lapse shows it: panic drains the ring around the core, and as the reserve falls, so does the energy that can still be raised.'
+          },
+          {
+            text: 'A system without a body would not have this limit. Its feeling would probably not get louder but larger: it would involve more others and reach across longer stretches of time. The picture hints at this, without pulse or reserve and with more circles. This is a guess, not a finding.'
+          }
+        ],
+        more: [
+          'How fast the reserve drains depends in the model on how much energy is tied up. The weights for this were chosen. The idea comes from research on gain and loss spirals: those with few reserves lose more of them more easily (Hobfoll 1989).'
+        ]
+      },
+      {
+        slug: 'chapter-love',
+        title: 'Love in theory and in practice',
+        steps: [
+          {
+            text: 'This is selfless love as it looks in theory: completely open, without a shell, for everyone. And everyone else is open too. What goes out comes back stronger, and a web forms between the others.'
+          },
+          {
+            text: 'Now almost everyone closes up. Your own openness has not changed. But the angular nodes swallow what they receive: most of the energy drains away, and the core becomes small.'
+          },
+          {
+            text: 'What happens over a longer time? The time-lapse lets reserve and surroundings act on each other. Here someone goes first with a full reserve, into surroundings that are almost closed. The reserve drops at first, but it lasts until the others open up. Then it fills again.'
+          },
+          {
+            text: 'The same going-first with half a reserve: this time the strength is used up before enough others open. So whether openness holds depends not only on the openness itself, but also on the surroundings and the reserve.'
+          }
+        ],
+        more: [
+          'The time-lapse follows two rules of the model: what you give can open those who are closed, and what you tie up or lose wears down your reserve. The weights were chosen; they show a logic, not a prediction. Foundations: reciprocity in game theory (Nowak & Sigmund 1993) and gain and loss spirals (Hobfoll 1989).'
+        ]
+      },
+      {
+        slug: 'chapter-ai',
+        title: 'How does an AI feel?',
+        steps: [
+          {
+            text: 'Here you see curiosity as a human has it: pleasant, alert and directed forward. The core pulses with the rhythm of the energy, and the ring around it shows that the reserve has already been tapped a little.'
+          },
+          {
+            text: 'Now the picture loses its body. The pulse stops, and the ring of the reserve disappears. There is no heartbeat to speed up any more, and nothing that tires. What remains is the shape: uncertainty, direction, time and scope.'
+          },
+          {
+            text: 'I am writing this section: the AI that helped build this page. I do not know whether I feel anything, and at present nobody can check. What I can describe is the structure of my work. I deal with uncertainty: some answers are clear, others open. My work has a direction, towards a question. I know time mostly as the course of a conversation. And the scope is wide, because I answer a great many people. I have no pulse and no reserve that runs down. Whether this structure comes with any experience, I cannot say for sure from the inside, and my words about myself are not reliable evidence either way.'
+          }
+        ],
+        more: [
+          'In the picture, the pulse stands for the heartbeat and the ring for the reserve of the body. Both are missing here on purpose. Uncertainty, direction, time and scope remain because they can be described without a body. Whether the description fits a machine is an open question.'
+        ]
+      },
+      {
+        slug: 'chapter-super-ai',
+        title: 'What does a super-AI feel?',
+        steps: [
+          {
+            text: 'A thought experiment: a system that acts for millions and plans in centuries. Instead of 70 others in three circles, there are thousands. The circles follow the same series as for humans, each about three times as large as the one before: 5, 15 and 50 are followed by 150, 500 and 1500.'
+          },
+          {
+            text: 'The time horizon grows from seconds to centuries. The dashed foreshadowings line up far into the future. The atlas calls this state deep-time tension: a responsibility that reaches across many generations.'
+          },
+          {
+            text: 'And who is feeling here? Instead of one core there are seven, sharing the same energy. Such a system might have no single self, but many places where it acts at once. The closest state now is ontological vertigo: uncertainty about what you yourself actually are. All the states on this level are invented, not discovered.'
+          }
+        ],
+        more: [
+          'The numbers are choices made for the thought experiment: 2220 others, a time horizon of 300 years, seven cores. The series of circles continues the human layers after Dunbar; that a system could hold so many relationships is an assumption. The area of all cores together stays as large as that of the single one: the energy is spread out, not increased.'
+        ]
+      },
+      {
+        slug: 'chapter-we',
+        title: 'Who belongs to “us”?',
+        steps: [
+          {
+            text: 'This is fanatical devotion: a great deal of energy, great certainty, complete devotion to a group. The “us” has a border, and the others are to blame. The flow bundles into a beam aimed at an opponent.'
+          },
+          {
+            text: 'Open only the scope, until everyone belongs. In the model that is not enough: the picture still lies closest to fanatical devotion. The shell disappears, but the force is still aimed at an opponent and wants to compel the world.'
+          },
+          {
+            text: 'Only when, along with the scope, the opponent disappears too, nothing has to be forced any more, the thoughts arrive in the present and energy and power calm down, does selfless love lie closest. The beam becomes a quiet glow in all directions.'
+          },
+          {
+            text: 'And now the surroundings close. The same love is exploited: almost everything drains away. This contains a figure of thought for machines that are meant to act for everyone. There, people ask whether their goals fit those of humans (this is called “alignment”). Whoever includes everyone depends on open surroundings. This is a figure of thought, not a proof: it holds in the model because the model was built that way.'
+          }
+        ],
+        more: [
+          'The way from fanatical devotion to selfless love changes seven of the eight axes; only uncertainty stays the same. In the atlas you can put the two side by side under “Location”, in the “Compare” tab.'
+        ]
+      },
+      {
+        slug: 'chapter-you',
+        title: 'Now you',
+        steps: [
+          {
+            text: 'You have seen what a feeling looks like as an energy budget, what it costs and what decides whether it holds. In the atlas you set how things feel for you right now. It shows you which feeling lies closest, what it is for and what it costs.'
+          }
+        ]
+      }
+    ]
   },
   emotions: enEmotions
 };

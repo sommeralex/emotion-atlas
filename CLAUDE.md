@@ -4,9 +4,9 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 
 ## Aufbau
 
-- `src/model/`: reine Rechnung ohne React. `model.ts` (Achsen, Energiehaushalt, Zeitraffer), `color.ts`, `scene.ts` (Canvas-Szene), `emotions.ts` (Koordinaten), `experiments.ts`.
+- `src/model/`: reine Rechnung ohne React. `model.ts` (Achsen, Energiehaushalt, Zeitraffer), `color.ts`, `scene.ts` (Canvas-Szene, Optionen Körper und Maßstab), `emotions.ts` (Koordinaten), `experiments.ts`, `scale.ts` (Maßstabsmodus), `surprise.ts` (Kurve aus Kapitel 3), `story.ts` (Zielzustände der Scroll-Story).
 - `src/i18n/`: alle Texte. `types.ts` legt die Form fest, `de.ts` und `en.ts` füllen sie, `*-emotions.ts` enthalten die Gefühlstexte.
-- `src/components/`: Oberfläche. `app/[lang]/`: Seiten je Sprache. `proxy.ts`: leitet `/` nach Sprache des Browsers um.
+- `src/components/`: Oberfläche (`Story.tsx` Startseite, `Atlas.tsx` Werkzeug). `app/[lang]/`: Startseite (Scroll-Story), `app/[lang]/atlas/`: Atlas. `proxy.ts`: leitet `/` nach Sprache des Browsers um.
 - `archiv/`: frühere Einzeldatei-Prototypen, nur zum Nachlesen; nicht bauen, nicht ändern.
 
 ## Sprachen (Internationalisierung)
@@ -31,19 +31,27 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 - Schieberegler nutzen die Klasse `atlas-range` (große Griffe, senkrechtes Wischen scrollt die Seite).
 - `prefers-reduced-motion` wird beachtet (die Szene läuft dann langsamer, ohne Zittern).
 - Prüfen bei 390 px (Handy), 768 px (Tablet), 1024 und 1280 px (schmale Spalten des Dreispalten-Layouts) und 1440 px (Desktop). Lange deutsche Wörter in schmalen Spalten: `min-w-0 break-words hyphens-auto`.
+- Der Sprachschalter ist ein normaler Link, kein `next/link`, damit beim Sprachwechsel `<html lang>` sauber neu geladen wird. Das Theme-Skript liegt unter `public/theme.js` und wird per `<script src="/theme.js" async />` (hoistbar für React 19, ohne „Encountered a script tag“-Fehler) eingebunden; „auto“ greift zusätzlich direkt über `@media (prefers-color-scheme: dark)` in `app/globals.css`.
 - Entwicklungsserver über die Netzwerkadresse (z. B. Handy im WLAN): `next.config.ts` gibt die eigenen IPv4-Adressen frei; nach Änderungen an der Konfiguration den Server neu starten.
 
 ## Modell und Bild
 
 - Jede sichtbare Größe im Bild ist eine Funktion der Achsen. Kein `Math.random`, keine Bewegung ohne Achsenbezug. Neue Bildmerkmale immer mit Achse und Begründung einführen und in der Lesehilfe (`dict.axes[...].picture`) beschreiben.
 - Die Farbe eines Gefühls folgt aus Valenz und Energie (Richtung auf dem Rad), nicht aus der Richtung der Kraft.
-- Umfeld (R) und Reserve (K) sind Kontext, keine Achsen des Gefühls; sie fließen nicht in den Abstand zwischen Gefühlen ein.
+- Umfeld (R) und Reserve (K) sind Kontext, keine Achsen des Gefühls; sie fließen nicht in den Abstand zwischen Gefühlen ein. Ebenso Körper und Maßstab (Eigenschaften dessen, der fühlt); ihre Wirkung im Bild steht in `dict.story.guide`.
+- Aussagen der Story-Texte, die vom Modell abhängen (z. B. was am nächsten liegt, wie ein Zeitraffer ausgeht), sind in `tests/story.test.ts` abgesichert. Wer Koordinaten ändert, prüft dort.
 - Ehrlich formulieren: Der Atlas „zeigt, was am nächsten liegt“; er „leitet“ kein Gefühl „her“. Gewichte und Koordinaten sind Setzungen und werden so bezeichnet. Die dritte Ebene ist als spekulativ gekennzeichnet.
 - Quellen in der Oberfläche nur, wenn sie im Plan geprüft oder als „zu prüfen“ geführt sind.
 
 ## Texte
 
 - Freundlich, klar, in ganzen Sätzen; keine Fachwörter ohne Erklärung. Begriffe müssen ohne Vorwissen stimmen (z. B. „angenehm/unangenehm“ statt „stimmig/schmerzhaft“).
+
+## Dialoge festhalten
+
+- **Feste Regel:** Spannende Dialoge, offene Fragen, Kontroversen und Überarbeitungen zwischen Auftraggeber und KI werden fortlaufend festgehalten – immer mit **Datum**, **Thema/Schlagworten**, dem **gerade aktiven KI-Modell** (in menschenlesbarem Namen, z. B. „Gemini 4 Hydrogen“, „Claude Opus 5.5“), der **Frage/These**, der **Antwort/Synthese** und dem **Ergebnis für Modell oder Plan**.
+- **Auswahl durch die KI:** Die KI entscheidet eigenständig, welche Momente wirklich spannend und aufhebenswert sind (z. B. echte Widersprüche, Modellkorrekturen, überraschende Grenzen zwischen Mensch und Maschine, philosophische oder gestalterische Durchbrüche – keine bloßen Routine- oder Arbeitsprotokolle).
+- Diese Sammlung speist einen eigenen Bereich des Atlas (`/[lang]/dialoge`, siehe `PLAN.md`), der nach Themen geordnet, nach Modell/Thema filterbar und durchsuchbar ist. Alle Inhalte kommen über `src/i18n/` bzw. strukturierte Daten zweisprachig (DE/EN).
 
 ## Prüfen vor jedem Commit
 

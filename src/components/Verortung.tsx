@@ -1,7 +1,7 @@
 'use client';
 
 // Verortung: wo ein Gefühl im Raum der acht Achsen liegt.
-// Fünf Ansichten derselben Daten: Profil, Rad, Karte, Tabelle, Vergleich.
+// Sechs Ansichten derselben Daten: Profil, Rad, Karte, Tabelle, Vergleich, Bilanz.
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Compass } from 'lucide-react';
@@ -13,6 +13,8 @@ import {
   axisDistance,
   axisNorm,
   clamp,
+  coordsOf,
+  derive,
   emotionColor,
   levelIndex,
   type AxisKey,
@@ -607,7 +609,103 @@ function CompareView({ activeId, width, dict, lang }: Pick<ViewProps, 'activeId'
   );
 }
 
-const TABS = ['profil', 'rad', 'karte', 'tabelle', 'vergleich'] as const;
+// --- Bilanz: Wirkung für das Ganze vs. Energiebilanz (net) -------------------
+const wholeScore = (c: Pick<Coords, 'B' | 'V'>) => clamp(0.6 * (c.B / 100) + 0.4 * ((c.V + 100) / 200));
+
+function BalanceView({ coords, activeId, onSelect, width, dict }: ViewProps) {
+  const narrow = width < 620;
+  const r = narrow ? 4 : 5.5;
+  const pad = narrow ? 28 : 46;
+  const height = Math.round(clamp(width * 0.62, 300, 560));
+  const iw = Math.max(100, width - 2 * pad);
+  const ih = height - 2 * pad;
+
+  const liveNet = derive(coords).net;
+  const liveWhole = wholeScore(coords);
+
+  const layout = useMemo(() => {
+    const entries = EMOTIONS.map((em) => {
+      const m = derive(coordsOf(em));
+      return { em, whole: wholeScore(em.coords), net: m.net };
+    });
+    const minNet = Math.min(-0.55, liveNet - 0.05, ...entries.map((e) => e.net - 0.05));
+    const maxNet = Math.max(0.95, liveNet + 0.05, ...entries.map((e) => e.net + 0.05));
+    const yOf = (val: number) => pad + (1 - (val - minNet) / (maxNet - minNet)) * ih;
+    const xOf = (val: number) => pad + val * iw;
+    const sorted = [...entries].sort((p, q) => p.whole - q.whole || p.net - q.net);
+    const pos = packDots(
+      sorted.map((it) => ({ id: it.em.id, x: xOf(it.whole), y: yOf(it.net) })),
+      r,
+      2
+    );
+    return { entries, minNet, maxNet, yOf, xOf, pos, labels: placeLabels(dict, pos, r, width, activeId) };
+  }, [iw, ih, r, activeId, width, pad, dict, liveNet]);
+
+  if (width <= 0) return null;
+  const zeroY = layout.yOf(0);
+  const midX = layout.xOf(0.5);
+  const nowX = layout.xOf(liveWhole);
+  const nowY = layout.yOf(liveNet);
+  const q = dict.locate.balance.quadrants;
+
+  return (
+    <svg width={width} height={height} role="img" aria-label={`${dict.locate.balance.xAxis} / ${dict.locate.balance.yAxis}`}>
+      <rect x={pad} y={pad} width={iw} height={ih} rx="8" className="fill-sunken stroke-line" />
+      <line x1={midX} y1={pad} x2={midX} y2={pad + ih} className="stroke-line" />
+      <line x1={pad} y1={zeroY} x2={pad + iw} y2={zeroY} className="stroke-accent/50" strokeWidth="1.25" />
+      <text x={pad + iw - 6} y={zeroY - 5} fontSize="10" textAnchor="end" className="fill-accent">
+        {dict.locate.balance.zeroLine}
+      </text>
+      <text x={pad + 8} y={pad + 16} fontSize="10.5" textAnchor="start" className="fill-faint">
+        {q[0]}
+      </text>
+      <text x={pad + iw - 8} y={pad + 16} fontSize="10.5" textAnchor="end" className="fill-faint">
+        {q[1]}
+      </text>
+      <text x={pad + 8} y={pad + ih - 8} fontSize="10.5" textAnchor="start" className="fill-faint">
+        {q[2]}
+      </text>
+      <text x={pad + iw - 8} y={pad + ih - 8} fontSize="10.5" textAnchor="end" className="fill-faint">
+        {q[3]}
+      </text>
+      <text x={pad + iw / 2} y={height - 6} fontSize="11.5" textAnchor="middle" fontWeight="600" className="fill-ink-2">
+        {`${dict.locate.balance.xAxis} →`}
+      </text>
+      <text x={12} y={pad + ih / 2} fontSize="11.5" textAnchor="middle" fontWeight="600" transform={`rotate(-90 12 ${pad + ih / 2})`} className="fill-ink-2">
+        {`${dict.locate.balance.yAxis} →`}
+      </text>
+      <line x1={nowX} y1={pad} x2={nowX} y2={pad + ih} strokeDasharray="2 4" className="stroke-ink/25" />
+      <line x1={pad} y1={nowY} x2={pad + iw} y2={nowY} strokeDasharray="2 4" className="stroke-ink/25" />
+      {layout.entries.map(({ em, net }) => {
+        const pt = layout.pos[em.id];
+        const active = em.id === activeId;
+        const label = layout.labels[em.id];
+        const signNet = `${net >= 0 ? '+' : ''}${net.toFixed(2)}`;
+        return (
+          <Dot
+            key={em.id}
+            em={em}
+            x={pt.x}
+            y={pt.y}
+            r={r}
+            active={active}
+            title={`${dict.emotions[em.id].name}: B=${em.coords.B}, V=${em.coords.V}, net=${signNet}`}
+            onSelect={onSelect}
+          >
+            {label && (
+              <text x={label.x} y={pt.y + 3.5} fontSize="10.5" fontWeight={active ? 700 : 400} textAnchor={label.anchor} className={active ? 'fill-ink' : 'fill-ink-2'}>
+                {label.text}
+              </text>
+            )}
+          </Dot>
+        );
+      })}
+      <circle cx={nowX} cy={nowY} r={r + 6} fill="none" className="stroke-ink" strokeWidth="1.5" pointerEvents="none" />
+    </svg>
+  );
+}
+
+const TABS = ['profil', 'rad', 'karte', 'tabelle', 'vergleich', 'bilanz'] as const;
 type Tab = (typeof TABS)[number];
 
 export function Verortung({ coords, activeId, onSelect, dict, lang }: Omit<ViewProps, 'width'> & { lang: string }) {
@@ -621,7 +719,7 @@ export function Verortung({ coords, activeId, onSelect, dict, lang }: Omit<ViewP
             <Compass className="h-4 w-4 text-accent" aria-hidden />
             {dict.locate.heading}
           </h2>
-          <div role="tablist" className="grid grid-cols-5 gap-1 rounded-xl border border-line bg-sunken p-1">
+          <div role="tablist" className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-sunken p-1 sm:grid-cols-6">
             {TABS.map((id) => (
               <button
                 key={id}
@@ -642,6 +740,7 @@ export function Verortung({ coords, activeId, onSelect, dict, lang }: Omit<ViewP
           {tab === 'karte' && <MapView coords={coords} activeId={activeId} onSelect={onSelect} width={width} dict={dict} />}
           {tab === 'tabelle' && <TableView activeId={activeId} onSelect={onSelect} dict={dict} />}
           {tab === 'vergleich' && <CompareView activeId={activeId} width={width} dict={dict} lang={lang} />}
+          {tab === 'bilanz' && <BalanceView coords={coords} activeId={activeId} onSelect={onSelect} width={width} dict={dict} />}
         </div>
       </div>
     </section>

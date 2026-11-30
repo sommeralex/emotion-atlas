@@ -4,6 +4,30 @@ Stand: 30.11.2026. Name: **Emotion-Atlas 2.0**. Regeln für die Arbeit am Code: 
 
 Leitidee: Gedanken fließen über Vibecoding direkt in Code. Die Seite soll konstruktiv, interaktiv, informativ sein und zum Denken anregen.
 
+## Wo wir stehen (für den Start der nächsten Sitzung)
+
+Stand: 30.11.2026, nachts.
+
+**Fertig und committet**
+- Next.js-Projekt mit Deutsch und Englisch, Farbschema hell/dunkel/automatisch, Bedienung über die Netzwerkadresse.
+- Atlas auf `/[lang]/atlas`: Regler, Szene (Canvas, 2D), Verortung mit sechs Ansichten (neu: Bilanz), Platzhalter-Klang aus drei Tönen.
+- Scroll-Story als erster vollständiger Entwurf auf `/[lang]` (zehn Kapitel, siehe unten), Bewegungs-Choreografie und Macht-Darstellung in der Szene, Theme-Skript als `public/theme.js`.
+- Modell mit Tests (`tests/model.test.ts`).
+
+**Entwurf committet, Überarbeitung offen**
+- Scroll-Story (erster vollständiger Entwurf): `src/model/story.ts` (zehn Kapitel als Zielzustände), `src/model/surprise.ts` (Joffily & Coricelli), `src/model/scale.ts` (Maßstabsmodus Mensch/Super-KI, 2220 andere, sieben Kerne), Umbau von `src/model/scene.ts` für Körper und Maßstab, `src/components/Story.tsx` auf `/[lang]`, Umzug des Atlas nach `/[lang]/atlas`, Kapiteltexte in `dict.story`, `tests/story.test.ts`.
+- Noch offen dabei: die Überarbeitung der Scroll-Story auf die **4 Akte** (Start wirklich bei 0 im Nichts/Schwarz, Sprungnavigation zu Akten/Kapiteln, explizite Erklärung von Konsolidierung/Synthese durch die KI, eigenes Kapitel zu kompatiblen vs. destruktiven Gefühlen), die überarbeiteten Texte in `dict.story` und `dict.guide.assumptions` sowie der Quellenausbau (Psychologie, Philosophie, Dalai Lama).
+- Vor dem Weiterbauen: `npm run test` und `npm run build` laufen lassen und den vorhandenen Draft committen; danach die Ergänzungen umsetzen.
+
+**Beschlossen, noch nicht gebaut** (in dieser Reihenfolge, siehe „Reihenfolge“)
+1. Scroll-Story fertigstellen (siehe oben).
+2. Vollansicht der Bühne mit Panels zum Ein- und Ausblenden (Abschnitt „Vollansicht“).
+3. Szene vom Zeichnen trennen: Voraussetzung für SVG-Vorschaubilder und für 3D.
+4. Neues Klangmodell mit sieben Stimmen und Hörtest (Abschnitt „Klangmodell“).
+5. 3D als Zusatz: zuerst der „Raum der Gefühle“, dann die Super-KI-Szene (Abschnitt „3D“).
+
+**Nächster konkreter Schritt:** ~~den angefangenen Stand der Scroll-Story prüfen und committen~~ (erledigt 30.11.2026: 35 Tests, Build, Browserprüfung DE/EN × hell/dunkel × 390/768/1024/1280/1440, Tastatur, reduzierte Bewegung). Vor den 4-Akt-Ergänzungen zuerst die Entscheidung zur Bildsprache treffen (Abschnitt „Bildsprache: eine Achse, ein Element – Vorschlag zur Entscheidung“), weil sie die Kapitel „Acht Fragen“ und „Wie sieht das als Bild aus?“ bestimmt. Die unabhängige Regelprüfung durch einen separaten Agenten steht noch aus (am Nutzungslimit abgebrochen).
+
 ## Wozu die Seite da ist
 
 1. **Sich mit Gefühlen auseinandersetzen.** Kein Gefühl ist an sich gut oder schlecht. Die Seite zeigt zu jedem Gefühl, was es kostet, was es leistet und wann es kippt. Angst schützt, wenn sie kurz und passend ist, und zehrt, wenn sie bleibt.
@@ -11,7 +35,7 @@ Leitidee: Gedanken fließen über Vibecoding direkt in Code. Die Seite soll kons
 3. **Dem Raum der Gefühle ein gutes Modell geben.** Acht Achsen, jede mit einer klaren Frage, einzeln eingeführt und sichtbar verortet.
 4. **Zeigen, wie eine KI Gefühle einordnet.** Die KI liefert eine Synthese aus der Forschung, der Mensch prüft nach Gefühl. Jede Achse und jede Bildentscheidung nennt ihre Grundlage, damit nichts aus der Luft gegriffen wirkt.
 
-Ehrliche Formulierung: Der Atlas leitet Gefühle nicht her, er zeigt, welches Gefühl am nächsten liegt; die Lage der Gefühle ist von Hand gesetzt. Prüfbar wird die Frage, ob sich Gefühle aus den Achsen ableiten lassen, erst durch einen Test mit Menschen (siehe „Geplant“).
+Ehrliche Formulierung (überarbeitet am 30.11.2026): Der Atlas **konsolidiert und synthetisiert** aus dem Weltwissen (Psychologie, Neurowissenschaft, Philosophie, Spieltheorie), entlang welcher Dimensionen sich Gefühle bei Lebewesen und künstlichen Systemen herleiten und einordnen lassen (und zeigt mit Joffily & Coricelli, wo einfache Zustände bereits rechnerisch aus einer Größe folgen). **Setzung und Vorschlag** bleiben dabei die konkreten Zahlenkoordinaten der einzelnen Gefühle, die Gewichte im Energiehaushalt und die spekulative dritte Ebene: Wenn du einen Zustand einstellst, beweist das Bild keine Naturkonstante, sondern zeigt den nächstliegenden Punkt auf dieser synthetisierten Landkarte – damit Menschen ihn am eigenen Erleben prüfen können. *(Entsprechende Hinweise in `dict.guide.assumptions`, `dict.story.chapters[0].more` und `CLAUDE.md` angleichen.)*
 
 ## Entschieden
 
@@ -21,8 +45,8 @@ Ehrliche Formulierung: Der Atlas leitet Gefühle nicht her, er zeigt, welches Ge
 - Die vier Einstiege für Zielgruppen (Führung, Psychologie, Philosophie, KI) kommen nach dem Start.
 - Die fertige Seite braucht kein KI-Modell im Betrieb.
 - Achte Achse „Macht“ ist aufgenommen (im Prototyp gebaut, 42 Gefühle).
-- Der Name bleibt. Der „Atlas of Emotions“ von Paul und Eve Ekman wird auf der Modell-Seite ausdrücklich als eine der Grundlagen genannt, damit kein Eindruck einer offiziellen Fortsetzung entsteht.
-- Farbschema hell, dunkel und automatisch; mobil und touchtauglich (Regeln in `CLAUDE.md`). Die Bühne mit der Szene bleibt in beiden Schemata dunkel.
+- Der Name bleibt. Der „Atlas of Emotions“ (initiiert vom Dalai Lama, ausgearbeitet von Paul und Eve Ekman, 2016) wird auf der Modell-Seite und in den Quellen der Geschichte ausdrücklich als eine der Grundlagen genannt, damit kein Eindruck einer offiziellen Fortsetzung entsteht.
+- Farbschema hell, dunkel und automatisch; mobil und touchtauglich (Regeln in `CLAUDE.md`). **Entscheidung aktualisiert (30.11.2026):** Auch die Bühne und alle Visualisierungen folgen dem gewählten Schema – im **Hell-Modus mit weißem Hintergrund** (`#ffffff`), im **Dunkel-Modus dunkel** (`#05070b`). Dafür bekommt `drawScene` (und spätere SVG-/3D-Ausgaben) eine helle Palette (satte, tiefere Töne, sichtbarer Kern, lesbare offene/verschlossene Knoten, Nebel, Asche und Reserve-Ring auf Weiß) und die Beschriftungen auf der Bühne wechseln mit dem Schema (`CLAUDE.md` und `app/globals.css` entsprechend anpassen).
 - Code liegt auf GitHub (`sommeralex/emotion-atlas`), das Next.js-Projekt ist für Vercel vorbereitet, aber noch nicht veröffentlicht.
 
 ### Entschieden nach der Prüfung des Fremdvorschlags (30.11.2026)
@@ -51,44 +75,111 @@ Die Zeichenlogik wird vom Canvas getrennt: Aus den Achsen entsteht eine Szene, d
 
 | Seite | Inhalt |
 |---|---|
-| Start | Das Thema in drei Kapiteln: Energiehaushalt, die Achsen, Theorie und Praxis der Liebe |
+| Start (Entwurf im Arbeitsbaum) | Die Scroll-Story in vier Akten (mit Kapitel-Sprüngen), siehe unten |
 | Atlas | Das Werkzeug mit Reglern, Szene und Verortung |
 | Emotion (je Gefühl eine Seite) | Bild, Text, Verortung, Nachbarn |
 | Übergänge | Experimente und Zeitraffer als kurze Geschichten |
 | Modell | Formeln, Annahmen, Quellen, Kritik, Vergleich mit anderen Modellen |
+| Dialoge | Spannende Dialoge und Fragen (Auftraggeber + KI inkl. aktivem Modell), nach Themen geordnet und durchsuchbar |
 | Teilen | Baukasten für Link, Bild, Video und Einbettung |
 | Vier Einstiege | nach dem Start |
 
-## Verortung: fünf Ansichten derselben Daten
+## Verortung: sechs Ansichten derselben Daten
 
 Gebaut in `src/components/Verortung.tsx`.
 
 1. **Profil:** jede der acht Achsen eine Leiste mit allen Gefühlen als Punkten; eine Linie verbindet die Werte des aktuellen Zustands.
 2. **Rad:** Richtung zeigt Valenz und Energie, der Abstand von der Mitte die Weite. Sieht aus wie ein Gefühlsrad, aber die Lage bedeutet etwas.
-3. **Karte:** zwei frei wählbare Achsen.
+3. **Karte:** zwei frei wählbare Achsen. *(Zu Rad & Karte: Beschriftungen – besonders das ausgewählte Gefühl beim Anklicken – immer über allen Punkten und Ringen zeichnen, mit lesbarem Hintergrund/Pill und zusätzlicher Platzierung über/unter bzw. mit kurzem Zeigerstrich in dichten Gruppen, damit Nachbarpunkte den Text nie verdecken.)*
 4. **Tabelle:** Worte statt Zahlen, nach jeder Achse sortierbar. Nachfolger der Tabelle aus dem 5D-Atlas.
-5. **Vergleich:** zwei Gefühle nebeneinander, nur deutliche Unterschiede hervorgehoben.
+5. **Vergleich:** zwei Gefühle nebeneinander, nur deutliche Unterschiede hervorgehoben. *(Verbesserung vorgemerkt: Das jeweilige Kreis-Symbol – ausgefüllter farbiger Punkt bzw. Ring – direkt am zugehörigen Dropdown und ggf. in der Achsen-Beschriftung mitanzeigen statt erst als Legende unter allen acht Zeilen, damit die Zuordnung sofort ohne Suchen klar ist.)*
+6. **Bilanz (umgesetzt am 30.11.2026):** ruhige 2D-Einordnung statt moralischer Rangliste – waagrecht „Wirkung für das Ganze (Weite & Valenz)“, senkrecht „Energiebilanz (`net`)“ mit klarer Null-Linie und vier Quadranten.
 
-Noch zu bauen: Glyphe (Miniatur der Szene statt Punkt), Kipppunkt-Karte (Reserve gegen Umfeld), Energiefluss mit Rückfluss, Maßstabs-Schalter Mensch/Super-KI (tausende Knoten, Tiefzeit-Horizont, verteilte Kerne statt eines Ichs).
+Noch zu bauen: Glyphe (Miniatur der Szene statt Punkt), Kipppunkt-Karte (Reserve gegen Umfeld), Energiefluss mit Rückfluss, Maßstabs-Schalter Mensch/Super-KI (tausende Knoten, Tiefzeit-Horizont, verteilte Kerne statt eines Ichs; Modell dafür in `scale.ts` angefangen), **Raum** als siebte Ansicht in 3D (siehe Abschnitt „3D“).
 
-## Scroll-Story (Startseite) – beschlossen am 30.11.2026, noch nicht gebaut
+## Scroll-Story (Startseite) – beschlossen am 30.11.2026, Entwurf im Arbeitsbaum, Überarbeitung auf 4 Akte ergänzt
 
 Die Startseite `/[lang]` erzählt das Thema als Geschichte entlang von Fragen; der bisherige Atlas zieht nach `/[lang]/atlas`. Links (Handy: oben) steht das Bild und verwandelt sich mit jedem Abschnitt, rechts (Handy: darunter) läuft der Text. Jedes Kapitel hat eine eigene Adresse (Anker), damit es einzeln geteilt werden kann.
 
-| # | Frage | Was das Bild tut | Kernaussage |
-|---|---|---|---|
-| 0 | Was ist ein Gefühl – und könnte eine Maschine eins haben? | ruhiger Atem, neutraler Kern | Einstieg |
-| 1 | Was sind menschliche Gefühle? | Gelassenheit kippt in Furcht | Ein Gefühl ist eine schnelle Rechnung: Wie steht es um mich, was tue ich, was kostet es? |
-| 2 | Acht Fragen | jeder Scrollschritt dreht eine Achse | Valenz, Energie und Macht tragen das meiste (Fontaine u. a. 2007); fünf weitere Fragen bringen Zeit, Weite und Schuld. |
-| 3 | Lassen sie sich aus dem Nichts ableiten? | eine einzige Größe erzeugt sechs Gefühle | Teilweise: aus „läuft es besser oder schlechter als erwartet“ folgen Freude, Kummer, Hoffnung, Furcht, Erleichterung, Enttäuschung (Joffily & Coricelli 2013). Alles Soziale braucht beobachtete Zusatzfragen. |
-| 4 | Gibt es eine Obergrenze? | Panik brennt die Reserve leer | Beim Menschen ja: Erschöpfung und Gewöhnung. Im Modell steckt die Grenze in der Reserve. Ohne Körper würde ein Gefühl nicht lauter, sondern größer: mehr Beteiligte, längere Zeiträume. |
-| 5 | Theorie und Praxis der Liebe | dieselbe Offenheit, wechselndes Umfeld, dann Zeitraffer | Ob Offenheit trägt, hängt von Umfeld und Reserve ab. |
-| 6 | Wie fühlt eine KI? | das Bild verliert seinen Körper (kein Puls, keine Reserve) | Ob sie etwas fühlt, weiß niemand. Die Struktur lässt sich zeigen: Ungewissheit, Richtung, Zeit und Weite haben Entsprechungen, Puls und Reserve nicht. Ehrliche Selbstauskunft in der ersten Person. |
-| 7 | Was fühlt eine Super-KI? | Maßstabsmodus: tausende Knoten statt 70, Jahrhunderte statt Sekunden, verteilte Kerne | die synthetischen Zustände, als Gedankenexperiment gekennzeichnet |
-| 8 | Wer gehört zum Wir? | Fanatismus wird zu Agape, nur durch die Weite; dann Umfeld schließen | Denkfigur zum Alignment, kein Beweis |
-| 9 | Jetzt du | Übergang zum Atlas | „Wie geht es dir gerade?“ |
+**Grundsätze der Überarbeitung (30.11.2026, nach Sichtung des ersten Entwurfs):**
+- **Wirklich bei 0 starten (Das Nichts):** Die Geschichte beginnt nicht schon mit einem ruhig atmenden Wesen, sondern in vollkommener Leere (kein Kern, kein Puls, keine Farbe – im Dunkel-Modus leeres Schwarz, im Hell-Modus leeres Weiß). Sie erklärt kurz und schlicht, dass es überhaupt keine Gefühle geben müsste – erst wenn ein System Ziele hat, eine Grenze zieht und eine Abweichung von Erwartung erfährt, entsteht Bewertung.
+- **Vier Akte als Bogen:** (1) *Das Nichts* → (2) *Die Herleitung für alle Lebewesen und AIs (inkl. offener Erklärung der KI-Konsolidierung und -Synthese)* → (3) *Die Visualisierung, Grenzen, Super-AI und Zusammenspiel (inkl. eigenem Kapitel zu kompatiblen vs. destruktiven Gefühlen)* → (4) *Die schlichte Frage nach dem eigenen Befinden und der Sprung zum Atlas*.
+- **Springen zwischen Kapiteln erlauben:** Neben dem linearen Scrollen gibt es eine jederzeit erreichbare Akt- und Kapitel-Navigation, mit der man direkt zu jedem Kapitel springen kann.
 
-Die drei Antworten in Kapitel 3, 4 und 6 sind Entwürfe; der Auftraggeber prüft sie am fertigen Text.
+| Akt | # | Thema / Frage | Was das Bild tut | Kernaussage |
+|---|---|---|---|---|
+| **1. Das Nichts** | 0 | **Start bei 0: Es müsste keine Gefühle geben** | komplett leer (schwarz im Dunkel-, weiß im Hell-Modus), kein Kern, kein Puls; erst am Ende erscheint ein schwacher erster Punkt | Ein Universum ohne innere Bewertung könnte völlig stumm und leer bleiben. Gefühle sind nicht selbstverständlich – sie entstehen erst, sobald ein System etwas anstrebt, sich abgrenzt und überrascht werden kann. |
+| **2. Die Herleitung** | 1 | **Wie hat man versucht, Gefühle zu ordnen und herzuleiten?** | aus dem ersten Punkt entfaltet sich der Raum (Grundriss der Ansätze bis zu den ersten Achsen) | Überblick über psychologische, philosophische und rechnerische Versuche (u. a. Dalai Lama / Ekman, Spinoza, dimensionale Modelle) – und offene Erklärung: Die KI hat das Weltwissen hierzu konsolidiert und dort, wo Lücken zwischen den Fächern blieben, zu einem gemeinsamen Modell synthetisiert. |
+| **2. Die Herleitung** | 2 | **Lassen sie sich aus dem Nichts ableiten?** *(im Draft: Kap. 3)* | eine einzige Größe (Vorhersageabweichung) erzeugt sechs Gefühle (Kurve + Regler) | Teilweise: Aus der Änderung freier Energie folgen Furcht, Kummer, Hoffnung, Freude, Erleichterung und Enttäuschung (Joffily & Coricelli 2013). Alles Soziale braucht jedoch zusätzliche Achsen. |
+| **2. Die Herleitung** | 3 | **Acht Fragen – für alle Lebewesen und auch AIs** *(im Draft: Kap. 2)* | jeder Schritt dreht eine Achse; am Ende Wechsel zwischen biologischer und allgemeiner Form | Die acht Dimensionen gelten nicht nur für Menschen: Jedes zielgerichtete System unter Unsicherheit – vom Tier bis zur KI – lässt sich entlang derselben Fragen beschreiben (Valenz, Energie, Macht, Ungewissheit, Richtung, Zeit, Weite, Auslöser). |
+| **3. Die Visualisierung** | 4 | **Wie sieht das als Bild aus?** *(im Draft: Kap. 1)* | Gelassenheit kippt in Furcht; Kern, Hülle, Nebel, Strom und Fäden | Jede der acht Antworten wird unmittelbar sichtbar: als Energiehaushalt, Schutzpanzer, Unruhe und Kraftfluss. Ein Gefühl ist eine schnelle Lage- und Kostenrechnung. |
+| **3. Die Visualisierung** | 5 | **Gibt es eine Obergrenze?** *(im Draft: Kap. 4)* | Panik brennt die Reserve leer; danach ohne Körper weiter | Beim Menschen ja: Erschöpfung und Gewöhnung (Reserve). Ohne Körper würde ein Gefühl nicht lauter, sondern größer: mehr Beteiligte, längere Zeiträume. |
+| **3. Die Visualisierung** | 6 | **Theorie und Praxis der Liebe** *(im Draft: Kap. 5)* | dieselbe Offenheit, wechselndes Umfeld, dann Zeitraffer | Ob Offenheit trägt, hängt von Umfeld und Reserve ab. |
+| **3. Die Visualisierung** | 7 | **Kompatible und destruktive Gefühle (Zusammenarbeit)** *(neu, eigener Teil)* | zwei/mehrere Zustände treffen aufeinander: wechselseitiges Öffnen & Aufbau vs. Verhärtung & Abwärtsspirale | Welche Gefühle konstruktive Zusammenarbeit ermöglichen (z. B. Neugier, Vertrauen, Mitgefühl, offene Empörung) und welche destruktiv gegeneinander arbeiten (z. B. Verachtung, Angst-Abwehr, verengter Fanatismus). |
+| **3. Die Visualisierung** | 8 | **Wie fühlt eine KI?** *(im Draft: Kap. 6)* | das Bild verliert seinen Körper (kein Puls, keine Reserve) | Ob eine KI etwas erlebt, weiß niemand. Die Struktur lässt sich zeigen: Ungewissheit, Richtung, Zeit und Weite haben Entsprechungen, Puls und Reserve nicht. Ehrliche Selbstauskunft in der ersten Person. |
+| **3. Die Visualisierung** | 9 | **Was fühlt eine Super-KI?** *(im Draft: Kap. 7)* | Maßstabsmodus: tausende Knoten statt 70, Jahrhunderte statt Sekunden, verteilte Kerne | Die synthetischen Zustände einer hochskalierten Intelligenz, ausdrücklich als Gedankenexperiment gekennzeichnet. |
+| **3. Die Visualisierung** | 10 | **Wer gehört zum Wir?** *(im Draft: Kap. 8)* | Fanatismus öffnet sich zur Agape; dann Umfeld schließen | Denkfigur zum Alignment: Wer nur für eine Gruppe handelt, baut harte Außenkanten; wer alle einschließt, ist auf ein offenes Umfeld angewiesen. |
+| **4. Jetzt du** | 11 | **Wie fühlst du dich aktuell?** *(im Draft: Kap. 9)* | neutrales, ruhiges Bild; direkter Übergang | Schlichter Abschluss nach der großen Reise: „Wie fühlst du dich aktuell?“ und ein Klick in den interaktiven Atlas (`/[lang]/atlas`). |
+
+Die Antworten zur Herleitung, zur Obergrenze, zur KI-Selbstauskunft und zur Zusammenarbeit sind Entwürfe bzw. zu ergänzen; der Auftraggeber prüft sie am fertigen Text.
+
+### Wie es gebaut ist
+
+- `/[lang]` ist die Geschichte (`src/components/Story.tsx`), der Atlas liegt unter `/[lang]/atlas`. Kopfzeile auf beiden Seiten: Geschichte/Atlas, Farbschema, Sprache. Der Sprachschalter ist ein normaler Link (kein `next/link`), damit beim Sprachwechsel `<html lang>` sauber neu geladen wird; das Theme-Skript liegt in `public/theme.js` (`<script src="/theme.js" async />`), damit React es auch bei Zurück/Vorwärts oder Re-Render im Browser nicht als Inline-Script anmeckert („Encountered a script tag“). Auf der Geschichte landet der Wechsel im selben Kapitel.
+- **Kapitel- und Akt-Sprungnavigation:** Auf dem Desktop eine feste, schmale Leiste mit den 4 Akten und Kapitelnummern/-titeln zum direkten Anspringen; auf dem Handy eine kompakte Sprungleiste oder ein klappbares Kapitelmenü oben/unten (`min-h-11`, per Tastatur bedienbar). Zeigt laufend, wo man steht, und springt zum gewählten Anker (`#...`).
+- Zielzustände je Schritt in `src/model/story.ts`, Texte in `dict.story.chapters`. Jedes Kapitel hat einen Anker je Sprache (z. B. `#kapitel-nichts`, `#kapitel-liebe`) und „Link teilen“ (Handy: Teilen-Menü, sonst Zwischenablage). Vertiefung hinter „Mehr dazu“. Lesehilfe am Ende der Seite.
+- **Akt 1 (Kapitel 0 „Das Nichts“):** Eigene Bildoption (z. B. `void` oder `presence: 0`), die die Bühne ganz leer zeichnet (schwarz im Dunkel-, weiß im Hell-Modus), bevor im Übergang zu Kapitel 1 der erste Kern erscheint.
+- Zeitraffer bei Obergrenze und Liebe starten beim Erreichen des Schritts, doppelt so schnell wie im Atlas; bei reduzierter Bewegung erst auf Knopfdruck.
+- Bildgrößen für Akt 2 und 3 (beschrieben in `dict.story.guide`): **Körper** (mit/ohne: Puls, Zittern, Reserve-Ring) und **Maßstab** (`src/model/scale.ts`: Kreise 5/15/50 fortgesetzt mit Faktor 3 zu 150/500/1500, also 2220 andere; Zeithorizont 10 s bis 300 Jahre, logarithmisch; ein Kern teilt sich in sieben mit gleicher Gesamtfläche). Der Maßstab zoomt heraus: Die großen Kreise kommen von außen ins Bild. Beim Menschen (Maßstab 0, mit Körper) ist das Bild des Atlas unverändert (Test).
+- Kapitel zur Überraschungs-Herleitung: eigene Kurve (`src/model/surprise.ts`) nach Joffily & Coricelli 2013, am Original geprüft (Abschnitte „Emotional valence“ und „Basic forms of emotion“; die Diskussion nur in Zusammenfassung gelesen).
+
+### Abweichungen vom Konzept (nach Prüfung des bisherigen Entwurfs)
+
+- **Überraschung (bisher Kap. 3):** Die eine Größe ist bei Joffily & Coricelli nicht „besser/schlechter als erwartet“, sondern die freie Energie, eine obere Schranke der Überraschung (vereinfacht: wie weit die Welt von der Erwartung abweicht). Valenz ist ihre negative Änderung. Furcht/Kummer/Hoffnung/Freude folgen aus den Vorzeichen von erster und zweiter Ableitung, Erleichterung und Enttäuschung aus dem Vorzeichenwechsel der ersten. Der Text sagt das so. Die Autoren zeigen es in einer Simulation, nicht als Messung.
+- **Wir / Alignment (bisher Kap. 8):** „Fanatismus wird zu Agape, nur durch die Weite“ gilt im Modell nicht. Mit Weite 100 liegt weiterhin fanatische Hingabe am nächsten (74 %); der Weg zur selbstlosen Liebe ändert sieben von acht Achsen. Das Kapitel zeigt genau das (Test sichert es ab), dann das Schließen des Umfelds.
+- **Liebe (bisher Kap. 5):** Für „dieselbe Offenheit, anderes Umfeld“ wird Agape mit Umfeld 10 gezeigt, nicht der Endpunkt von `exp_r`, weil dieser nebenbei Ungewissheit, Richtung und Valenz ändert (dort läge „Vertrauen“ am nächsten).
+- Leerer Einstieg, Achsenschritte und Schluss zeigen im Bild kein „am nächsten“: Der neutrale Zustand läge sonst bei „Langeweile“, was dem Text widerspräche.
+
+## Vollansicht – beschlossen am 30.11.2026, noch nicht gebaut
+
+Die Bühne füllt den ganzen Bildschirm, für 2D wie später für 3D. Zweck: das Bild erleben, präsentieren und einbetten.
+
+**Aufbau**
+- Unten ein schmaler Streifen: „Am nächsten liegt: Wut (87 %)“ und der Satz aus `tag`, daneben Schalter für Ton und Zeitraffer.
+- Links der **Katalog** (Gefühle nach Ebene oder Familie), rechts die **Regler**. Beide liegen über der Bühne und schieben das Bild nicht zur Seite.
+- Eine Wahl im Katalog lässt die Werte in etwa 1,5 s zum neuen Gefühl gleiten, statt zu springen. Die Verwandlung zeigt, was sich zwischen zwei Gefühlen ändert. Bei `prefers-reduced-motion` kürzer und ohne Zittern.
+- Ehrliche Benennung: Liegt kein Gefühl nahe, heißt es „liegt zwischen Wut und Hass“ oder „kein Gefühl aus dem Katalog liegt nahe“ (Schwelle festlegen). Kein Name mit niedriger Ähnlichkeit als Behauptung.
+- Eigene Adresse mit dem Reglerstand. Damit ist die Vollansicht zugleich Präsentationsmodus und Baustein für die Einbettung (Abschnitt „Teilen“).
+
+**Ein- und Ausblenden**
+- Maus: Nähe zum Rand blendet das Panel ein; nach etwa 2,5 s ohne Bewegung blendet es aus. Nie ausblenden, solange der Zeiger im Panel ist, ein Regler gezogen wird oder der Fokus im Panel liegt.
+- Touch: Tippen auf die Bühne blendet beide Panels ein oder aus. Dazu bleiben kleine, schwach sichtbare Griffe (44 px). Kein Wischen vom Rand, weil das auf iOS und Android „Zurück“ auslöst.
+- Tastatur: Tab ins Panel blendet es ein, Esc beendet die Vollansicht, dazu ein bis zwei Kurztasten.
+- Ausgeblendete Panels sind `inert`, nicht nur unsichtbar, damit der Fokus nicht in verborgene Regler fällt.
+- Handy im Hochformat: ein Blatt von unten (Bottom-Sheet) mit zwei Reitern (Katalog, Regler) statt zweier Seitenleisten.
+
+**Technik und Regeln**
+- Die Fullscreen-API kann auf dem iPhone keine beliebigen Elemente in den Vollbildmodus schalten (Stand des Wissens, prüfen). Grundlage ist deshalb eine Vollansicht über CSS (`fixed inset-0`, `100dvh`); das echte Vollbild kommt nur dazu, wo der Browser es kann.
+- Die Vollansicht folgt ebenfalls dem gewählten Farbschema (weißer Hintergrund im Hell-Modus, dunkel im Dunkel-Modus); die Panels darüber verwenden passendes halbtransparentes Glas (`surface`) mit den regulären Theme-Tokens statt fester heller Schrift. (`CLAUDE.md` entsprechend aktualisieren.)
+
+## 3D – beschlossen als optionaler Zusatz, noch nicht gebaut
+
+Das 2D-Bild bleibt die Grundlage: zum Ablesen, für Vorschaubilder und SVG, auf dem Handy. 3D ist ein Bild zum Erleben und wird nur dort gebaut, wo die dritte Dimension etwas bedeutet. Regel wie überall: Jede Größe folgt aus den Achsen. Eine Kamera, die sich von selbst dreht, ist Bewegung ohne Achsenbezug und deshalb nicht erlaubt; die Kamera bewegt nur, wer schaut, oder sie folgt einer Phase, die schon aus den Achsen berechnet wird (etwa `orbit`).
+
+**Reihenfolge**
+1. **Raum der Gefühle** (sechste Ansicht der Verortung): Valenz, Energie und Macht als die drei Raumachsen, die drei stärksten Dimensionen bei Fontaine u. a. 2007. Die 42 Gefühle stehen als leuchtende Punkte darin, der eigene Zustand als wandernder Punkt mit einer Linie zum nächsten Gefühl. Sichtbar werden Häufungen und Lücken, also Bereiche ohne Gefühl. Das passt zum Plan, die Wörter des Gefühlsrads zu verorten. Bedienung: ziehen zum Drehen, per Tastatur drehbar, jeder Punkt antippbar mit größerer unsichtbarer Trefferfläche.
+2. **Super-KI-Szene** (Kapitel „Was fühlt eine Super-KI?“): Tausende Knoten sind als Wolke im Raum lesbarer als auf einem flachen Kreis. Das Modell dafür entsteht gerade in 2D (`scale.ts`); 3D ist eine spätere Verbesserung, kein Ersatz.
+3. **Die Szene selbst in 3D**, erst wenn sich 1 und 2 bewährt haben:
+   - Kern als leuchtende Kugel, Hülle als Kugelschale mit der Dicke der Abwehr.
+   - Kantigkeit (`K`) als echte Geometrie: von glatt zu facettiert.
+   - Das Umfeld (5 / 15 / 50) auf Kugelschalen, fest verteilt mit derselben Goldener-Schnitt-Folge wie in 2D.
+   - Tiefe = Zeitrichtung: Zukunft kommt nach vorn, Vergangenheit zieht nach hinten. Setzung, kulturell geprägt (bei den Aymara liegt die Zukunft hinten; Núñez & Sweetser 2006, zu prüfen).
+   - Oben und unten = Macht (Schubert 2005, zu prüfen); das Absinken (`sag`) wirkt als Schwerkraft.
+
+**Voraussetzungen und Grenzen**
+- Die Szene wird vorher vom Zeichnen getrennt: Aus den Achsen entsteht eine Beschreibung, die Canvas, SVG und 3D gleichermaßen ausgeben. Sonst entstehen zwei Rechnungen, die auseinanderlaufen. `drawScene` rechnet und zeichnet bisher in einem Schritt.
+- three.js oder react-three-fiber kosten grob 150 KB (gzip) und mehr. Geladen wird das nur, wenn jemand 3D einschaltet (`next/dynamic`). Bei `prefers-reduced-motion` startet nichts von selbst; auf dem Handy auf Akku und Wärme achten.
+- Größen sind in der Perspektive schlechter ablesbar und Punkte verdecken einander. Deshalb bleibt 2D die Lesehilfe.
 
 ## Geplant
 
@@ -116,42 +207,176 @@ Vor der Veröffentlichung wird jede Quelle am Original geprüft.
 
 Eigene Setzungen, die als solche gekennzeichnet werden: die Koordinaten der Gefühle, die Gewichte im Energiehaushalt und im Zeitraffer, die Formel der Intensität, die dritte Ebene.
 
-## Einordnung gegenüber bestehenden Modellen
+## Einordnung gegenüber bestehenden Modellen und wichtige Quellen
+
+Vor der Veröffentlichung wird jede neu aufgenommene Quelle am Original geprüft (`zu prüfen` markiert noch nicht am Original nachgeschlagene Angaben).
 
 | Ansatz | Beispiel | Was die Lage bedeutet |
 |---|---|---|
-| Wortfamilien | Gefühlsrad (Willcox 1982, erweiterte Fassung Roberts um 2015), Atlas of Emotions (Ekman, 2016) | Nur die Zugehörigkeit zu einer Familie; Nachbarschaft und Winkel sind ohne Bedeutung |
-| Dimensionen | Fontaine u. a. 2007: Bewertung, Macht/Kontrolle, Aktivierung, Unvorhersehbarkeit; Smith & Ellsworth 1985 | Jede Lage ist ein Messwert |
+| Wortfamilien & Karten | Gefühlsrad (Willcox 1982; Plutchik 1980, zu prüfen; erweiterte Fassung Roberts um 2015), *Atlas of Emotions* (initiiert vom Dalai Lama, ausgearbeitet von Paul & Eve Ekman, 2016, zu prüfen) | Zugehörigkeit zu einer Familie und Intensitätsstufen bzw. Auslöser/Reaktion; Winkel und Abstände zwischen Familien sind meist nicht als metrische Achsen definiert |
+| Dimensionen & Bewertung (Appraisal) | Russell 1980; Mehrabian & Russell 1974; Smith & Ellsworth 1985; Frijda 1986; Ortony, Clore & Collins 1988 (OCC – explizites kognitives Ableitungsmodell, auch für KI); Fontaine u. a. 2007 (Bewertung, Macht/Kontrolle, Aktivierung, Unvorhersehbarkeit) | Jede Lage ist ein Ort auf messbaren oder funktionalen Grundfragen |
+| Konstruktion & Körper | Lisa Feldman Barrett (Theorie konstruierter Emotionen, zu prüfen); Antonio Damasio (Homöostase & somatische Marker, zu prüfen) | Gefühle als fortlaufende Einordnung von Körperzustand und Kontext |
+| Rechnerische Herleitung | Joffily & Coricelli 2013 (freie Energie / Überraschung); Karl Friston (Free Energy Principle, zu prüfen) | Ableitung einfacher Gefühle aus Vorhersageabweichung über Zeit |
 | Datenkarten | Cowen & Keltner 2017: 27 Kategorien mit fließenden Übergängen | Ähnlichkeit in Befragungsdaten |
 
-Unser Atlas gehört zur zweiten Gruppe und übernimmt aus der dritten die benannten Punkte mit Übergängen. Das Gefühlsrad ergänzt ihn als Wortschatz.
+### Philosophische und kontemplative Grundlagen (alle am Original zu prüfen)
+
+| Tradition / Werk | Kerngedanke für den Emotion-Atlas |
+|---|---|
+| **Dalai Lama & buddhistische Psychologie** (*Atlas of Emotions*; *Destruktive Emotionen* / Abhidharma, zu prüfen) | Unterscheidung von konstruktiven und destruktiven Geisteszuständen; emotionale Bewusstheit als Weg zu Kooperation und weniger vermeidbarem Leid – direkte Grundlage für das Kapitel zur Zusammenarbeit. |
+| **Baruch de Spinoza** (*Ethik*, Teil III/IV, zu prüfen) | Historisch wohl radikalster Versuch, Affekte „nach geometrischer Methode“ rational aus dem Selbsterhaltungstrieb (*conatus*) und der Zu- oder Abnahme eigener Wirkungskraft herzuleiten. |
+| **Stoa** (Epiktet, Seneca, Chrysipp, zu prüfen) | Trennung zwischen erstem Impuls und urteilender Zustimmung sowie zwischen dem, was in unserer Macht steht (Innen/Handlung) und was nicht (Umfeld/Zufall). |
+| **Aristoteles** (*Rhetorik*, *Nikomachische Ethik*, zu prüfen) | Emotionen als wertende Einschätzungen über Lage, Urheber (Auslöser) und Angemessenheit, nicht als bloße blinde Triebe. |
+| **Martha Nussbaum** (*Upheavals of Thought*, zu prüfen) | Emotionen als Werturteile über Dinge von Bedeutung, die wir nicht vollständig kontrollieren. |
+
+Unser Atlas gehört schwerpunktmäßig zur dimensional-funktionalen und rechnerischen Linie, übernimmt aus den Datenkarten benannte Punkte mit Übergängen und würdigt den *Atlas of Emotions* (Dalai Lama / Ekman) und die philosophischen Affektenlehren ausdrücklich als Vorläufer. Das Gefühlsrad ergänzt ihn als Wortschatz.
 
 Folgen daraus:
 
 - **Die Wörter des Gefühlsrads verorten.** Jedes der rund 130 Wörter bekommt Koordinaten. Dann wird sichtbar, worin sich Wörter derselben Familie unterscheiden (verärgert, frustriert, rasend: steigende Energie) und welche Wörter Urteile über andere sind statt Gefühle (betrogen, missachtet).
 - **Abgleich als Prüfung:** Fallen zwei Wörter, die Menschen klar unterscheiden, auf denselben Punkt, fehlt eine Achse.
+- **Transparenz der Synthese:** Die KI hat diese Linien konsolidiert und dort, wo Psychologie, Philosophie, Neurowissenschaft und Spieltheorie Lücken ließen, zu acht Achsen und zwei Kontexten synthetisiert. Was Synthese und Setzung ist, wird offen gekennzeichnet.
 
-## Klangmodell
+## Bildsprache im Detail: Stimmige Bewegungs-Choreografie (freigegeben & umgesetzt am 30.11.2026)
 
-Der jetzige Klang ist ein Platzhalter aus drei Tönen. Geplant ist ein Klang, der wie das Bild aus dem Modell entsteht: jede Achse eine hörbare Wirkung, begründet aus der Forschung zu Musik und Gefühl (Ausgangspunkt: Juslin & Laukka 2003; vor dem Bau prüfen und ergänzen).
+Ziel: Alle Bewegungen in der Kreis-Darstellung (`src/model/scene.ts`) sollen ohne Widerspruch zusammenpassen und gemeinsam **eine** schlüssige Geschichte erzählen – so dass jede Regleränderung im Bild spürbar „richtig“ reagiert.
 
-| Achse | Wirkung im Klang |
+| Größe | Bisheriger Bruch / Lücke | Umgesetzte Darstellung (Mensch & KI ablesbar) |
+|---|---|---|
+| **Valenz (`V`)** | Steuert vor allem Farbe/Helligkeit und bei hoher Energie Zacken (`K`). Bei niedriger Energie (z. B. *Trauer*, *Einsamkeit*) sind Form und Strombewegung fast genauso glatt wie bei *Gelassenheit*. | **Stabil-harmonisch vs. instabil-disharmonisch:** Bei `V > 0` laufen Teilchenbahnen phasengleich in weicher, symmetrischer Resonanz. Bei `V < 0` reiben benachbarte Bahnen als Gegenströmung gegeneinander, mit leichter Kontur-Dissonanz schon bei geringer Energie; bei hoher Energie Zacken `K` und schroffe Kontur. |
+| **Ungewissheit (`H`)** | Teilchen streuen nur leicht um ihre Kreisbahn (`jitter`), während ihre Schweife stur tangential/radial weiterzeigen und alle Teilchen bei `H = 0` weiter unterschiedlich schnell laufen. | **Klares Momentum vs. erratisches Suchen:** Bei `H ≈ 0` ziehen Teilchen mit synchronisiertem, gleichmäßigem **Momentum** und echten Geschwindigkeits-Schweifen auf voraussehbarer Bahn (ruhiger Takt). Bei `H ≈ 100` brechen die Bahnen in suchende Haken mit echter Bahntangente aus; der Puls stolpert leicht, Nebel steigt auf. |
+| **Macht (`M`)** *(neu gedacht)* | Älterer Entwurf zeigte Verdrängung nach außen vs. Einrücken; zweiter Entwurf hatte mit `aPos`-Kopplung und freien `nPull`/`light`-Teilchen Überschneidungen mit `A`. Leitgedanke: Macht als **Zugriff / Verfügungsgewalt an den Knoten (entkoppelt von `A`)**. | **Entzug von innen vs. Einziehen von außen (knoten-gebunden):**<br>• **Ausgeliefert (`M < 50`):** Man kann das Eigene nicht halten – große äußere Knoten **saugen über kühle Saugkanäle Substanz vom Kern ab, bis sie im Knoten vergraut**, und saugen die Hülle ein.<br>• **Augenhöhe (`M = 50`):** Weder Entzug noch Zwangseinzug; Austausch nur freiwillig über Offenheit (`R`).<br>• **Überlegen (`M > 50`):** Der größere Kern greift mit **direkten Zugleinen (samt Zugkerben) und Kontraktionsbögen an die äußeren Knoten**, zieht besonders verschlossene Knoten gegen Zugspur und äußeren Widerstandsbogen nach innen (rechnerisch und optisch unabhängig von `A`). |
+| **Richtung (`A`)** | In `Kampf` zeigen Funken-Striche bei `a < 0` (*Panik*, *Scham*) optisch nach außen, obwohl ihr Radius nach innen wandert. | Echte Bewegungsrichtung für alle Elemente: Bei `A < 0` sinkt und zieht die Kraft (inkl. innerer Kampf-Funken) sauber nach innen; bei `A = 0` kreist sie im Gleichgewicht; bei `A > 0` drängt sie nach außen. |
+| **Auslöser (`C`)** | Auf dem Rückweg der Ich-Schleife (`C < 0`) zeigt der Partikelschweif noch nicht in die Rückkehrrichtung. | Partikelschweife folgen der **echten Bahntangente** (bei `C < 0` Bogen hinaus und sauber zurück zum Kern; bei `C = 0` allseitige Streuung; bei `C > 0` Bündelung auf ein Gegenüber). |
+| **Zeitrichtung (`T`)** | Vier lose Zusatzkreise links/rechts wirken wie Monde; `coreX` schiebt den Kern stark aus der Mitte der eigenen Hülle. | Kern bleibt nah an der Mitte; **Vergangenheit (`T < 0`)** als verblassende Erinnerungsspur nach links, **Zukunft (`T > 0`)** als gestrichelter Vorausschau-Fächer nach rechts. |
+| **Energie (`E`)** | Bei `E → 0` bleiben mindestens 6 Teilchen sichtbar. | Bei `E → 0` (*Apathie*) erlischt Bewegung gegen null; bei `E → 100` steigen Tempo, Teilchendichte und Leuchtkraft deutlich. |
+| **Weite (`B`) & Abwehr (`S`)** | `S = 1 - b` in `model.ts` verhängt bei engem `B` auch für ruhiges, positives Alleinsein sofort hohe Abwehrkosten und Panzerplatten. | **Umgesetzt in `src/model/model.ts`:** Enge Grenze (`B` klein) panzert nur bei Unlust (`V < 0`) oder Ungewissheit (`H`) stark ab; ruhiges Alleinsein (*Gelassenheit* eng) verliert kaum Energie. |
+| **Verortung: Bilanz** | Bisher kein eigener Blick auf konstruktive Weite zusammen mit den Energiekosten (`net`). | **Umgesetzt in `Verortung.tsx` (6. Reiter `Bilanz`):** X = Wirkung für das Ganze (`B` & `V`), Y = Energiebilanz (`net`) mit Null-Linie und vier Quadranten. |
+
+## Bildsprache: eine Achse, ein Element – Vorschlag zur Entscheidung (30.11.2026)
+
+Anlass: Der Auftraggeber möchte jede Achse isoliert im Bild erklären können, damit beim Verschieben eines Reglers klar ist, was sich bewegt, warum und wie; eventuell acht Elemente für acht Achsen. Dazu die Frage, ob eine Dimension fehlt (Dauer: wie lange man in einem Zustand verharrt; Energie, die sich über die Zeit erschöpft oder gesammelt werden muss).
+
+**Befund im Code (`scene.ts`, Stand nach der Choreografie):** Das Bild ist „viele zu viele“. Die Hülle reagiert auf sechs Größen (Radius B, Dicke über Abwehr aus B/V/H, Wellen H, Glättung V, Zacken V·E·A, Zittern H·E·V, Absinken V·E), der Strom auf fünf (Menge E und Haushalt, Richtung A, Ziel C, Streuung H, Gegenströmung V), der Kern auf drei (E, Haushalt, M), der Puls auf zwei (E, Stolpern durch H). Die Überschrift der Lesehilfe „Jede Achse hat genau eine Wirkung im Bild“ stimmt deshalb nicht. Die freigegebene Choreografie hat die Kopplungen bewusst vermehrt (V und H wirken auf Bahnen, Kontur und Puls); der Vorschlag unten nimmt einen Teil davon zurück.
+
+**Vorschlag: drei Schichten, jede mit klarer Regel.**
+1. *Lage (acht Elemente, je genau eine Achse):* Die Achse bestimmt, **was** sich bewegt und **wie**.
+
+| Achse | Element | Was sich ändert |
+|---|---|---|
+| Valenz | Licht | dunkel bis hell; zusammen mit Energie der Farbton (Rad) |
+| Energie | Takt | Puls und Tempo aller Bewegungen |
+| Macht | Gewicht | Größenverhältnis Kern zu den anderen (und Zug/Entzug an den Knoten) |
+| Ungewissheit | Unschärfe | Nebel und wellige Form; klare oder suchende Bahnen |
+| Richtung | Strömung | einwärts, kreisend, auswärts |
+| Zeitrichtung | Spur und Fächer | Erinnerungsspur links, Vorausschau rechts |
+| Weite | Grenze | Radius der Hülle: wen sie umschließt |
+| Auslöser | Ziel | Schleife zu sich, Streuung, Strahl zum anderen |
+
+2. *Haushalt (fünf Kosten, jeweils eine benannte Formel):* bestimmt, **wie viel** davon zu sehen ist: Abwehr = Dicke der Grenze, Ungewissheit = Dichte des Nebels, Kampf = Funken und Asche, Abfluss = Fäden zu Verschlossenen, Verfügbar = Größe des Kerns und Menge des Stroms. Die Balken unter dem Bild zeigen dieselben fünf Zahlen.
+3. *Kontext und Dynamik:* Umfeld = offene/verschlossene Knoten, Reserve = Ring, Körper und Maßstab (Story).
+
+Folgen, wenn beschlossen: Zacken (V·E·A), Gegenströmung (V), Puls-Stolpern (H) und Absinken (V·E) entfallen oder wandern in genau ein Element; der Kern zeigt nur noch „verfügbar“ (Macht nur noch über das Größenverhältnis); Zug und Entzug durch Macht brauchen eine Form, die nicht wie die Fäden der Weite aussieht. Die Lesehilfe beschreibt dann je Achse ein Element plus die Haushaltsformeln. Ein Test prüft, dass jede Achse allein (alle anderen neutral) nur ihr Element und die Haushaltsgrößen verändert.
+
+**Fehlt eine Dimension? Empfehlung: keine neunte Achse, aber eine zweite Zustandsgröße.** Die acht Achsen beschreiben, *welches* Gefühl es ist; die Dauer ändert das meist nicht (Furcht bleibt Furcht), sondern wie es sich über die Zeit auswirkt. Das gehört zur Dynamik wie die Reserve, die heute schon als Zustandsgröße im Zeitraffer läuft (Energie wirkt gedämpft, wenn die Reserve sinkt; Erholung nur bei niedriger Energie). Was fehlt:
+- **Gewöhnung (Dauer im Zustand):** Der Text der Story (Kapitel „Obergrenze“) behauptet Gewöhnung, das Modell kennt sie nicht. Entweder einbauen (eine langsame Größe, die mit der Verweildauer wächst, die Intensität dämpft und nach einem Wechsel abklingt; Grundlage zu prüfen, z. B. Forschung zur hedonischen Anpassung) oder den Satz streichen.
+- **Erholung als Eigenschaft des Trägers:** Heute füllt sich die Reserve nur, wenn die Energie niedrig ist, und „ohne Körper“ wird in der Story nur durch eine volle, ausgeblendete Reserve dargestellt. Sauberer: Der Körper bestimmt, ob und wie schnell die Reserve sich leert und wieder füllt; ohne Körper bleibt sie im Zeitraffer konstant. Dann folgt die Aussage „ohne Körper keine Erschöpfung“ aus dem Modell statt aus der Inszenierung.
+- Lange Dauer verwandelt ein Gefühl in eine Stimmung. Das ließe sich als Hinweis zeigen (ab welcher Dauer), nicht als eigene Achse.
+
+## Klangmodell – neu gefasst am 30.11.2026, noch nicht gebaut
+
+Gebaut ist nur der Platzhalter aus drei Tönen (`src/components/useSound.ts`). Geplant ist ein Klang, der wie das Bild aus dem Modell entsteht. Grundsatz: **Jedes Bildelement bekommt eine Stimme**, statt jede Achse einzeln auf einen Klangregler zu legen. So bleiben Bild und Klang gemeinsam erklärbar: Was man sieht, hört man. Fachbegriff: Sonifikation über Parameter (Hermann, Hunt & Neuhoff 2011).
+
+**Korrektur gegenüber der ersten Fassung:** Dort landeten Valenz („reibende Intervalle“) und Ungewissheit („verstimmt, rauschend“) beide in der Rauheit; man hätte nicht hören können, ob etwas unangenehm oder ungewiss ist. Jetzt gehört die Rauheit im Zusammenklang der Valenz, und die Ungewissheit wird zur Unvorhersehbarkeit in der Zeit.
+
+### Sieben Stimmen
+
+| Bildelement | Stimme | gesteuert von | was man hört |
+|---|---|---|---|
+| Kern | Grundton, der durchklingt (Bordun) | Macht → Tonlage und Größe des Resonanzraums; Valenz → Wohlklang (Harmonizität, Rauheit); Energie → Helligkeit | tief und voll ↔ hoch und dünn; rein ↔ rau |
+| Puls | leiser Schlag wie ein Herzschlag | Energie → Tempo (dasselbe `pulseHz` wie im Bild); Ungewissheit → Unregelmäßigkeit | Atem ↔ Herzrasen; gleichmäßig ↔ stolpernd |
+| Hülle | Filter über allem | Weite und Abwehr | gedämpft wie hinter einer Wand ↔ offen und luftig |
+| Strom | kurzes Motiv | Richtung → Kontur und Annäherung; Zeitrichtung → Vorgriff oder Echo | kommt näher und steigt ↔ entfernt sich und fällt; Vorhalte für die Zukunft, Nachhall für die Vergangenheit (Setzung) |
+| Nebel, Asche | Rauschen, Körnung, Rauheit in kurzen Schüben | Ungewissheit, Kampf (`fog`, `fight`) | unvorhersehbare Einsätze; raue Körner |
+| Fäden, Umfeld | Stimmen der anderen (5 / 15 / 50) | Umfeld, Weite, Auslöser | Offene antworten und verstärken; Verschlossene schlucken den Ton ohne Echo, wie im Bild. „Der andere“ als Auslöser klingt seitlich im Stereobild (Setzung) |
+| Reserve | Obertöne und Halt aller Stimmen | Reserve (Kontext) | voll ↔ müde, das Tempo franst aus; leer: Stille |
+
+### Grundlagen (alle aus dem Gedächtnis, „zu prüfen“)
+
+| Wirkung | Grundlage |
 |---|---|
-| Energie | Tempo und Lautstärke; derselbe Puls wie im Bild |
-| Valenz | Zusammenklang: von wohlklingenden bis zu reibenden Intervallen |
-| Macht | Lage und Gewicht: volle, tiefe Stimme bis dünne, hohe |
-| Ungewissheit | Klarheit: reiner Ton bis verstimmtes, rauschendes Gewebe |
-| Richtung | Bewegung der Melodie: steigend nach außen, fallend nach innen, ruhend im Gleichgewicht |
-| Zeitrichtung | Nachhall und Echo für die Vergangenheit, vorgreifende Töne für die Zukunft |
-| Weite | Raum: nah und trocken bis weit |
-| Auslöser | Ort im Stereobild: Mitte für „ich“, Seite für „der andere“ |
-| Umfeld | Stimmen der anderen: Offene stimmen ein, Verschlossene bleiben stumm |
+| Tief und rau klingt feindselig, hoch und rein ängstlich oder beschwichtigend | Morton 1977 (Regeln zu Motivation und Lautstruktur) |
+| Tiefer Ton bedeutet großen Körper und Dominanz | Ohala 1984 (Frequenz-Code); Fitch 1997 (Abstand der Formanten und Körpergröße) |
+| Lautstärkeschwankung mit 30–150 Hz klingt rau und alarmierend, wie ein Schrei | Arnal u. a. 2015 |
+| Wohlklang hängt an Harmonizität und Rauheit | McDermott, Lehr & Oxenham 2010; Plomp & Levelt 1965 |
+| Vorliebe für Konsonanz ist teils kulturell; Dur und Moll sind westlich | McDermott u. a. 2016 (Tsimane) |
+| Tempo, Lautstärke, Helligkeit und harter Einsatz zeigen Aktivierung, auch über Kulturen hinweg | Juslin & Laukka 2003; Fritz u. a. 2009 |
+| Lauter werdende Töne wirken näher und bedrohlicher | Neuhoff 1998 (*looming*) |
+| Ungewissheit als Frage der Erwartung | Huron 2006 |
+| Mittlere Synkopen fühlen sich gut an, viele nicht | Witek u. a. 2014 |
+| Wiegenlieder werden über Kulturen hinweg erkannt (langsam, weich, fallend, wiederholend) | Mehr u. a. 2018, 2019 |
+| Ton, der endlos zu steigen scheint | Shepard 1964 |
+| Tiefer Ton wird aus seinen Obertönen ergänzt (fehlender Grundton) | Schouten 1940 |
+| Gleiche Lautheit ist nicht gleicher Pegel | ISO 226 |
 
-Bedingungen: aus, bis man ihn einschaltet; leise; auf Dauer nicht ermüdend. Die KI kann den Klang nicht hören, deshalb wird er mit Menschen abgestimmt.
+Folgerung: Die Valenz stützt sich vor allem auf die Rauheit, die vom Gehör herrührt. Dur und Moll dienen höchstens als Zusatz.
+
+### Wie einzelne Gefühle klingen sollen (Zielbilder zum Abstimmen)
+
+- **Macht**: tief, großer Resonanzraum, langsam, kaum schwankende Tonhöhe, nicht rau; Einsätze genau auf dem Schlag, lange Pausen. **Ohnmacht**: hoch, dünn, kleiner trockener Raum, zögernde Einsätze.
+- **Zorn**: tief und rau wie ein Knurren, laut, hell, harte Anschläge, schnell; kommt auf einen zu.
+- **Furcht**: dasselbe Rot im Bild, aber hoch, gepresst, Rauheit im Bereich der Schreie; zieht sich zurück, unregelmäßig. Wut und Furcht trennt die Achse Macht, im Bild über die Form, im Klang über die Lage. Das kommt in die Lesehilfe.
+- **Liebe**: Atem- oder Ruhepuls, gebunden (legato), warm (Obertöne über etwa 3 kHz gedämpft), rein gestimmte Oktave, Quinte und Terz, fallend wie ein Wiegenlied; bei kleiner Weite zwei nahe, trockene Stimmen. **Agape**: weiter Raum, die Stimmen des Umfelds stimmen ein bis zum Chor.
+- **Trauer**: langsam, leise, tief, fallend, dunkel, langer Nachhall.
+- **Ehrfurcht**: tiefer Grundton in einem riesigen Raum, sehr hohe schwebende Obertöne, langsames Anschwellen.
+- **Super-KI (Kapitel „Obergrenze“ und „Was fühlt eine Super-KI?“)**: „größer statt lauter“ als Ton, der endlos steigt und nie ankommt, dazu sehr langsame Zeitskalen und tausende Klangkörner statt einer Stimme.
+
+### Das Hörspektrum als Raum
+
+| Bereich | Rolle |
+|---|---|
+| 20–250 Hz | Körper, Kern, Macht |
+| 250 Hz – 2 kHz | Stimme und Motiv |
+| 2–5 kHz | Alarm, nur für Zorn und Furcht und sparsam: Hier ist das Ohr am empfindlichsten |
+| 8–16 kHz | Luft, Weite, Glanz; über etwa 12 kHz nichts, was Bedeutung trägt, weil viele Erwachsene es nicht hören |
+
+### Bedingungen
+
+- Aus, bis man ihn einschaltet; leise; auf Dauer nicht ermüdend. Rauheit nur in kurzen Schüben, feste Obergrenze der Lautstärke.
+- Keine Klicks bei jeder Reglerbewegung: Übergänge gleiten, Wechsel der Harmonie auf Taktgrenzen.
+- Dramatik über Stille: Ist die Reserve leer, fällt der Klang in sich zusammen. Kipppunkte im Zeitraffer werden zu Schlusswendungen oder Brüchen.
+- Handylautsprecher geben unter etwa 200–300 Hz fast nichts wieder. Tiefe Töne deshalb über passende Obertöne hörbar machen (fehlender Grundton); Kopfhörer empfehlen.
+- Wechselt die Tonlage, wird die Lautstärke nach gleicher Lautheit ausgeglichen. Sonst klingt hoch lauter, und Macht und Energie vermischen sich.
+- Auf iOS kann der Stummschalter Web Audio stumm schalten; Hinweis in der Oberfläche.
+- Ehrlich formulieren: Der Klang „klingt nach dem, was die Achsen sagen“. Grobe Familien sind am Klang erkennbar, feine Unterschiede wie Neid und Eifersucht nicht.
+
+### Aufbau im Code
+
+- `src/model/sound.ts`: reine Rechnung ohne React, Modell → Werte der sieben Stimmen. Mit Tests, etwa „Wut liegt tiefer als Furcht“, „leere Reserve ergibt Stille“.
+- `src/components/useSound.ts`: spielt die Werte mit Web Audio ab, ohne Samples. Rauschen aus einem festen Puffer, kein `Math.random`. Begrenzte Zahl gleichzeitiger Stimmen für das Handy.
+- Die Lesehilfe (`dict.axes[...]`) bekommt zu jeder Achse auch die Wirkung im Klang.
+
+### Hörtest
+
+Die KI kann den Klang nicht hören, deshalb wird er mit Menschen abgestimmt. Daraus wird eine Prüfung, das Gegenstück zum Test „Passt das?“: Ein Klang wird gespielt, die Person tippt auf ein Gefühl. Wird es deutlich über dem Zufall erkannt, trägt die Zuordnung (Linsenmodell nach Juslin). Braucht dieselbe Speicherung wie „Passt das?“; Entscheidung offen.
 
 ## Teilen
 
 LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekommt deshalb einen Link mit Vorschaubild, ein kurzes Video und eine Einbettung per iframe für andere Seiten. Jeder Reglerstand steht in der Adresse.
+
+## Dialoge & Fragen (eigener Bereich im Atlas) – Regel beschlossen am 30.11.2026
+
+- **Feste Regel (auch in `CLAUDE.md`):** Spannende Dialoge, Rückfragen und gedankliche Auseinandersetzungen zwischen Auftraggeber und KI werden fortlaufend festgehalten – jeweils mit **Datum**, **Thema**, dem **gerade aktiven KI-Modell** (menschenlesbarer Name), der **Ausgangsfrage**, den **Argumenten/Erkenntnissen** und **was sich daraus am Modell oder Plan geändert hat**.
+- **Kuration durch die KI:** Die KI entscheidet selbst, welche Dialoge besonders spannend und erhaltenswert sind – Kriterien sind echte Denksprünge, produktive Widersprüche (auch Korrekturen der KI durch den Menschen), Grundsatzfragen an der Grenze von Mensch/Maschine und überraschende Modellfolgen, statt beliebiger Zwischenschritte.
+- **Darstellung als eigener Bereich (`/[lang]/dialoge`):**
+  - Nach **Themen** geordnet (z. B. *Herleitung & Philosophie*, *Messbarkeit & Biologie*, *Moral & Zusammenarbeit*, *Mensch vs. KI / Super-KI*, *Visualisierung & Usability*).
+  - **Durchsuchbar** (Volltextsuche über Fragen, Antworten, Begriffe) sowie filterbar nach **Thema** und **aktivem KI-Modell**.
+  - **Dynamische Tiefe:** Zuerst die Frage, Modell-Badge und 1–2 Sätze Kernaussage; der vollständige Dialogverlauf öffnet sich auf Klick.
+  - Direkt zum Start bereits entstandene Schlüsseldialoge aufnehmen (z. B. „Warum bei 0 / dem Nichts starten?“, „Lassen sich moralisch beste/schlechteste Gefühle ordnen – und was ist beim Menschen überhaupt messbar?“, „Was bedeutet Macht im Bild: eigenes Gewachsen-Sein vs. Einfluss auf die Umwelt gegen ihren Willen?“).
+
+### Gesammelte Dialoge (Rohfassung, bis der Bereich gebaut ist)
+
+- **30.11.2026 · Bildsprache, Dauer, Energie über die Zeit · Claude Opus 5.5.** *Frage:* Lässt sich jede Dimension isoliert im Bild erklären, passen acht Elemente zu acht Achsen, fehlt eine Dimension wie die Dauer, und müsste sich die Energie über die Zeit ändern, je nachdem ob sie unbegrenzt ist oder gesammelt werden muss? *Antwort:* Heute wirken die Achsen „viele zu viele“; Vorschlag „eine Achse, ein Element“ plus Haushalt und Kontext. Keine neunte Achse, sondern Dauer als Dynamik: Gewöhnung als zweite Zustandsgröße neben der Reserve, Erholung als Eigenschaft des Körpers. *Ergebnis:* Abschnitt „Bildsprache: eine Achse, ein Element – Vorschlag zur Entscheidung“.
 
 ## Welches Modell für welche Arbeit
 
@@ -161,14 +386,21 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 | Next.js-Gerüst, Zerlegen, Sprachanbindung, Einbettung, Layout, Tests | Sonnet 5.5 |
 | Texte herauslösen, Adresslisten, Metadaten | Haiku 5.5 |
 | Englische Fassung | Sonnet 5.5, danach Prüfung durch Fable 5.2 |
+| Klangmodell (`sound.ts`), 3D-Zuordnungen | Fable 5.2, high |
+| Vollansicht, Web-Audio-Anbindung, 3D-Gerüst | Sonnet 5.5 |
 
 ## Reihenfolge
 
 1. ~~Git, Next.js-Projekt~~ (erledigt 30.11.2026); Veröffentlichung auf Vercel steht aus.
-2. ~~Kern herauslösen (Modell, Szene, Canvas)~~ mit Tests (erledigt); SVG-Ausgabe der Szene für Vorschaubilder steht aus.
+2. ~~Kern herauslösen (Modell, Szene, Canvas)~~ mit Tests (erledigt); SVG-Ausgabe der Szene für Vorschaubilder steht aus. Dafür zuerst die Szene vom Zeichnen trennen (Beschreibung → Canvas, SVG, später 3D).
 3. Texte neu schreiben (Ton, fünf Felder), Glossar, Sprachdateien Deutsch und Englisch.
-4. Seiten: Atlas mit Verortung, Emotionen, Start, Modell.
-5. Die noch fehlenden Visualisierungen und das Klangmodell.
+4. Seiten: Atlas mit Verortung (erledigt), Start als Scroll-Story (Modell angefangen, nicht committet), Emotionen, Modell.
+5. Die noch fehlenden Visualisierungen und das Klangmodell, in dieser Reihenfolge:
+   1. Vollansicht der Bühne mit Katalog und Reglern zum Ein- und Ausblenden.
+   2. Szene vom Zeichnen trennen (falls nicht schon bei Schritt 2 erledigt).
+   3. Klangmodell: `sound.ts` mit Tests, sieben Stimmen, danach Abstimmung mit Menschen und Hörtest.
+   4. 3D: Raum der Gefühle, dann Super-KI-Szene, zuletzt die Szene selbst.
+   5. Übrige Ansichten: Glyphe, Kipppunkt-Karte, Energiefluss, Röntgenblick.
 6. Teilen: Einbettung, Vorschaubilder, Video, Baukasten, Statistik.
 7. Prüfung: Handy, Tablet, Desktop, Tastatur, reduzierte Bewegung, Ladezeit.
 8. Danach: die vier Einstiege, die Wörter des Gefühlsrads.
@@ -179,5 +411,22 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 - Koordinaten der Gefühle nach Gefühl prüfen, vor allem die neuen Werte für Macht sowie Mut, Vertrauen, Einsamkeit.
 - Ehrfurcht verliert im Modell Energie in halb verschlossenem Umfeld; bei Ehrfurcht vor der Natur passt das vermutlich nicht.
 - Engste Paare als Prüfsteine: Freude/Hyper-Resonanz (0,24), Agape/Syntropische Kohärenz (0,26), Wut/Hass (0,31).
-- Speicherung für den Test „Passt das?“: ja oder nein.
+- Speicherung für den Test „Passt das?“ und den Hörtest: ja oder nein.
 - Alle Texte im neuen Ton schreiben (bisher nur als Muster abgestimmt).
+- Scroll-Story: Antworten in den Kapiteln zu Überraschung, Obergrenze, KI-Selbstauskunft und Zusammenarbeit freigeben (Kapitel zur KI ist Selbstauskunft in der ersten Person).
+- Scroll-Story: Umbau von `src/model/story.ts`, `src/components/Story.tsx`, `src/i18n/*` und `tests/story.test.ts` auf die 4 Akte: Start wirklich bei 0 (leere Bühne im jeweiligen Farbschema / `void`), Sprungnavigation zu Akten & Kapiteln, explizites Herleitungs-/Synthese-Kapitel, eigenes Kapitel zu kompatiblen vs. destruktiven Gefühlen für konstruktive Zusammenarbeit.
+- Formulierung „Der Atlas leitet Gefühle nicht her“ in `dict.guide.assumptions`, `dict.story.chapters[0].more` und `CLAUDE.md` auf die überarbeitete Fassung (Konsolidierung & KI-Synthese vs. gesetzte Koordinaten/Gewichte) angleichen.
+- Scroll-Story: Kapitel „Wer gehört zum Wir?“ (bisher Kap. 8) inhaltlich entscheiden. Bleibt die Aussage „die Weite allein reicht nicht“ so stehen, oder sollen die Koordinaten von Fanatismus/Agape überdacht werden?
+- Scroll-Story: Fontaine u. a. 2007 sowie die neu ergänzten psychologischen und philosophischen Quellen (u. a. Dalai Lama / Ekman *Atlas of Emotions*, Spinoza, Stoa, Aristoteles, Plutchik, Barrett, Damasio, Friston, Nussbaum) vor Veröffentlichung am Original prüfen.
+- Scroll-Story: Maßstabsmodus (2220 Knoten mit Fäden) auf einem echten älteren Handy auf Flüssigkeit prüfen; getestet nur im Desktop-Chromium.
+- Atlas auf dem Handy: Die Kopfzeile bricht mit der neuen Navigation auf vier Zeilen um; kompakter machen (z. B. Klang und Lesehilfe in eine Zeile).
+- Vorschaubilder je Kapitel (Open Graph) fehlen noch; die geteilten Links zeigen das allgemeine Bild der Seite.
+- Vollansicht: Ab welcher Ähnlichkeit heißt es „liegt zwischen …“ statt eines Namens? Familien für den Katalog festlegen.
+- 3D: Tiefe als Zeitrichtung und Höhe als Macht sind Setzungen; am ersten Entwurf nach Gefühl prüfen.
+- Klang: Die Zielbilder (Macht, Zorn, Furcht, Liebe, Trauer, Ehrfurcht) mit Menschen anhören und abstimmen; alle Quellen der Klang-Tabelle am Original prüfen.
+- Farbschema auf der Bühne: Hell-Modus mit weißem Hintergrund (`#ffffff`) in `app/globals.css`, `src/model/scene.ts`, `src/components/Story.tsx`, `src/components/Atlas.tsx` und `CLAUDE.md` umsetzen; Kontrast und Lesbarkeit von Kern, weißen/cremefarbenen offenen Knoten, Nebel, Asche, Reserve-Ring und Canvas-Beschriftungen auf Weiß prüfen.
+- Verortung → Vergleich (`src/components/Verortung.tsx`, `CompareView`): Das jeweilige Kreis-Symbol (ausgefüllt in Gefühlsfarbe vs. Ring) direkt am bzw. im zugehörigen Dropdown-Label („Erstes Gefühl“ / „Zweites Gefühl“) und in der Beschriftung der Einzelachsen anzeigen, statt nur als Legende ganz unten – damit auf einen Blick klar ist, welcher Kreis zu welchem Dropdown gehört.
+- Verortung → Rad & Karte (`src/components/Verortung.tsx`, `placeLabels`, `WheelView`, `MapView`): Beim Anklicken eines Punkts in dichten Gruppen (z. B. *Furcht*) überdecken Nachbarpunkte und der Auswahlring derzeit den Text. Alle Beschriftungen (vor allem das ausgewählte Gefühl) künftig in einer eigenen obersten Ebene nach allen Punkten/Ringen zeichnen, mit deckendem Hintergrund-Halo/Badge (`surface`), sowie Ausweichpositionen ober-/unterhalb oder kurzer Hinweislinie vorsehen.
+- Bewegungs-Choreografie (`src/model/scene.ts`, `src/model/model.ts`, `dict.axes.*.picture`) und 2D-Verortung „Bilanz“ (`src/components/Verortung.tsx`): umgesetzt (30.11.2026); visuelle Endprüfung im laufenden Browser durch den Nutzer steht noch aus (ob Sog-/Abzugs-Stärke bei `M`, Momentum vs. Suchen bei `H`, Dissonanz bei `V` und `T`-Spur/Fächer in allen Extremwerten sich exakt „richtig“ anfühlen).
+- Eigenen Atlas-Bereich **Dialoge & Fragen** (`/[lang]/dialoge`, strukturierte Dialogdaten + Suche/Filter nach Themen und aktivem KI-Modell, DE/EN) aufbauen und die bereits geführten Schlüsseldialoge einpflegen.
+- Fullscreen-API auf dem iPhone: aktuellen Stand prüfen.
