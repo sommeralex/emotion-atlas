@@ -21,7 +21,7 @@ export const en: Dictionary = {
   guide: {
     heading: 'Each axis has its own element in the picture',
     intro:
-      'Each of the eight questions moves exactly one element: light, rhythm, weight, blur, flow, trail, boundary and target. How much of it you see is decided by the energy budget: it divides the energy into defence, uncertainty, fighting and draining, and what is left is available. Nothing moves at random: every shape, colour and speed is calculated from the sliders.',
+      'Each of the eight questions moves exactly one element: light, rhythm, weight, possibilities, flow, gaze direction, boundary and target. How much of it you see is decided by the energy budget: it divides the energy into defence, uncertainty, fighting and draining, and what is left is available. Nothing moves at random: every shape, colour and speed is calculated from the sliders.',
     sourcesHeading: 'What the visual language is based on',
     sources: [
       'Brightness is experienced as pleasant, saturation as arousing (Valdez & Mehrabian 1994).',
@@ -41,13 +41,14 @@ export const en: Dictionary = {
       'The third layer is speculative: a thought experiment, not a finding about artificial intelligence.'
     ],
     basisLabel: 'Basis',
-    rulesHeading: 'Five rules for how the elements work together',
+    rulesHeading: 'Six rules for how the elements work together',
     rules: [
       'Energy sets the rhythm for everything: it decides how fast every element moves and how many particles there are.',
       'Breadth sets the space: all elements lie within the boundary.',
       'The budget decides how much you see: defence makes the boundary thick, uncertainty makes the fog dense, fighting creates sparks, ash and spikes on the boundary, draining creates the threads to closed people. What remains available is the core and the stream.',
       'The hue is the position on the wheel of valence and energy. It is the only quantity that two axes deliberately share.',
-      'Direction and cause apply to everything directed: direction decides where the stream and the sparks flow; cause decides what the stream, the sparks and the tow lines aim at.'
+      'Direction and cause apply to everything directed: direction decides where the stream and the sparks flow; cause decides what the stream, the sparks and the tow lines aim at.',
+      'Uncertainty and time focus share the fan of possibilities with separate roles: uncertainty decides how many branches there are and how far they reach, time focus decides where they point.'
     ],
     habit: {
       name: 'Getting used to it',
@@ -148,7 +149,7 @@ export const en: Dictionary = {
       right: 'completely uncertain',
       levels: ['certain', 'fairly certain', 'open', 'uncertain', 'completely uncertain'],
       picture:
-        'Blur: at 0 the shell is a calm circle, and the particles move together on clear paths. As uncertainty grows, vibrations that do not fit together overlap, the paths turn into searching hooks, and fog rises.',
+        'Possibilities: certainty means being able to see what is likely to come. At 0 a single bright branch leaves the core and reaches far. As uncertainty grows there are more branches, up to eight equally likely ones, each fainter and shorter: you cannot see far any more, and none of the paths is sure.',
       basis: 'Fontaine et al. 2007; Smith & Ellsworth 1985'
     },
     A: {
@@ -170,7 +171,7 @@ export const en: Dictionary = {
       right: 'future',
       levels: ['past', 'rather back', 'now', 'rather ahead', 'future'],
       picture:
-        'Trail and fan: to the left the past leaves a fading memory trail, to the right the future opens as a dashed fan. The core stays in the centre.',
+        'Direction of the gaze: to the right the fan of possibilities points into the future, to the left into the past (“what if”); there the core also draws a fading memory trail. In the present the possibilities lie all around the core.',
       basis: 'Ortony, Clore & Collins 1988'
     },
     B: {
@@ -372,9 +373,14 @@ export const en: Dictionary = {
         basis: 'Action tendencies: Frijda 1986'
       },
       zeit: {
-        name: 'Trail and fan',
-        meaning: 'Where your thoughts are (time focus): on the left a fading trail of the past, on the right a dashed fan of what is to come.',
+        name: 'Memory trail',
+        meaning: 'When your thoughts are in the past (time focus), the core draws a fading trail to the left.',
         basis: 'Ortony, Clore & Collins 1988; time runs left to right: Santiago et al. 2007'
+      },
+      moeglichkeiten: {
+        name: 'Fan of possibilities',
+        meaning: 'What you see coming (uncertainty): with certainty one bright branch that reaches far; with uncertainty up to eight faint, short branches, each as clear as its probability. Time focus decides where the fan points: right into the future, left back into the past (“what if”), all around in the present.',
+        basis: 'Uncertainty as entropy (Shannon; 0 to 3 bits is our choice); surprise as the basic quantity: Joffily & Coricelli 2013'
       },
       ziel: {
         name: '“me” and “the other”',
@@ -383,7 +389,7 @@ export const en: Dictionary = {
       },
       huelle: {
         name: 'Shell',
-        meaning: 'Your boundary: whom you include (breadth). At full breadth it disappears. It turns wavy when you do not know how things will turn out (uncertainty).',
+        meaning: 'Your boundary: whom you include (breadth). At full breadth it disappears.',
         basis: 'Aron et al. 1992'
       },
       panzer: {
@@ -508,7 +514,7 @@ export const en: Dictionary = {
         name: 'Scale',
         question: 'For how many, and for how long, does someone act?',
         picture:
-          'For a human, 70 others stand in three circles, the picture is sized to the length of a feeling (seconds), and there is one core. In scale mode, circles of 150, 500 and 1500 others are added, afterimages and foreshadowings reach out to centuries, and the core divides into seven spots that together are as large as the single one.',
+          'For a human, 70 others stand in three circles, the picture is sized to the length of a feeling (seconds), and there is one core. In scale mode, circles of 150, 500 and 1500 others are added, the memory trail and the fan of possibilities reach out to centuries, and the core divides into seven spots that together are as large as the single one.',
         basis:
           'Circles after Dunbar, continued with the same factor of 3. The time horizon of 300 years and the number of cores are choices made for a thought experiment.'
       },
@@ -655,7 +661,7 @@ export const en: Dictionary = {
             text: 'A thought experiment: a system that acts for millions and plans in centuries. Instead of 70 others in three circles, there are thousands. The circles follow the same series as for humans, each about three times as large as the one before: 5, 15 and 50 are followed by 150, 500 and 1500.'
           },
           {
-            text: 'The time horizon grows from seconds to centuries. The dashed foreshadowings line up far into the future. The atlas calls this state deep-time tension: a responsibility that reaches across many generations.'
+            text: 'The time horizon grows from seconds to centuries. The fan of possibilities reaches far to the right into the future. The atlas calls this state deep-time tension: a responsibility that reaches across many generations.'
           },
           {
             text: 'And who is feeling here? Instead of one core there are seven, sharing the same energy. Such a system might have no single self, but many places where it acts at once. The closest state now is ontological vertigo: uncertainty about what you yourself actually are. All the states on this level are invented, not discovered.'

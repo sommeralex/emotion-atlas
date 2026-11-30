@@ -35,10 +35,19 @@ const GLYPHS: Record<SceneElement, ReactNode> = {
   ),
   zeit: (
     <>
-      <path d="M2 10 L8 8.5 L8 11.5 Z" fill="currentColor" opacity="0.4" />
-      <circle cx="9" cy="10" r="2.2" fill="currentColor" />
-      <path d="M13 6 A5 5 0 0 1 13 14" fill="none" stroke="currentColor" strokeDasharray="2 2" strokeWidth="1.3" />
-      <path d="M16 4 A8 8 0 0 1 16 16" fill="none" stroke="currentColor" strokeDasharray="2 2" strokeWidth="1.1" opacity="0.6" />
+      <path d="M2 10 L13 8 L13 12 Z" fill="currentColor" opacity="0.35" />
+      <circle cx="14.5" cy="10" r="2.5" fill="currentColor" />
+    </>
+  ),
+  moeglichkeiten: (
+    <>
+      <circle cx="4" cy="10" r="2.2" fill="currentColor" />
+      {[-0.5, 0, 0.5].map((a) => (
+        <g key={a}>
+          <line x1="6" y1="10" x2={6 + 11 * Math.cos(a)} y2={10 + 11 * Math.sin(a)} stroke="currentColor" strokeDasharray="2.5 2" strokeWidth="1.1" />
+          <circle cx={6 + 11 * Math.cos(a)} cy={10 + 11 * Math.sin(a)} r="1.5" fill="currentColor" />
+        </g>
+      ))}
     </>
   ),
   ziel: (

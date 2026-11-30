@@ -3,9 +3,9 @@
 //   Valenz       -> Licht       Helligkeit; der Kern steigt bei Angenehmem, sinkt bei Unangenehmem
 //   Energie      -> Takt        Puls und Tempo aller Bewegungen, Menge der Teilchen
 //   Macht        -> Gewicht     Größenverhältnis Kern zu den anderen; Einziehen oder Entzug an den Knoten
-//   Ungewissheit -> Unschärfe   wellige Form, Nebel, suchende Bahnen
+//   Ungewissheit -> Möglichkeiten  wie viele Ausgänge man vor sich sieht und wie weit (Fächer)
 //   Richtung     -> Strömung    einwärts, kreisend, auswärts
-//   Zeitrichtung -> Spur/Fächer Erinnerungsspur links, Vorausschau-Fächer rechts
+//   Zeitrichtung -> Spur/Richtung  Erinnerungsspur links; wohin der Möglichkeitsfächer zeigt
 //   Weite        -> Grenze      Radius der Hülle: wen sie umschließt
 //   Auslöser     -> Ziel        Schleife zu sich, Streuung, Strahl auf ein Gegenüber
 //
@@ -16,7 +16,9 @@
 // Abfluss = Fäden zu Verschlossenen, Verfügbar = Kern und Strom. (4) Der Farbton ist die
 // Lage auf dem Rad aus Valenz und Energie (color.ts), die einzige bewusst gemeinsame Größe.
 // (5) Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und
-// Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen.
+// Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen. (6) Zeitrichtung und
+// Ungewissheit teilen sich den Möglichkeitsfächer mit getrennten Rollen: wohin er zeigt und wie
+// verzweigt und weit er ist (possibility.ts).
 // Kontext: Umfeld = offene/verschlossene Knoten, Reserve = Ring (und Dämpfung der Energie),
 // Körper und Maßstab = Eigenschaften dessen, der fühlt. Gewöhnung wirkt, indem der Aufrufer
 // die empfundene statt der eingestellten Lage übergibt (felt() in model.ts).
@@ -24,6 +26,7 @@
 
 import { oklch, rgba, type RGB } from './color';
 import { clamp, derive, lerp, smooth, type Coords, type Model } from './model';
+import { possibilityFan } from './possibility';
 import { HUMAN_RING_COUNT, SCALE_RINGS, ringBand, ringRadius, ringSize, scaleModel, SATELLITES } from './scale';
 
 const TAU = Math.PI * 2;
@@ -105,8 +108,6 @@ const SEEDS = Array.from({ length: POOL }, (_, i) => ({
   s3: frac((i + 1) * 0.569840291),
   s4: frac((i + 1) * 0.3819660113)
 }));
-const CONTOUR_MODES = [2, 3, 5, 8, 13];
-const CONTOUR_FREQ = [0.6, 0.97, 1.34, 1.63, 1.88];
 
 // ZEICHNEN: EIN BILD AUS FÜNF ELEMENTEN
 //   Kern   = Energie, die verfügbar bleibt
@@ -169,6 +170,7 @@ export const SCENE_ELEMENTS = [
   'ring',
   'strom',
   'zeit',
+  'moeglichkeiten',
   'ziel',
   'huelle',
   'panzer',
@@ -274,7 +276,6 @@ export function drawScene(
   const cPos = Math.max(0, cz);
   const cNeg = Math.max(0, -cz);
   const aAbs = Math.abs(a);
-  const spreadH = smooth(hUnc / 0.35);
 
   const main = oklch(P.licht.L, P.farbe.Ch, P.farbe.hue);
   const light = oklch(Math.min(0.96, P.licht.L + 0.14), P.farbe.Ch * 0.75, P.farbe.hue);
@@ -523,18 +524,12 @@ export function drawScene(
 
   // --- 4. Hülle: Abwehr ------------------------------------------------------
   const contour = (th: number) => {
-    // Unschärfe (Ungewissheit): Schwingungen, die nicht zusammenpassen
-    let wobble = 0;
-    for (let k = 0; k < 5; k++) {
-      const amp = (0.06 * Math.pow(hUnc, 1 + 0.5 * k)) / Math.sqrt(k + 1);
-      wobble += amp * Math.sin(CONTOUR_MODES[k] * th + CONTOUR_FREQ[k] * ph.noise + k * 1.3);
-    }
     // Kampf (Haushalt): wo Energie sich am Unangenehmen abarbeitet, wird die Grenze kantig
     // (kantige Formen wirken bedrohlich, Bar & Neta 2006)
     // Menge nach Regel 1: Kampf mit wenig Energie (Trauer) bleibt fast rund, mit viel Energie (Wut) wird er schroff
     const spikeAmp = H.fight * e * 0.45;
     const spike = spikeAmp > 0.01 ? spikeAmp * Math.pow(1 - Math.abs(Math.sin(th * 6 + ph.noise * 0.2)), 3) : 0;
-    return Math.max(0.45, 1 + wobble + spike + 0.025 * pulse);
+    return Math.max(0.45, 1 + spike + 0.025 * pulse);
   };
   const memA = clamp((1 - b) * 1.5 + 0.06) * smooth((1 - b) / 0.06);
   if (memA > 0.01) {
@@ -606,29 +601,40 @@ export function drawScene(
         ctx.fillStyle = rgba(light, al);
         ctx.fill();
       }
-    } else {
-      const span = lerp(0.38, 0.62, sm.s) * U * tAbs;
-      mark('zeit', coreX + span * 0.8, coreY);
-      const spread = lerp(0.46, 0.68, sm.s) * (0.65 + 0.35 * tAbs);
-      ctx.beginPath();
-      ctx.setLineDash([2, 4]);
-      ctx.moveTo(coreX + rc * 1.1, coreY);
-      ctx.lineTo(coreX + span, coreY);
-      ctx.strokeStyle = rgba(light, 0.4 * tAbs);
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      for (let k = 1; k <= count; k++) {
-        const f = k / count;
-        const arcR = rc * 1.4 + f * span;
-        const al = (0.75 * tAbs * (1 - f * 0.55)) / (1 + (k - 1) * lerp(0.35, 0.15, sm.s));
+    }
+  }
+
+  // --- 5b. Möglichkeitsfächer: Ungewissheit (wie viele Ausgänge, wie weit) und Zeitrichtung (wohin)
+  {
+    const fan = possibilityFan(hUnc, t, sm.s);
+    if (fan.visible) {
+      const r0 = rc * 1.5;
+      const len = fan.reach * U;
+      // Regel 1: Energie ist Menge; ohne Energie verblasst auch der Blick nach vorn
+      const strength = 0.35 + 0.65 * clamp(e);
+      for (const br of fan.branches) {
+        const cs = Math.cos(br.angle);
+        const sn = Math.sin(br.angle);
+        const x0 = coreX + cs * r0;
+        const y0 = coreY + sn * r0;
+        const x1 = coreX + cs * (r0 + len);
+        const y1 = coreY + sn * (r0 + len);
+        const al = (0.25 + 0.65 * Math.sqrt(br.weight)) * strength;
         ctx.beginPath();
-        ctx.setLineDash([3, 4]);
-        ctx.arc(coreX, coreY, arcR, -spread, spread);
+        ctx.setLineDash([5, 4]);
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
         ctx.strokeStyle = rgba(light, al);
-        ctx.lineWidth = lerp(2, 1.1, f);
+        ctx.lineWidth = 1 + 2.2 * br.weight;
         ctx.stroke();
+        ctx.setLineDash([]);
+        // Endpunkt: ein erwarteter Ausgang, so groß wie seine Wahrscheinlichkeit
+        ctx.beginPath();
+        ctx.arc(x1, y1, 1.8 + 3.2 * Math.sqrt(br.weight), 0, TAU);
+        ctx.fillStyle = rgba(light, al);
+        ctx.fill();
+        mark('moeglichkeiten', x1, y1);
       }
-      ctx.setLineDash([]);
     }
   }
 
@@ -641,7 +647,6 @@ export function drawScene(
     const rin = rc * 1.3;
     const rout = Math.max(rin + 4, field * 0.93);
     // Ungewissheit: Streuung der Bahnen und Verlust des gemeinsamen Momentums; bei offener Weite weiter
-    const jitter = hUnc * 0.1 * U;
     // Strömung: Je klarer die Richtung, desto länger die Schweife (zeigen, wohin es fließt)
     const tail = 3 + 10 * e + 9 * aAbs;
     const nr = noiseRate(e);
@@ -650,8 +655,8 @@ export function drawScene(
     const refSpeed = Math.max(8, 0.18 * U);
     for (let i = 0; i < nFree; i++) {
       const sd = SEEDS[i];
-      const flowMul = lerp(1, 0.55 + 0.9 * sd.s3, spreadH);
-      const orbitMul = lerp(1, 0.6 + 0.8 * sd.s3, spreadH);
+      const flowMul = 1;
+      const orbitMul = 1;
       const u = frac(sd.s2 + ph.flow * flowMul);
       let alpha = 0.9 * eFade * lerp(1, Math.pow(Math.sin(Math.PI * u), 0.6), aAbs);
       // Auslöser "ich": der Strom kehrt in einer Schleife zum Kern zurück
@@ -661,10 +666,8 @@ export function drawScene(
       const rad = rin + (rout - rin) * Math.pow(uuSafe, 0.7);
       const dRad = (rout - rin) * 0.7 * Math.pow(uuSafe, -0.3) * dUuDu * (baseFlow * flowMul);
 
-      const thWander = hUnc * 0.35 * Math.sin(ph.noise * 0.85 + i * 2.1);
-      const dThWander = hUnc * 0.35 * 0.85 * nr * Math.cos(ph.noise * 0.85 + i * 2.1);
-      let th = sd.ang + ph.orbit * orbitMul + thWander;
-      let dTh = baseOrbit * orbitMul + dThWander;
+      let th = sd.ang + ph.orbit * orbitMul;
+      let dTh = baseOrbit * orbitMul;
       // Auslöser "der andere": der Strom bündelt sich zum Strahl auf ein Gegenüber
       if (focusK > 0.01) {
         const d = wrapPi(th - focusAngle);
@@ -672,14 +675,10 @@ export function drawScene(
         dTh *= 1 - focusK;
         alpha *= lerp(1, Math.pow(Math.cos(d / 2), 2), focusK);
       }
-      const n1 = 0.5 * (Math.sin(ph.noise + i * 1.7) + Math.sin(ph.noise * 1.618 + i * 2.9));
-      const dn1 = 0.5 * nr * (Math.cos(ph.noise + i * 1.7) + 1.618 * Math.cos(ph.noise * 1.618 + i * 2.9));
-      const n2 = 0.5 * (Math.sin(ph.noise * 1.27 + i * 2.3) + Math.sin(ph.noise * 0.79 + i * 4.1));
-      const dn2 = 0.5 * nr * (1.27 * Math.cos(ph.noise * 1.27 + i * 2.3) + 0.79 * Math.cos(ph.noise * 0.79 + i * 4.1));
-      const x = coreX + Math.cos(th) * rad + jitter * n1;
-      const y = coreY + Math.sin(th) * rad + jitter * n2;
-      const vx = dRad * Math.cos(th) - rad * Math.sin(th) * dTh + jitter * dn1;
-      const vy = dRad * Math.sin(th) + rad * Math.cos(th) * dTh + jitter * dn2;
+      const x = coreX + Math.cos(th) * rad;
+      const y = coreY + Math.sin(th) * rad;
+      const vx = dRad * Math.cos(th) - rad * Math.sin(th) * dTh;
+      const vy = dRad * Math.sin(th) + rad * Math.cos(th) * dTh;
       const mag = Math.hypot(vx, vy);
       if (mag > 0.5) {
         const speedScale = clamp(mag / refSpeed, 0.3, 1.35);

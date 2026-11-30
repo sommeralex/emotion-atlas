@@ -21,7 +21,7 @@ Stand: 30.11.2026, nachts.
 
 **Seit dem Entwurf gebaut (30.11.2026):** Gewöhnung und körperabhängige Reserve im Modell, Bildsprache „eine Achse, ein Element“ mit Test, Lesehilfe neu.
 
-**Was als Nächstes kommt:** Abschnitt „Reihenfolge“. Er ist am 30.11.2026 priorisiert worden und wird Schritt für Schritt abgearbeitet; erledigte Schritte werden dort durchgestrichen. **Nächster Schritt: F2 (Ungewissheit als Möglichkeitsfächer), danach F3 bis F5, dann die Story.**
+**Was als Nächstes kommt:** Abschnitt „Reihenfolge“. Er ist am 30.11.2026 priorisiert worden und wird Schritt für Schritt abgearbeitet; erledigte Schritte werden dort durchgestrichen. **Nächster Schritt: F3 (Kapazität des Trägers: Tier, Mensch, KI), danach F4 und F5, dann die Story.**
 
 ## Wozu die Seite da ist
 
@@ -483,7 +483,7 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 |---|---|---|---|---|---|
 | 1 | ~~**Absichern**~~ (erledigt 30.11.2026: Regelprüfung durch separaten Agenten, Kalibrierfehler gefunden; Befunde behoben, Rest unter „Offen“) | Unabhängige Regelprüfung durch einen separaten Agenten (kalibriert mit eingebautem Fehler in einer Kopie) und die Befunde beheben. Dazu bekannte kleine Mängel: kurzes Aufblitzen des Farbschemas (asynchrones `theme.js`), Atlas-Kopfzeile auf dem Handy (vier Zeilen), Verortung: Symbole im Vergleich, überdeckte Beschriftungen in Rad und Karte. | – | S | KI |
 | F1 | ~~**Legende und Inventar**~~ (erledigt 30.11.2026: `SCENE_ELEMENTS`, `legend.ts`, Legende im Atlas und als Fenster in der Story, Röntgenblick, Macht als eine Form, Regel 5, Test `tests/legend.test.ts`) | Alle sichtbaren Elemente mit Bedeutung, aktuellem Wert und Begründung neben dem Bild (Atlas und Story), Röntgenblick als Schalter; Asche richtig zuordnen; die Formen der Macht auf eine reduzieren. Abschnitt „Fundament“. | 1 | M | KI |
-| F2 | **Ungewissheit als Möglichkeitsfächer** | Zweige nach Entropie (1 bis 8), Deckkraft = Wahrscheinlichkeit, Sichtweite; Fächer zeigt nach der Zeitrichtung; Wellen der Hülle und suchende Bahnen entfallen; Test und Lesehilfe anpassen. | F1 | M | KI |
+| F2 | ~~**Ungewissheit als Möglichkeitsfächer**~~ (erledigt 30.11.2026: `possibility.ts` mit Tests, Entropie 0 bis 3 bit, Sichtweite, Richtung nach Zeitrichtung; wellige Hülle, suchende Bahnen und alter Zukunftsfächer entfernt; Regel 6) | Zweige nach Entropie (1 bis 8), Deckkraft = Wahrscheinlichkeit, Sichtweite; Fächer zeigt nach der Zeitrichtung; Wellen der Hülle und suchende Bahnen entfallen; Test und Lesehilfe anpassen. | F1 | M | KI |
 | F3 | **Kapazität des Trägers: Tier, Mensch, KI** | Regler vom einfachen Tier bis zur Super-KI; erreichbare Bereiche je Achse; Ebenen werden abgeleitet statt gesetzt; Befund zu Ebene-3-Zuständen, die im menschlichen Bereich liegen. | F1 | M | KI |
 | F4 | **Wörter verorten** | Gefühlsrad (rund 130 Wörter) und kulturell besondere Wörter mit Koordinaten, von Hand gesetzt und **vor** F5 festgeschrieben; Abstände, Dichten, Lücken; Urteile über andere kennzeichnen. | – | M | KI, Prüfung nach Gefühl: Auftraggeber |
 | F5 | **Stabile Zustände prüfen** | Wechselwirkung der Achsen aus der Literatur, **vor** dem Rechnen festgeschrieben; Attraktoren von einem festen Gitter aus; Vergleich mit Katalog und Wörtern gegen gleichmäßig verteilte Vergleichspunkte; Ergebnis ehrlich berichten. | F4 | L | KI |
@@ -541,4 +541,4 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 - Eigenen Atlas-Bereich **Dialoge & Fragen** (`/[lang]/dialoge`, strukturierte Dialogdaten + Suche/Filter nach Themen und aktivem KI-Modell, DE/EN) aufbauen und die bereits geführten Schlüsseldialoge einpflegen.
 - Fullscreen-API auf dem iPhone: aktuellen Stand prüfen.
 - Reiter in Atlas (Ebenen) und Verortung: Das Muster für Reiter ist unvollständig (keine Pfeiltasten, kein `tabpanel`/`aria-controls`). Befund der Regelprüfung vom 30.11.2026; beim nächsten Umbau der Verortung beheben.
-- Reduzierte Bewegung: Die Szene läuft langsamer, aber Nebel und suchende Bahnen schwingen weiter; mit F2 (Möglichkeitsfächer) neu bewerten.
+- Reduzierte Bewegung: Die suchenden Bahnen sind mit F2 entfallen; der Nebel bewegt sich langsamer weiter (Haushalt Ungewissheit).

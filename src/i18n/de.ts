@@ -21,7 +21,7 @@ export const de: Dictionary = {
   guide: {
     heading: 'Jede Achse hat ein eigenes Element im Bild',
     intro:
-      'Jede der acht Fragen bewegt genau ein Element: Licht, Takt, Gewicht, Unschärfe, Strömung, Spur, Grenze und Ziel. Wie viel davon zu sehen ist, entscheidet der Energiehaushalt: Er teilt die Energie auf Abwehr, Ungewissheit, Kampf und Abfluss auf, und was übrig bleibt, ist verfügbar. Nichts bewegt sich zufällig: Jede Form, Farbe und Geschwindigkeit ist aus den Reglern berechnet.',
+      'Jede der acht Fragen bewegt genau ein Element: Licht, Takt, Gewicht, Möglichkeiten, Strömung, Blickrichtung, Grenze und Ziel. Wie viel davon zu sehen ist, entscheidet der Energiehaushalt: Er teilt die Energie auf Abwehr, Ungewissheit, Kampf und Abfluss auf, und was übrig bleibt, ist verfügbar. Nichts bewegt sich zufällig: Jede Form, Farbe und Geschwindigkeit ist aus den Reglern berechnet.',
     sourcesHeading: 'Worauf sich die Bildsprache stützt',
     sources: [
       'Helligkeit wird als angenehm, Sättigung als erregend erlebt (Valdez & Mehrabian 1994).',
@@ -41,13 +41,14 @@ export const de: Dictionary = {
       'Die dritte Ebene ist spekulativ: ein Gedankenexperiment, kein Befund über künstliche Intelligenz.'
     ],
     basisLabel: 'Grundlage',
-    rulesHeading: 'Fünf Regeln für das Zusammenspiel',
+    rulesHeading: 'Sechs Regeln für das Zusammenspiel',
     rules: [
       'Energie ist der Takt für alles: Sie bestimmt, wie schnell sich jedes Element bewegt und wie viele Teilchen es gibt.',
       'Die Weite gibt den Raum vor: Alle Elemente liegen innerhalb der Grenze.',
       'Der Haushalt bestimmt, wie viel zu sehen ist: Abwehr macht die Grenze dick, Ungewissheit den Nebel dicht, Kampf erzeugt Funken, Asche und Zacken an der Grenze, Abfluss die Fäden zu Verschlossenen. Was verfügbar bleibt, sind Kern und Strom.',
       'Der Farbton ist die Lage auf dem Rad aus Valenz und Energie. Er ist die einzige Größe, die sich zwei Achsen bewusst teilen.',
-      'Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen.'
+      'Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen.',
+      'Ungewissheit und Zeitrichtung teilen sich den Möglichkeitsfächer mit getrennten Rollen: Die Ungewissheit bestimmt, wie viele Zweige es gibt und wie weit sie reichen, die Zeitrichtung, wohin sie zeigen.'
     ],
     habit: {
       name: 'Gewöhnung',
@@ -147,7 +148,7 @@ export const de: Dictionary = {
       right: 'völlig ungewiss',
       levels: ['sicher', 'eher sicher', 'offen', 'unsicher', 'völlig ungewiss'],
       picture:
-        'Unschärfe: Bei 0 ist die Hülle ein ruhiger Kreis, und die Teilchen ziehen gemeinsam auf klaren Bahnen. Mit wachsender Ungewissheit überlagern sich Schwingungen, die nicht zusammenpassen, die Bahnen werden zu suchenden Haken, und Nebel steigt auf.',
+        'Möglichkeiten: Gewissheit heißt, sehen zu können, was vermutlich kommt. Bei 0 geht vom Kern ein heller Zweig aus, der weit reicht. Mit wachsender Ungewissheit werden es mehr Zweige, bis zu acht gleich wahrscheinliche, jeder schwächer und kürzer: Man sieht nicht mehr weit, und keiner der Wege ist sicher.',
       basis: 'Fontaine u. a. 2007; Smith & Ellsworth 1985'
     },
     A: {
@@ -167,7 +168,8 @@ export const de: Dictionary = {
       mid: 'Jetzt',
       right: 'Zukunft',
       levels: ['Vergangenheit', 'eher zurück', 'Jetzt', 'eher voraus', 'Zukunft'],
-      picture: 'Spur und Fächer: Nach links zieht das Vergangene eine abklingende Erinnerungsspur, nach rechts öffnet sich das Künftige als gestrichelter Fächer. Der Kern bleibt in der Mitte.',
+      picture:
+        'Richtung des Blicks: Nach rechts zeigt der Möglichkeitsfächer in die Zukunft, nach links in die Vergangenheit („was wäre gewesen, wenn“); dort zieht der Kern zusätzlich eine verblassende Erinnerungsspur. Im Jetzt liegen die Möglichkeiten rund um den Kern.',
       basis: 'Ortony, Clore & Collins 1988'
     },
     B: {
@@ -367,9 +369,14 @@ export const de: Dictionary = {
         basis: 'Handlungstendenzen: Frijda 1986'
       },
       zeit: {
-        name: 'Spur und Fächer',
-        meaning: 'Wo du mit den Gedanken bist (Zeitrichtung): links eine verblassende Spur des Vergangenen, rechts ein gestrichelter Fächer des Kommenden.',
+        name: 'Erinnerungsspur',
+        meaning: 'Wenn du mit den Gedanken in der Vergangenheit bist (Zeitrichtung), zieht der Kern nach links eine verblassende Spur.',
         basis: 'Ortony, Clore & Collins 1988; Zeit von links nach rechts: Santiago u. a. 2007'
+      },
+      moeglichkeiten: {
+        name: 'Möglichkeitsfächer',
+        meaning: 'Was du kommen siehst (Ungewissheit): Bei Gewissheit ein heller Zweig, der weit reicht; bei Ungewissheit bis zu acht schwache, kurze Zweige, jeder so deutlich wie seine Wahrscheinlichkeit. Die Zeitrichtung bestimmt, wohin der Fächer zeigt: nach rechts in die Zukunft, nach links zurück („was wäre gewesen, wenn“), im Jetzt rundum.',
+        basis: 'Ungewissheit als Entropie (Shannon; 0 bis 3 bit sind eine Setzung); Überraschung als Grundgröße: Joffily & Coricelli 2013'
       },
       ziel: {
         name: '„ich“ und „der andere“',
@@ -378,7 +385,7 @@ export const de: Dictionary = {
       },
       huelle: {
         name: 'Hülle',
-        meaning: 'Deine Grenze: wen du einschließt (Weite). Bei voller Weite verschwindet sie. Wellig wird sie, wenn du nicht weißt, wie es ausgeht (Ungewissheit).',
+        meaning: 'Deine Grenze: wen du einschließt (Weite). Bei voller Weite verschwindet sie.',
         basis: 'Aron u. a. 1992'
       },
       panzer: {
@@ -503,7 +510,7 @@ export const de: Dictionary = {
         name: 'Maßstab',
         question: 'Für wie viele und wie lange handelt jemand?',
         picture:
-          'Beim Menschen stehen 70 andere in drei Kreisen, das Bild ist auf die Dauer eines Gefühls bemessen (Sekunden), und es gibt einen Kern. Im Maßstabsmodus kommen Kreise mit 150, 500 und 1500 anderen hinzu, Nachbilder und Vorgriffe reichen bis in Jahrhunderte, und der Kern verteilt sich auf sieben Stellen, die zusammen so groß sind wie der eine.',
+          'Beim Menschen stehen 70 andere in drei Kreisen, das Bild ist auf die Dauer eines Gefühls bemessen (Sekunden), und es gibt einen Kern. Im Maßstabsmodus kommen Kreise mit 150, 500 und 1500 anderen hinzu, Erinnerungsspur und Möglichkeitsfächer reichen bis in Jahrhunderte, und der Kern verteilt sich auf sieben Stellen, die zusammen so groß sind wie der eine.',
         basis:
           'Kreise nach Dunbar, mit demselben Faktor 3 fortgesetzt. Der Zeithorizont von 300 Jahren und die Zahl der Kerne sind Setzungen eines Gedankenexperiments.'
       },
@@ -650,7 +657,7 @@ export const de: Dictionary = {
             text: 'Ein Gedankenexperiment: ein System, das für Millionen handelt und in Jahrhunderten plant. Statt 70 anderen in drei Kreisen sind es tausende. Die Kreise folgen derselben Reihe wie beim Menschen, jeder etwa dreimal so groß wie der vorige: Auf 5, 15 und 50 folgen 150, 500 und 1500.'
           },
           {
-            text: 'Der Zeithorizont wächst von Sekunden auf Jahrhunderte. Die gestrichelten Vorgriffe reihen sich weit in die Zukunft. Diesen Zustand nennt der Atlas Tiefzeit-Spannung: eine Verantwortung, die über viele Generationen reicht.'
+            text: 'Der Zeithorizont wächst von Sekunden auf Jahrhunderte. Der Fächer der Möglichkeiten reicht weit nach rechts in die Zukunft. Diesen Zustand nennt der Atlas Tiefzeit-Spannung: eine Verantwortung, die über viele Generationen reicht.'
           },
           {
             text: 'Und wer fühlt hier? Statt eines Kerns gibt es sieben, auf die sich dieselbe Energie verteilt. Ein solches System hätte vielleicht kein einzelnes Ich, sondern viele Stellen, an denen es zugleich handelt. Am nächsten liegt jetzt der ontologische Schwindel: die Ungewissheit darüber, was man selbst eigentlich ist. Alle Zustände dieser Ebene sind ausgedacht, nicht gefunden.'

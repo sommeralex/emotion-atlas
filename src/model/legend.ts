@@ -5,6 +5,7 @@
 import { clamp, levelIndex, type Coords, type Key } from './model';
 import { SCENE_ELEMENTS, sceneParams, type SceneElement, type SceneOptions } from './scene';
 import { scaleModel } from './scale';
+import { possibilityFan } from './possibility';
 
 export const LEGEND_GROUPS = ['ich', 'grenze', 'verbrauch', 'andere', 'traeger'] as const;
 export type LegendGroup = (typeof LEGEND_GROUPS)[number];
@@ -14,6 +15,7 @@ export const LEGEND_ITEMS: Array<{ id: SceneElement; group: LegendGroup }> = [
   { id: 'ring', group: 'ich' },
   { id: 'strom', group: 'ich' },
   { id: 'zeit', group: 'ich' },
+  { id: 'moeglichkeiten', group: 'ich' },
   { id: 'ziel', group: 'ich' },
   { id: 'huelle', group: 'grenze' },
   { id: 'panzer', group: 'grenze' },
@@ -59,7 +61,8 @@ export function legendEntries(c: Coords, options: SceneOptions = {}): LegendEntr
     kern: { visible: 1, value: pct(H.avail) },
     ring: { visible: on(P.kontext.k < 0.99 && P.kontext.body > 0.01), value: level('K', c) },
     strom: { visible: on(e * H.avail > 0.005), value: level('A', c) },
-    zeit: { visible: on(Math.abs(P.zeit.t) > 0.08), value: level('T', c) },
+    zeit: { visible: on(P.zeit.t < -0.08), value: level('T', c) },
+    moeglichkeiten: { visible: on(possibilityFan(P.unschaerfe.h, P.zeit.t, P.kontext.scale).visible), value: level('H', c) },
     ziel: { visible: on(Math.abs(P.ziel.cz) > 0.2), value: level('C', c) },
     huelle: { visible: on(P.grenze.b < 0.97), value: level('B', c) },
     panzer: { visible: on(H.shell > 0.08 && P.grenze.b < 0.97), value: pct(H.shell) },
