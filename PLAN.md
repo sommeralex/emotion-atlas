@@ -466,7 +466,7 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 - Atlas auf dem Handy: Die Kopfzeile bricht mit der neuen Navigation auf vier Zeilen um; kompakter machen (z. B. Klang und Lesehilfe in eine Zeile).
 - Vorschaubilder je Kapitel (Open Graph) fehlen noch; die geteilten Links zeigen das allgemeine Bild der Seite.
 - Vollansicht: Ab welcher Ähnlichkeit heißt es „liegt zwischen …“ statt eines Namens? Familien für den Katalog festlegen.
-- 3D: Tiefe als Zeitrichtung und Höhe als Macht sind Setzungen; am ersten Entwurf nach Gefühl prüfen.
+- 3D: Tiefe als Zeitrichtung und Höhe als Macht sind Setzungen; am ersten Entwurf nach Gefühl prüfen. Achtung: In 2D steht die Höhe seit „eine Achse, ein Element“ für die Valenz (der Kern steigt bei Angenehmem). In 3D muss die Höhe dieselbe Bedeutung behalten; Macht dort über Größe, wie in 2D (vor Schritt 15 klären).
 - Klang: Die Zielbilder (Macht, Zorn, Furcht, Liebe, Trauer, Ehrfurcht) mit Menschen anhören und abstimmen; alle Quellen der Klang-Tabelle am Original prüfen.
 - Farbschema auf der Bühne: Hell-Modus mit weißem Hintergrund (`#ffffff`) in `app/globals.css`, `src/model/scene.ts`, `src/components/Story.tsx`, `src/components/Atlas.tsx` und `CLAUDE.md` umsetzen; Kontrast und Lesbarkeit von Kern, weißen/cremefarbenen offenen Knoten, Nebel, Asche, Reserve-Ring und Canvas-Beschriftungen auf Weiß prüfen.
 - Verortung → Vergleich (`src/components/Verortung.tsx`, `CompareView`): Das jeweilige Kreis-Symbol (ausgefüllt in Gefühlsfarbe vs. Ring) direkt am bzw. im zugehörigen Dropdown-Label („Erstes Gefühl“ / „Zweites Gefühl“) und in der Beschriftung der Einzelachsen anzeigen, statt nur als Legende ganz unten – damit auf einen Blick klar ist, welcher Kreis zu welchem Dropdown gehört.
