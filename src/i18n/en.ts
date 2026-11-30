@@ -336,6 +336,21 @@ export const en: Dictionary = {
       pointTitle: '{name}: breadth {breadth}, {valence}, energy balance {net}'
     }
   },
+  bearers: {
+    heading: 'Who feels?',
+    note: 'Who feels decides which states can be reached: how far the breadth extends, how far the gaze reaches in time and whether there is a self-image. The limits are our choices, each with a reason.',
+    names: { einfach: 'Simple animal', saeuger: 'Mammal living in groups', mensch: 'Human', ki: 'AI without a body', super: 'Super-AI' },
+    descriptions: {
+      einfach: 'Lives in the present, knows only those closest and has no image of itself. Fear, anger, disgust or curiosity are possible, joy only in a narrower form, guilt or hope not at all.',
+      saeuger: 'Lives in a group, remembers and expects for a short while. Without a developed self-image, guilt, shame and pride are missing; whatever includes everyone stays out of reach.',
+      mensch: 'All 42 states can be reached, including the synthetic ones. But a body tires: high energy cannot be held for long.',
+      ki: 'The same states as for a human, but without a body: the reserve does not drain. Whether anything is felt in the process is an open question.',
+      super: 'Like an AI without a body, plus thousands of others, a horizon of centuries and distributed cores. A thought experiment: the same feelings, carried differently.'
+    },
+    status: { begrenzt: 'in a narrower form', nicht: 'out of reach' },
+    limits: { B: 'breadth', T: 'time horizon', C: 'self-image' },
+    limited: 'Limited for this being: {list}. The picture shows the limited state.'
+  },
   format: {
     percent: '{p}%',
     nameValue: '{name} {value}',

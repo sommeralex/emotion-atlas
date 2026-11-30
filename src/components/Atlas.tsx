@@ -58,6 +58,7 @@ import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
 import { LanguageSwitch, SiteNav, ThemeSwitch } from './HeaderControls';
 import { Legend, XrayToggle, xrayLabels } from './Legend';
+import { BEARERS, CAPACITY, reachability, withinCapacity, type Bearer } from '@/model/bearer';
 import { useSound } from './useSound';
 import { Verortung } from './Verortung';
 
@@ -106,8 +107,16 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
   const targetRef = useRef<Coords>(coords);
   const smoothRef = useRef<Coords>({ ...coords });
   // Das Bild zeigt das Empfundene: die eingestellte Lage im Vergleich zum Bezugspunkt der Gewöhnung
-  const feltCoords = useMemo(() => felt(coords, habit), [coords, habit]);
+  // Wer fühlt: Die Lage wird auf die Kapazität des Trägers begrenzt; Körper und Maßstab folgen ihm
+  const [bearer, setBearer] = useState<Bearer>('mensch');
+  const capacity = CAPACITY[bearer];
+  const feltCoords = useMemo(() => withinCapacity(felt(coords, habit), bearer), [coords, habit, bearer]);
+  const limitedAxes = (['B', 'T', 'C'] as const).filter((key) => withinCapacity(coords, bearer)[key] !== coords[key]);
   const drawRef = useRef<Coords>(feltCoords);
+  const bearerRef = useRef({ body: capacity.body, scale: capacity.scale });
+  useEffect(() => {
+    bearerRef.current = { body: capacity.body, scale: capacity.scale };
+  }, [capacity]);
   const labelsRef = useRef({ self: dict.stage.canvasSelf, other: dict.stage.canvasOther });
   // Röntgenblick: Namen der Elemente direkt im Bild
   const [xray, setXray] = useState(false);
@@ -223,7 +232,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
   useEffect(() => {
     if (!lapse) return undefined;
     const id = window.setInterval(() => {
-      const { next, habit: nextHabit } = lapseStep(targetRef.current, 0.1 * LAPSE.speed, { habit: habitRef.current });
+      const { next, habit: nextHabit } = lapseStep(targetRef.current, 0.1 * LAPSE.speed, { habit: habitRef.current, body: bearerRef.current.body });
       targetRef.current = next;
       habitRef.current = nextHabit ?? habitRef.current;
       setCoords(next);
@@ -233,7 +242,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
     return () => window.clearInterval(id);
   }, [lapse]);
 
-  const step = useMemo(() => lapseStep(coords, 1, { habit }), [coords, habit]);
+  const step = useMemo(() => lapseStep(coords, 1, { habit, body: capacity.body }), [coords, habit, capacity]);
   const verdict =
     step.dK > 0.004 && coords.K < 99.5
       ? { text: dict.lapse.up, Icon: TrendingUp, tone: 'text-good' }
@@ -284,7 +293,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
       const k = 1 - Math.exp(-dt / 0.22);
       for (const key of ALL_KEYS) sc[key] += (tc[key] - sc[key]) * k;
       advancePhases(phases, derive(sc), dt, reducedMedia.matches);
-      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current, { xray: xrayRef.current });
+      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current, { xray: xrayRef.current, ...bearerRef.current });
       frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);
@@ -457,6 +466,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
             {EMOTIONS.filter((em) => em.layer === activeLayer).map((em) => {
               const active = selectedId === em.id;
               const t = dict.emotions[em.id];
+              const reach = reachability(em, bearer);
               return (
                 <button
                   key={em.id}
@@ -470,6 +480,11 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                   <span className="min-w-0">
                     <span className="block text-sm font-semibold leading-snug text-ink">{t.name}</span>
                     <span className="block text-xs leading-snug text-muted">{t.tag}</span>
+                    {reach.status !== 'voll' && (
+                      <span className={`mt-0.5 block text-[11px] font-semibold ${reach.status === 'nicht' ? 'text-bad' : 'text-warm'}`}>
+                        {dict.bearers.status[reach.status]}
+                      </span>
+                    )}
                   </span>
                 </button>
               );
@@ -567,7 +582,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
               <XrayToggle dict={dict} on={xray} onChange={setXray} />
             </div>
             <div className="mt-2">
-              <Legend dict={dict} lang={lang} coords={feltCoords} headingId="atlas-legend" />
+              <Legend dict={dict} lang={lang} coords={feltCoords} options={capacity} bearer={capacity.body < 1 || capacity.scale > 0} headingId="atlas-legend" />
             </div>
           </div>
 
@@ -623,6 +638,33 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
             </h2>
             <p className="mt-1 text-xs text-muted">{dict.controls.contextNote}</p>
             <div className="mt-1 divide-y divide-line">{CONTEXT_KEYS.map((key) => renderSlider(key))}</div>
+            <div className="mt-3 border-t border-line pt-3">
+              <h3 id="bearer-heading" className="text-sm font-semibold text-ink">
+                {dict.bearers.heading}
+              </h3>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted">{dict.bearers.note}</p>
+              <div role="group" aria-labelledby="bearer-heading" className="mt-2 flex flex-wrap gap-1.5">
+                {BEARERS.map((b) => (
+                  <button
+                    key={b}
+                    type="button"
+                    aria-pressed={bearer === b}
+                    onClick={() => setBearer(b)}
+                    className={`min-h-11 rounded-xl border px-3 text-xs font-semibold ${
+                      bearer === b ? 'border-warm bg-warm-soft text-ink' : 'border-line bg-sunken text-ink-2 hover:border-warm'
+                    }`}
+                  >
+                    {dict.bearers.names[b]}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-ink-2">{dict.bearers.descriptions[bearer]}</p>
+              {limitedAxes.length > 0 && (
+                <p className="mt-1.5 text-xs font-semibold leading-relaxed text-warm">
+                  {fmt(dict.bearers.limited, { list: limitedAxes.map((key) => dict.bearers.limits[key]).join(', ') })}
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="rounded-2xl border border-line bg-surface p-4">

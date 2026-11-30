@@ -41,6 +41,9 @@ export const RANGE: Record<Key, { min: number; max: number }> = {
   K: { min: 0, max: 100 }
 };
 
+/** Ab diesem Anteil der Achsenspanne gilt ein Unterschied als deutlich (Vergleich, Kapazität) */
+export const CLEAR_DIFFERENCE = 0.2;
+
 export const R_DEFAULT = 50;
 export const K_DEFAULT = 100;
 

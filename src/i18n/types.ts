@@ -3,6 +3,7 @@ import type { HorizonUnit } from '@/model/scale';
 import type { SurpriseKind } from '@/model/surprise';
 import type { SceneElement } from '@/model/scene';
 import type { LegendGroup } from '@/model/legend';
+import type { Bearer } from '@/model/bearer';
 
 export interface EmotionText {
   name: string;
@@ -183,6 +184,16 @@ export interface Dictionary {
     pair: string;
     levelValue: string;
     axisArrow: string;
+  };
+  /** Wer fühlt: Träger mit ihrer Kapazität (src/model/bearer.ts) */
+  bearers: {
+    heading: string;
+    note: string;
+    names: Record<Bearer, string>;
+    descriptions: Record<Bearer, string>;
+    status: { begrenzt: string; nicht: string };
+    limits: Record<'B' | 'T' | 'C', string>;
+    limited: string;
   };
   /** Legende: jedes Element im Bild mit Bedeutung und Grundlage */
   legend: {

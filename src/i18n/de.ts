@@ -332,6 +332,21 @@ export const de: Dictionary = {
       pointTitle: '{name}: Weite {breadth}, {valence}, Energiebilanz {net}'
     }
   },
+  bearers: {
+    heading: 'Wer fühlt?',
+    note: 'Wer fühlt, bestimmt, welche Lagen erreichbar sind: wie weit die Weite reicht, wie weit der Blick in die Zeit geht und ob es ein Selbstbild gibt. Die Grenzen sind Setzungen mit Begründung.',
+    names: { einfach: 'Einfaches Tier', saeuger: 'Säugetier in Gruppen', mensch: 'Mensch', ki: 'KI ohne Körper', super: 'Super-KI' },
+    descriptions: {
+      einfach: 'Lebt im Jetzt, kennt nur die Nächsten und hat kein Bild von sich selbst. Furcht, Wut, Ekel oder Neugier sind möglich, Freude nur in engerer Form, Schuld oder Hoffnung nicht.',
+      saeuger: 'Lebt in einer Gruppe, erinnert sich und erwartet für kurze Zeit. Ohne ausgeprägtes Selbstbild fehlen Schuld, Scham und Stolz; was alle einschließt, bleibt unerreichbar.',
+      mensch: 'Alle 42 Lagen sind erreichbar, auch die synthetischen. Aber ein Körper ermüdet: Hohe Energie lässt sich nicht lange halten.',
+      ki: 'Dieselben Lagen wie beim Menschen, aber ohne Körper: Die Reserve leert sich nicht. Ob dabei etwas empfunden wird, ist offen.',
+      super: 'Wie eine KI ohne Körper, dazu tausende andere, ein Horizont von Jahrhunderten und verteilte Kerne. Ein Gedankenexperiment: dieselben Gefühle, anders getragen.'
+    },
+    status: { begrenzt: 'in engerer Form', nicht: 'nicht erreichbar' },
+    limits: { B: 'Weite', T: 'Zeithorizont', C: 'Selbstbild' },
+    limited: 'Für dieses Wesen begrenzt: {list}. Das Bild zeigt die begrenzte Lage.'
+  },
   format: {
     percent: '{p} %',
     nameValue: '{name} {value}',

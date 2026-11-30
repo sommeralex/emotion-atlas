@@ -12,6 +12,7 @@ import {
   RANGE,
   axisDistance,
   axisNorm,
+  CLEAR_DIFFERENCE,
   clamp,
   coordsOf,
   derive,
@@ -619,7 +620,6 @@ function TableView({ activeId, onSelect, dict }: Omit<ViewProps, 'width' | 'coor
 }
 
 // --- Vergleich: nur die Achsen, in denen sich zwei Gefühle deutlich unterscheiden ---
-const CLEAR_DIFFERENCE = 0.2; // Anteil der Achsenspanne
 const CLOSE_PAIR = 0.3; // Abstand, unter dem ein Paar als Prüfstein markiert wird
 
 const nearestOther = (id: string) =>
