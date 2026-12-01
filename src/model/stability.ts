@@ -100,6 +100,8 @@ export interface StabilityOptions {
   K?: number;
   /** Kapazität des Trägers; Standard: keine Grenze (Mensch) */
   capacity?: Capacity;
+  /** Zusammenfassung der Regelterme: Mittelwert (vorregistriert) oder Summe (nach F5 ergänzt, nur erkundend) */
+  aggregate?: 'mean' | 'sum';
 }
 
 /** Antrieb jeder Achse: gewichteter Mittelwert ihrer Regelterme */
@@ -112,6 +114,7 @@ export function drive(u: U, opts: StabilityOptions): U {
     sum[r.axis] += w * r.term(u, { kLoss });
     wsum[r.axis] += w;
   }
+  if (opts.aggregate === 'sum') return sum;
   return Object.fromEntries(AXIS_KEYS.map((k) => [k, wsum[k] > 0 ? sum[k] / wsum[k] : 0])) as U;
 }
 
