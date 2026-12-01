@@ -490,7 +490,7 @@ Anregung des Auftraggebers: Die Achsen nicht isoliert betrachten, sondern als Te
 **Was die Gruppen leisten:**
 1. **Sie erklären, warum es genau diese Achsen sind.** Kern, Lage, Vermögen und Antwort sind die kleinste vollständige Beschreibung eines Regelkreises. Fehlt eine Gruppe, kann das System nicht handeln oder nicht bewerten.
 2. **Sie verbinden Raum und Träger.** Der Kern ist universell, die Lage hängt an der Kapazität. Darum kann ein einfaches Tier Angst haben (Kern und kurze Lage), aber keine Schuld (verlangt Selbstbild und Maßstab in der Lage).
-3. **Sie sagen voraus, welche Abhängigkeiten echt sind.** Regeln laufen von Lage und Vermögen zum Kern und zur Antwort, nicht kreuz und quer. In F4 passen dazu: Macht → Richtung 0,72, Macht ↔ Ungewissheit −0,48, Energie ↔ Richtung 0,48. Nicht dazu passt Valenz ↔ Weite 0,51. Das ist wahrscheinlich ein Halo der Setzung („angenehm = weit“) und wird als solcher geführt. F5 schreibt seine Regeln entlang dieser Richtungen.
+3. **Sie sagen voraus, welche Abhängigkeiten echt sind.** Regeln laufen von Lage und Vermögen zum Kern und zur Antwort, nicht kreuz und quer. In F4 passen dazu: Macht → Richtung 0,72, Macht ↔ Ungewissheit −0,48, Energie ↔ Richtung 0,48. Valenz ↔ Weite 0,51 hatte ich zuerst als Halo der Setzung gedeutet. **Korrektur beim Festschreiben von F5:** Die Literatur sagt genau diese Abhängigkeit voraus (Fredrickson 2001; Waugh & Fredrickson 2006: angenehme Gefühle vergrößern die Überschneidung von Selbst und anderen, gemessen mit Arons Skala, auf der unsere Weite beruht). Sie ist deshalb eine Regel in F5. F5 schreibt seine Regeln entlang dieser Richtungen.
 4. **Sie korrigieren den Abstand.** Heute stellt die Lage 4 von 8 Achsen und damit die Hälfte jedes Abstands, der Kern nur ein Viertel, obwohl Valenz und Aktivierung empirisch am meisten tragen (Fontaine u. a. 2007). F5 rechnet deshalb als vierte Variante einen Abstand mit gleichem Gewicht je Gruppe.
 5. **Sie machen Lücken sichtbar, wie ein Periodensystem.** Scherers vierte Frage, die **normative Bedeutung** („Entspricht es einem Maßstab, meinem oder dem der anderen?“), hat bei uns keine Achse. Heute fangen Weite und Auslöser sie ersatzweise auf (Empörung: Weite 80; Schuld: Auslöser −90). Das deckt sich mit F4: Missbilligung, Empörung und Verachtung liegen auffällig, und die Macht im Katalog verfehlt die Normprüfung gerade bei solchen Gefühlen.
 
@@ -574,6 +574,35 @@ Frage: Gibt es mathematische Muster in den Lagen der Gefühle untereinander? Vor
 - **Gemessene Dynamik statt gesetzter (für F5):** DynAffect (Kuppens, Oravecz & Tuerlinckx 2010, JPSP 99(6), geprüft) beschreibt Gefühlsverläufe aus Erlebnisstichproben mit drei Größen: Ruhelage (home base), Schwankung und Anziehungsstärke. Das ist genau die Form eines Attraktors. F5 übernimmt diese Parametrisierung, damit sich die Werte später an echten Verlaufsdaten prüfen lassen.
 - **Kipppunkte mit messbarer Vorwarnung:** Vor einem Wechsel zwischen depressiver und normaler Stimmung steigen Autokorrelation, Varianz und die Korrelation zwischen Gefühlen (van de Leemput u. a. 2014, PNAS 111(1), geprüft; Einwand von Bos & De Jonge: zwischen Personen, nicht innerhalb). Das gibt der geplanten Kipppunkt-Karte eine prüfbare Signatur: Vor dem Kippen wird das Bild träger.
 - **Herleitung aus Verstärkern als Gegenprobe:** Rolls leitet Gefühle aus Belohnung und Bestrafung her, jeweils eintretend oder ausbleibend (geprüft in Grundzügen). Das Ausbleiben fehlt bei uns fast ganz: **Erleichterung** (Bestrafung bleibt aus) und **Enttäuschung** (Belohnung bleibt aus) stehen weder im Katalog noch im Rad (nur „desillusioniert“ kommt nahe). Das ist eine Lücke, die aus einer Herleitung folgt, nicht aus dem Gefühl. Kandidaten für den Katalog nach F5, zusammen mit Groll, Schadenfreude und Entsetzen.
+
+**F5: Regeln und Vorhersagen – festgeschrieben am 01.12.2026, vor dem Rechnen**
+
+Code: `src/model/stability.ts` (Regeln mit Quelle je Regel, Tests in `tests/stability.test.ts`), Auswertung: `scripts/f5.ts`. Beides steht in diesem Commit, bevor die Auswertung gelaufen ist. Nach dem Rechnen werden weder Regeln noch Auswertung angepasst; Fehler im Code werden nur behoben, wenn sie die Logik nicht ändern, und dann hier vermerkt.
+
+*Form:* Jede Achse wird von ihrer Ruhelage angezogen und von den anderen angetrieben, `du/dt = (Ruhelage − u) + tanh(g · f(u))` (Form nach DynAffect). Die Literatur liefert Richtungen, keine Stärken: Alle 22 Regeln haben das Gewicht 1 und werden variiert. Die Verstärkung g wird über 0,5, 1, 2 und 3 gerechnet; Hauptwert 1. Volle Reserve wirkt nicht, nur Verlust (Hobfoll). Kein Zufall im Modell; Vertauschungen in der Auswertung mit festem Startwert.
+
+*Die Regeln (Richtung und Quelle; alle Quellen zu prüfen, soweit nicht in diesem Plan als geprüft vermerkt):*
+
+| Achse | Regel | Quelle |
+|---|---|---|
+| Valenz | + Macht; − Ungewissheit | Lazarus & Folkman 1984; Hirsh, Mar & Peterson 2012 |
+| Energie | + Stärke der Valenz; + Ungewissheit; + Richtung nach außen; − Ohnmacht bei Unangenehmem | Frijda 1988; Berlyne 1960; Frijda 1986, Klinger 1975; Seligman 1975 |
+| Macht | + Valenz; − Ungewissheit; + Richtung nach außen; − Verlust an Reserve | Alloy & Abramson 1979, Lerner & Keltner 2001; Smith & Ellsworth 1985; Lerner & Keltner 2001; Hobfoll 1989 |
+| Richtung | bei Unangenehmem: nach außen mit Macht, nach innen ohne; bei Unangenehmem durch andere: nach außen; Angenehmes in der Zukunft zieht an | Lazarus & Folkman 1984; Frijda 1986; Carver & Scheier 1998, Gable & Harmon-Jones 2008 |
+| Ungewissheit | − Macht; + Zukunft | Smith & Ellsworth 1985; Ortony, Clore & Collins 1988 |
+| Zeitrichtung | + Ungewissheit; − Zuschreibung (Geschehenes); − Ohnmacht bei Unangenehmem (Grübeln) | Barlow 2002; Ortony u. a. 1988; Nolen-Hoeksema 1991 |
+| Weite | + Valenz; − Bedrohung | Fredrickson 2001, Waugh & Fredrickson 2006; Easterbrook 1959 |
+| Auslöser | Schlechtes anderen, Gutes sich selbst; Ohnmacht → Selbstzuschreibung | Mezulis u. a. 2004; Abramson, Seligman & Teasdale 1978 |
+
+Bewusst nicht aufgenommen: die Änderung der Ungewissheit als Quelle der Valenz (Joffily & Coricelli 2013), weil sie nur den Weg betrifft, nicht die stabilen Zustände; das Umfeld (keine Regel mit ausreichender Quelle gefunden).
+
+*Mengen:* S1 = Katalog Ebene 1 und 2 (34); S2 = Wörter der Art „Gefühl“ ohne Doppel des Katalogs; S3 = Ebene 3, nur erkundend.
+
+*Vorhersagen und Kriterien:*
+- **P1 (Hauptvorhersage, Variante „Lage fest“):** Gibt man die Situation vor (Valenz als Bewertung sowie Ungewissheit, Zeit, Weite, Auslöser), stellen sich Energie, Macht und Richtung so ein, wie sie gesetzt sind. Maß: mittlerer Abstand der gesetzten Antwort zum nächsten Attraktor ihrer Situation (27 Startpunkte), verglichen mit vertauschten Antworten (2000 Vertauschungen). **Gestützt**, wenn p < 0,05 bei g = 1 in S1 und in S2. **Robust**, wenn zusätzlich bei mindestens 3 von 4 Verstärkungen, mit Mahalanobis-Abstand, in mindestens 80 % der variierten Achsengewichte (20) und der variierten Regelgewichte (30, je 0,5 bis 1,5).
+- **P2 (Maßstab, Option A):** Die zehn Gefühle, die einen Maßstab brauchen (Schuld, Scham, Stolz, Empörung, Verachtung, Missbilligung, reuevoll, Fremdschämen, Fiero, Song), werden schlechter vorhergesagt als die übrigen (mittlerer Rang des Fehlers, einseitiger Permutationstest). p < 0,05 gestützt, p < 0,1 Hinweis. Gestützt heißt: Vorschlag einer Achse „Maßstab“ in der Gruppe Lage.
+- **P3 (Variante „alles frei“):** Attraktoren von 3^8 Startpunkten aus. Bei höchstens zwei Attraktoren für alle Verstärkungen gilt vorab: „Die Regeln erzeugen nur eine grobe Zweiteilung; Gefühle als eigene stabile Zustände sind mit diesen Regeln nicht gestützt.“ Sonst: Liegen die benannten Gefühle (S1 und S2) näher an Attraktoren als Mengen mit durchgemischten Achsen (1000, p < 0,05 bei g = 1)? Attraktoren weiter als 0,3 von jedem benannten Wort werden als Kandidaten ohne Namen berichtet.
+- **Erwartung der KI, vorab und ehrlich:** P1 trägt eher für Macht und Richtung als für Energie. Bei der Furcht scheitert es: Die Regeln schicken Unangenehmes ohne Macht nach innen, gesetzt ist Furcht nach außen (+65), das alte Problem der Richtungsachse. In „alles frei“ entstehen wenige Attraktoren (zwei bis vier), also eher die grobe Zweiteilung.
 
 ## Klangmodell – neu gefasst am 30.11.2026, noch nicht gebaut
 
