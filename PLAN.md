@@ -622,6 +622,17 @@ Bewusst nicht aufgenommen: die Änderung der Ungewissheit als Quelle der Valenz 
 
 **Vorschlag F5b (zur Entscheidung):** vorab festschreiben und dann rechnen: (1) P1 gegen fremde Daten: Sagen die Regeln aus der Lage die Erregung und die Dominanz voraus, wie Menschen sie im NRC-Lexikon bewerten? (2) Die Summen-Fassung mit einer neuen Vorhersage: Der negative Attraktor liegt näher an depressiv, Trauer, Hilflosigkeit und Apathie als an jedem anderen Gefühl, und er verschwindet, wenn die Reserve voll bleibt.
 
+**F5b: Vorhersagen – festgeschrieben am 01.12.2026, vor dem Rechnen** (Auftrag: „ok rechne“; Auswertung `scripts/f5b.ts`, Modell unverändert, g = 1)
+
+*Korrektur vorab:* Die im Vorschlag genannte Vorhersage „der negative Attraktor verschwindet bei voller Reserve“ ist schon widerlegt, bevor gerechnet wird: Der erkundende Lauf mit der Summe hatte bereits volle Reserve (K = 100), und der negative Attraktor war da. Sie wird ersetzt durch 2b.
+
+- **Teil 1 (fremde Daten, kein Zirkel):** Situation = Valenz aus dem NRC-Lexikon (Menschen) und die gesetzte Lage (Ungewissheit, Zeit, Weite, Auslöser); die Regeln sagen Energie und Macht voraus. Vergleich mit der Erregung und der Dominanz aus dem NRC-Lexikon, dieselben 91 Wörter wie in F4b. **Gestützt**, wenn r > 0 mit p < 0,05 (Permutation, einseitig) **und** der Mehrwert über die Valenz hinaus (Teilkorrelation; bei Energie ohne den Betrag der Valenz, bei Macht ohne die Valenz) ebenfalls p < 0,05 hat. Sonst gilt: Die Regeln geben nur weiter, was in der Valenz schon steckt. Hauptfassung: Mittelwert (F5); die Summe wird daneben berichtet.
+- **Teil 2 (Summen-Fassung, alles frei):**
+  - **2a:** Das nächste benannte Gefühl des negativen Attraktors bei K = 100 ist eines von depressiv, Apathie/apathisch, Hilflosigkeit, Trauer/Traurigkeit, hoffnungslos, elend, leer, Verzweiflung, mit Abstand unter 0,4. (Die Lage des Attraktors war im erkundenden Lauf zu sehen, das nächste Wort nicht.)
+  - **2b (neu, statt der Reserve-Vorhersage):** Verlust an Reserve vergrößert das Einzugsgebiet des negativen Attraktors: Sein Anteil am Gitter steigt von K = 100 über 50 und 20 bis 0 streng (Verlustspirale, Hobfoll 1989).
+  - **2c:** Zwei Attraktoren, einer angenehm und einer unangenehm, bestehen in mindestens 80 % von 30 variierten Regelgewichtungen (je 0,5 bis 1,5).
+  - Nur wenn 2a bis 2c alle erfüllt sind, gilt der Kipppunkt als Merkmal des Modells (in der Summen-Fassung). Er wird dann für die Kipppunkt-Karte vorgeschlagen, mit dem Hinweis, dass die Summe nach dem Blick auf F5 gewählt wurde.
+
 ## Klangmodell – neu gefasst am 30.11.2026, noch nicht gebaut
 
 Gebaut ist nur der Platzhalter aus drei Tönen (`src/components/useSound.ts`). Geplant ist ein Klang, der wie das Bild aus dem Modell entsteht. Grundsatz: **Jedes Bildelement bekommt eine Stimme**, statt jede Achse einzeln auf einen Klangregler zu legen. So bleiben Bild und Klang gemeinsam erklärbar: Was man sieht, hört man. Fachbegriff: Sonifikation über Parameter (Hermann, Hunt & Neuhoff 2011).
