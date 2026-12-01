@@ -28,7 +28,7 @@ export const EXPERIMENTS: ExperimentDef[] = [
     durationMs: 11000,
     steps: [
       { progress: 0, coords: emotionCoords('panik') },
-      { progress: 0.5, coords: withContext({ V: -10, E: 80, M: 5, H: 94, A: -60, T: 10, B: 55, C: 30 }) },
+      { progress: 0.5, coords: withContext({ V: -10, E: 80, M: 5, H: 94, A: -45, T: 10, B: 55, C: 30 }) },
       { progress: 1, coords: emotionCoords('ehrfurcht') }
     ]
   },

@@ -22,7 +22,7 @@ describe('F5: Regeln der stabilen Zustände', () => {
     // Macht mildert das Unangenehme; Ungewissheit ist aversiv
     expect(drive(at({ M: 0.8 }), opts).V).toBeGreaterThan(drive(at({ M: -0.8 }), opts).V);
     expect(drive(at({ H: 0.8 }), opts).V).toBeLessThan(drive(at({ H: -0.8 }), opts).V);
-    // Unangenehmes mit Macht: verändern; ohne Macht: annehmen
+    // Unangenehmes mit Macht: Annäherung ans Hindernis; ohne Macht: Rückzug
     expect(drive(at({ V: -0.8, M: 0.8 }), opts).A).toBeGreaterThan(0);
     expect(drive(at({ V: -0.8, M: -0.8 }), opts).A).toBeLessThan(0);
     // Angenehmes erweitert; Schlechtes wird anderen zugeschrieben

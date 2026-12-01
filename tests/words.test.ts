@@ -36,8 +36,8 @@ function coordinateChecksum() {
 }
 
 describe('Wörter: Daten', () => {
-  it('Koordinaten sind festgeschrieben (Commit 43d8006, vor F5). Wer hier ändert, begründet es im Plan.', () => {
-    expect(coordinateChecksum()).toBe('a8fc1629');
+  it('Koordinaten sind für Fassung 2 festgeschrieben (Fassung 1 unter Commit 43d8006 war a8fc1629). Wer hier ändert, begründet es im Plan.', () => {
+    expect(coordinateChecksum()).toBe('878eb5e7');
   });
 
   it('ids sind eindeutig, Koordinaten liegen im Bereich der Achsen', () => {
@@ -113,12 +113,14 @@ describe('Wörter: Aussagen der Ansicht (dict.words.findings)', () => {
   it('die Wörter liegen enger als gleichmäßig verteilte Punkte', () => {
     expect(medianNearest(WORDS.map((w) => w.coords))).toBeLessThan(medianNearest(uniformPoints(WORDS.length)));
   });
-  it('Urteile über andere liegen dichter als Gefühle; den meisten liegt die Einsamkeit am nächsten', () => {
+  it('Urteile über andere liegen dichter als Gefühle; am häufigsten liegt ihnen die Einsamkeit am nächsten', () => {
     const d = densityByKind();
     expect(d.urteil).toBeGreaterThan(d.gefuehl);
     const urteile = WORDS.filter((w) => w.kind === 'urteil');
-    const lonely = urteile.filter((w) => nearestCatalog(w).id === 'einsamkeit').length;
-    expect(lonely).toBeGreaterThan(urteile.length / 2);
+    const counts: Record<string, number> = {};
+    for (const w of urteile) counts[nearestCatalog(w).id] = (counts[nearestCatalog(w).id] ?? 0) + 1;
+    const topCount = Math.max(...Object.values(counts));
+    expect(counts.einsamkeit).toBe(topCount);
   });
   it('alle Familien liegen enger beieinander als zu den anderen; die Überraschung am lockersten', () => {
     const fam = familyCohesion();
@@ -129,11 +131,11 @@ describe('Wörter: Aussagen der Ansicht (dict.words.findings)', () => {
   it('kaum zwei Wörter fallen auf denselben Punkt', () => {
     expect(closePairs(WORDS, SAME_POINT).length).toBeLessThanOrEqual(2);
   });
-  it('keine Familie ist abgegrenzt: in jeder hat mindestens ein Wort den nächsten Nachbarn in einer anderen; am häufigsten bei der Angst', () => {
+  it('keine Familie ist abgegrenzt: in jeder hat mindestens ein Wort den nächsten Nachbarn in einer anderen; am häufigsten bei Traurigkeit und Angst', () => {
     const cross = crossFamilyNeighbours();
     expect(cross.every((c) => c.crossing >= 1)).toBe(true);
     const most = [...cross].sort((a, b) => b.crossing / b.words - a.crossing / a.words)[0];
-    expect(most.family).toBe('angst');
+    expect(['traurigkeit', 'angst']).toContain(most.family);
   });
   it('die Überraschung enthält angenehme und unangenehme Wörter', () => {
     const surprise = WORDS.filter((w) => w.wheel?.some((p) => p.family === 'ueberraschung'));

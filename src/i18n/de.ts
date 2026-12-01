@@ -166,13 +166,13 @@ export const de: Dictionary = {
     },
     A: {
       name: 'Richtung',
-      question: 'Wohin richtet sich die Kraft?',
-      left: 'nach innen (annehmen)',
-      mid: 'im Gleichgewicht',
-      right: 'nach außen (verändern)',
-      levels: ['ganz nach innen', 'eher nach innen', 'im Gleichgewicht', 'eher nach außen', 'ganz nach außen'],
-      picture: 'Strömung: Die Teilchen fließen nach innen, kreisen oder drängen nach außen; auch die Funken des Kampfs folgen dieser Richtung. Die Richtung färbt nicht, damit Mut und Wut nicht gleich aussehen.',
-      basis: 'Frijda 1986'
+      question: 'Weiche ich zurück oder gehe ich darauf zu?',
+      left: 'Rückzug',
+      mid: 'verharren',
+      right: 'Annäherung',
+      levels: ['starker Rückzug', 'eher Rückzug', 'verharren', 'eher Annäherung', 'starke Annäherung'],
+      picture: 'Strömung: Bei Rückzug fließen die Teilchen nach innen, bei Verharren kreisen sie ruhig, bei Annäherung drängen sie nach außen; auch die Funken des Kampfs folgen dieser Richtung. Die Richtung färbt nicht, damit Mut und Wut nicht gleich aussehen.',
+      basis: 'Schneirla 1959; Jack u. a. 2014; Frijda 1986'
     },
     T: {
       name: 'Zeitrichtung',
@@ -256,7 +256,7 @@ export const de: Dictionary = {
         steps: [
           { title: 'Wut', text: 'Roter, kantiger Strahl auf den anderen. Die Kraft will die Welt zwingen.' },
           { title: 'Kipppunkt', text: 'Der Widerstand ist nicht zu brechen. Der Strahl bricht ab, die Kraft verliert ihre Richtung.' },
-          { title: 'Trauer', text: 'Gleicher Schmerz, aber die Kraft sinkt nach innen: blau, langsam, mit Nachbildern der Vergangenheit.' }
+          { title: 'Trauer', text: 'Gleicher Schmerz, aber der Impuls dreht in stillen Rückzug nach innen: blau, langsam, mit Nachbildern der Vergangenheit.' }
         ]
       },
       exp_b: {
@@ -356,7 +356,7 @@ export const de: Dictionary = {
     descriptions: {
       einfach: 'Lebt im Jetzt, kennt nur die Nächsten und hat kein Bild von sich selbst. Furcht, Wut, Ekel oder Neugier sind möglich, Freude nur in engerer Form, Schuld oder Hoffnung nicht.',
       saeuger: 'Lebt in einer Gruppe, erinnert sich und erwartet für kurze Zeit. Ohne ausgeprägtes Selbstbild fehlen Schuld, Scham und Stolz; was alle einschließt, bleibt unerreichbar.',
-      mensch: 'Alle 42 Lagen sind erreichbar, auch die synthetischen. Aber ein Körper ermüdet: Hohe Energie lässt sich nicht lange halten.',
+      mensch: 'Alle 47 Lagen sind erreichbar, auch die synthetischen. Aber ein Körper ermüdet: Hohe Energie lässt sich nicht lange halten.',
       ki: 'Dieselben Lagen wie beim Menschen, aber ohne Körper: Die Reserve leert sich nicht. Ob dabei etwas empfunden wird, ist offen.',
       super: 'Wie eine KI ohne Körper, dazu tausende andere, ein Horizont von Jahrhunderten und verteilte Kerne. Ein Gedankenexperiment: dieselben Gefühle, anders getragen.'
     },
@@ -398,7 +398,7 @@ export const de: Dictionary = {
       open: 'Ob dabei etwas erlebt wird, ist offen; so würde sie es ausdrücken.'
     },
     describe: {
-      direction: { hinnehmen: 'nimmt hin', abwarten: 'wartet ab', veraendern: 'will etwas ändern' },
+      direction: { rueckzug: 'zieht sich zurück', verharren: 'verharrt', annaeherung: 'nähert sich' },
       neigung: '{v}, {e}, {a}',
       zwischen: 'zwischen {a} und {b}'
     }
@@ -439,11 +439,11 @@ export const de: Dictionary = {
       pairsHeading: 'Sehr nahe Paare (Abstand unter {d})',
       pairItem: '{a} und {b}: Abstand {d}',
       denseHeading: 'Wo die Wörter dicht liegen',
-      denseText: 'Urteile über andere liegen in dichteren Gegenden als Gefühle: Ein Urteil hat im Mittel {u} andere Wörter im Abstand unter {r}, ein Gefühl {g}. Das beruht auf nur {n} Urteilen. Was sie unterscheidet, ist vor allem, was der andere getan hat; nach unserer Setzung ist das keine Achse des Gefühls. Im Katalog liegt den meisten Urteilen die Einsamkeit am nächsten.',
+      denseText: 'Urteile über andere liegen in dichteren Gegenden als Gefühle: Ein Urteil hat im Mittel {u} andere Wörter im Abstand unter {r}, ein Gefühl {g}. Das beruht auf nur {n} Urteilen. Was sie unterscheidet, ist vor allem, was der andere getan hat; nach unserer Setzung ist das keine Achse des Gefühls. Im Katalog liegt ihnen am häufigsten die Einsamkeit am nächsten, bei akuter Gefahr oder Abwertung auch Furcht oder Ekel.',
       farHeading: 'Am weitesten vom Katalog',
       farItem: '{word}: am nächsten {name}, Abstand {d}',
       familiesHeading: 'Halten die Familien des Rads zusammen?',
-      familiesText: 'Verglichen wird der mittlere Abstand innerhalb einer Familie mit dem Abstand zu den Wörtern der anderen Familien. Jede Familie liegt im Mittel enger beieinander als zu den anderen. Abgegrenzt ist trotzdem keine: In jeder Familie liegt bei einigen Wörtern der nächste Nachbar in einer anderen Familie, am häufigsten bei der Angst. Nach dem mittleren Abstand am lockersten ist die Überraschung; sie enthält angenehme und unangenehme Wörter.',
+      familiesText: 'Verglichen wird der mittlere Abstand innerhalb einer Familie mit dem Abstand zu den Wörtern der anderen Familien. Jede Familie liegt im Mittel enger beieinander als zu den anderen. Abgegrenzt ist trotzdem keine: In jeder Familie liegt bei einigen Wörtern der nächste Nachbar in einer anderen Familie, am häufigsten bei der Traurigkeit und der Angst. Nach dem mittleren Abstand am lockersten ist die Überraschung; sie enthält angenehme und unangenehme Wörter.',
       familyItem: '{family}: innerhalb {w}, zu den anderen {b}; bei {c} von {n} Wörtern liegt der nächste Nachbar in einer anderen Familie',
       gapsHeading: 'Wo die Lücken liegen',
       gapsText: 'Die {n} größten Lücken liegen alle in Ecken des Raums, wo jede Achse an ihrem Rand steht. Ob dort Gefühle fehlen oder die Kombination nicht zusammenpasst, soll der nächste Schritt klären: welche Zustände stabil sind.'
@@ -585,8 +585,8 @@ export const de: Dictionary = {
       },
       strom: {
         name: 'Teilchen mit Schweif',
-        meaning: 'Die frei verfügbare Energie. Sie fließt nach innen, kreist oder drängt nach außen (Richtung); die Schweife zeigen, wohin.',
-        basis: 'Handlungstendenzen: Frijda 1986'
+        meaning: 'Die frei verfügbare Energie. Sie fließt bei Rückzug nach innen, kreist beim Verharren oder drängt bei Annäherung nach außen (Richtung); die Schweife zeigen, wohin.',
+        basis: 'Annäherung und Rückzug: Schneirla 1959; Frijda 1986'
       },
       zeit: {
         name: 'Erinnerungsspur',

@@ -167,14 +167,14 @@ export const en: Dictionary = {
     },
     A: {
       name: 'Direction',
-      question: 'Where is the force aimed?',
-      left: 'inward (accept)',
-      mid: 'balanced',
-      right: 'outward (change)',
-      levels: ['fully inward', 'rather inward', 'balanced', 'rather outward', 'fully outward'],
+      question: 'Do I pull back or move closer?',
+      left: 'withdrawal',
+      mid: 'hold still',
+      right: 'approach',
+      levels: ['strong withdrawal', 'rather withdrawal', 'hold still', 'rather approach', 'strong approach'],
       picture:
-        'Flow: the particles stream inwards, circle or push outwards; the sparks of fighting follow this direction too. Direction does not colour, so that courage and anger do not look alike.',
-      basis: 'Frijda 1986'
+        'Flow: when withdrawing, the particles stream inwards; when holding still, they circle; when approaching, they push outwards; the sparks of fighting follow this direction too. Direction does not colour, so that courage and anger do not look alike.',
+      basis: 'Schneirla 1959; Jack et al. 2014; Frijda 1986'
     },
     T: {
       name: 'Time focus',
@@ -260,7 +260,7 @@ export const en: Dictionary = {
         steps: [
           { title: 'Anger', text: 'A red, angular beam at the other person. The force wants to bend the world.' },
           { title: 'Tipping point', text: 'The resistance cannot be broken. The beam breaks off and the force loses its direction.' },
-          { title: 'Sadness', text: 'The same pain, but the force sinks inward: blue, slow, with afterimages of the past.' }
+          { title: 'Sadness', text: 'The same pain, but the impulse turns into quiet withdrawal: blue, slow, with afterimages of the past.' }
         ]
       },
       exp_b: {
@@ -360,7 +360,7 @@ export const en: Dictionary = {
     descriptions: {
       einfach: 'Lives in the present, knows only those closest and has no image of itself. Fear, anger, disgust or curiosity are possible, joy only in a narrower form, guilt or hope not at all.',
       saeuger: 'Lives in a group, remembers and expects for a short while. Without a developed self-image, guilt, shame and pride are missing; whatever includes everyone stays out of reach.',
-      mensch: 'All 42 states can be reached, including the synthetic ones. But a body tires: high energy cannot be held for long.',
+      mensch: 'All 47 states can be reached, including the synthetic ones. But a body tires: high energy cannot be held for long.',
       ki: 'The same states as for a human, but without a body: the reserve does not drain. Whether anything is felt in the process is an open question.',
       super: 'Like an AI without a body, plus thousands of others, a horizon of centuries and distributed cores. A thought experiment: the same feelings, carried differently.'
     },
@@ -402,7 +402,7 @@ export const en: Dictionary = {
       open: 'Whether anything is experienced is open; this is how it would express it.'
     },
     describe: {
-      direction: { hinnehmen: 'accepts', abwarten: 'waits', veraendern: 'wants to change something' },
+      direction: { rueckzug: 'withdraws', verharren: 'holds still', annaeherung: 'approaches' },
       neigung: '{v}, {e}, {a}',
       zwischen: 'between {a} and {b}'
     }
@@ -443,11 +443,11 @@ export const en: Dictionary = {
       pairsHeading: 'Very close pairs (distance below {d})',
       pairItem: '{a} and {b}: distance {d}',
       denseHeading: 'Where the words are dense',
-      denseText: 'Judgements of others sit in denser areas than feelings: on average a judgement has {u} other words closer than {r}, a feeling {g}. This rests on only {n} judgements. What sets them apart is mainly what the other person did; by our assumption, that is not an axis of the feeling. In the catalogue, loneliness lies closest to most of the judgements.',
+      denseText: 'Judgements of others sit in denser areas than feelings: on average a judgement has {u} other words closer than {r}, a feeling {g}. This rests on only {n} judgements. What sets them apart is mainly what the other person did; by our assumption, that is not an axis of the feeling. In the catalogue, loneliness lies closest most often, and fear or disgust for acute threat or repulsion.',
       farHeading: 'Furthest from the catalogue',
       farItem: '{word}: closest is {name}, distance {d}',
       familiesHeading: 'Do the families of the wheel hold together?',
-      familiesText: 'The average distance within a family is compared with the distance to the words of the other families. On average every family is closer together than to the others. Still, none is bounded: in every family, some words have their nearest neighbour in another family, most often in fear. By average distance, surprise is the loosest; it contains pleasant and unpleasant words.',
+      familiesText: 'The average distance within a family is compared with the distance to the words of the other families. On average every family is closer together than to the others. Still, none is bounded: in every family, some words have their nearest neighbour in another family, most often in sadness and fear. By average distance, surprise is the loosest; it contains pleasant and unpleasant words.',
       familyItem: '{family}: within {w}, to the others {b}; for {c} of {n} words the nearest neighbour is in another family',
       gapsHeading: 'Where the gaps are',
       gapsText: 'The {n} largest gaps all lie in corners of the space, where every axis is at its edge. Whether feelings are missing there or the combination does not hang together is for the next step to settle: which states are stable.'
@@ -589,8 +589,8 @@ export const en: Dictionary = {
       },
       strom: {
         name: 'Particles with tails',
-        meaning: 'The freely available energy. It flows inwards, circles or pushes outwards (direction); the tails show where to.',
-        basis: 'Action tendencies: Frijda 1986'
+        meaning: 'The freely available energy. It flows inwards in withdrawal, circles when holding still, or pushes outwards in approach (direction); the tails show where to.',
+        basis: 'Approach and withdrawal: Schneirla 1959; Frijda 1986'
       },
       zeit: {
         name: 'Memory trail',

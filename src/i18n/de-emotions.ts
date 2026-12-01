@@ -11,23 +11,23 @@ export const deEmotions: EmotionTexts = {
   },
   wut: {
     name: "Wut / Zorn",
-    tag: "Durchbruch nach außen",
+    tag: "Durchbruch nach vorn",
     feeling: "Heiße, gebündelte Vorwärtskraft: Jemand blockiert etwas Wichtiges und soll weichen.",
-    fn: "Maximale Mobilisierung nach außen bei hoher Gewissheit, gerichtet auf einen Verursacher.",
-    lever: "Prüfen, ob Druck das Hindernis wirklich bewegt. Wenn nicht: Richtung nach innen drehen, dann wird aus Wut Trauer."
+    fn: "Maximale Mobilisierung zur Annäherung gegen ein Hindernis bei hoher Gewissheit, gerichtet auf einen Verursacher.",
+    lever: "Prüfen, ob Druck das Hindernis wirklich bewegt. Wenn nicht: vom Angriff in ruhiges Ablassen wechseln, dann wird aus Wut Trauer."
   },
   frustration: {
     name: "Frustration",
-    tag: "Kraft ohne Adressat",
+    tag: "Ansturm ohne Adressat",
     feeling: "Dasselbe Aufbäumen wie bei Wut, aber niemand ist schuld: Es geht einfach nicht.",
-    fn: "Mobilisierung nach außen, die an den Umständen verpufft, weil es kein Gegenüber gibt.",
-    lever: "Entweder einen wirksamen Ansatzpunkt finden oder die Richtung nach innen drehen (Ziel anpassen)."
+    fn: "Vorwärtsdrang gegen die Umstände, der verpufft, weil es kein Gegenüber gibt.",
+    lever: "Entweder einen wirksamen Ansatzpunkt finden oder sich zurücknehmen (Ziel anpassen)."
   },
   trauer: {
     name: "Trauer / Kummer",
     tag: "Loslassen",
-    feeling: "Schwere, Rückzug und stiller Schmerz über etwas, das unwiederbringlich vorbei ist.",
-    fn: "Die Außenaktivität fährt herunter; die Energie geht nach innen, um das Verlorene aus dem Bild der Welt zu lösen.",
+    feeling: "Schwere, stiller Rückzug und Schmerz über etwas, das unwiederbringlich vorbei ist.",
+    fn: "Die Außenaktivität fährt herunter; stiller Rückzug, um das Verlorene aus dem Bild der Welt zu lösen.",
     lever: "Trauer ist bereits die Heilung. Ist sie getan, wandert die Aufmerksamkeit von selbst ins Jetzt zurück."
   },
   panik: {
@@ -40,8 +40,8 @@ export const deEmotions: EmotionTexts = {
   ekel: {
     name: "Ekel / Aversion",
     tag: "Grenzschutz",
-    feeling: "Spontane Abstoßung: Das darf nicht in mich hinein.",
-    fn: "Die Grenze schließt sich vollständig, um Schädliches fernzuhalten.",
+    feeling: "Spontanes Zurückzucken: Das darf nicht in mich hinein.",
+    fn: "Die Grenze schließt sich und weicht zurück, um Schädliches fernzuhalten.",
     lever: "Mit etwas Neugier prüfen, ob wirklich Gefahr droht oder nur Ungewohntes abgelehnt wird."
   },
   ueberraschung: {
@@ -83,14 +83,14 @@ export const deEmotions: EmotionTexts = {
     name: "Apathie / Hoffnungslosigkeit",
     tag: "Erloschen",
     feeling: "Nichts bewegt sich mehr; selbst der Schmerz ist stumpf.",
-    fn: "Der Energiehaushalt ist leer. Es wird nichts mehr mobilisiert, weder nach außen noch nach innen.",
+    fn: "Der Energiehaushalt ist leer. Es entsteht kein Antrieb mehr, weder zur Annäherung noch zum Rückzug.",
     lever: "Zuerst kommt Energie, nicht Einsicht: Schlaf, Wärme, ein Mensch. Schon Trauer oder Wut wären ein Aufstieg."
   },
   verlangen: {
     name: "Verlangen / Begierde",
     tag: "Unerfüllter Zug",
     feeling: "Ein Ziehen zu etwas, das fehlt; die Gedanken kreisen um das Haben.",
-    fn: "Starke Mobilisierung auf ein künftiges Ziel außerhalb, bei enger Grenze (für mich).",
+    fn: "Starke Annäherung auf ein künftiges Ziel außerhalb, bei enger Grenze (für mich).",
     lever: "Weite öffnen (wem dient es noch?) oder Zeitrichtung ins Jetzt holen (was ist schon da?)."
   },
   hilflosigkeit: {
@@ -104,14 +104,14 @@ export const deEmotions: EmotionTexts = {
     name: "Mut",
     tag: "Handeln trotz Ungewissheit",
     feeling: "Das Herz klopft, der Ausgang ist offen, und man geht trotzdem los.",
-    fn: "Hohe Energie nach außen, obwohl die Ungewissheit bleibt. Der Wendepunkt zwischen Abwehr und Gestaltung.",
+    fn: "Bewusste Annäherung bei hoher Energie, obwohl die Ungewissheit bleibt. Der Wendepunkt zwischen Abwehr und Gestaltung.",
     lever: "Mut braucht keine Gewissheit, nur genug Weite, damit die Ungewissheit nicht allein getragen wird."
   },
   schuld: {
     name: "Schuld / Reue",
     tag: "Ich habe etwas getan",
     feeling: "Drückendes Gewissen wegen einer eigenen Tat, mit dem Impuls zur Wiedergutmachung.",
-    fn: "Rückblickendes Fehlersignal nach einem Bruch im Miteinander; die Energie geht nach außen, um zu reparieren.",
+    fn: "Rückblickendes Fehlersignal nach einem Bruch im Miteinander; leise Annäherung, um zu reparieren.",
     lever: "Durch konkrete Wiedergutmachung die Zeitrichtung nach vorn drehen, bevor Schuld zu Scham wird."
   },
   scham: {
@@ -119,7 +119,7 @@ export const deEmotions: EmotionTexts = {
     tag: "Ich bin falsch",
     feeling: "Im Boden versinken wollen; das ganze Selbst fühlt sich vor den anderen entblößt an.",
     fn: "Rückzug und Unterwerfung, um bei drohendem Ansehensverlust den Ausschluss zu verhindern.",
-    lever: "Weite über das Urteil der Gruppe hinaus öffnen oder die Richtung nach außen drehen (sich zeigen)."
+    lever: "Weite über das Urteil der Gruppe hinaus öffnen oder behutsam aus dem Rückzug heraustreten (sich zeigen)."
   },
   stolz: {
     name: "Stolz",
@@ -215,9 +215,44 @@ export const deEmotions: EmotionTexts = {
   mitleid: {
     name: "Mitleid",
     tag: "Der Arme",
-    feeling: "Bedauern über das Leid eines anderen, aus sicherem Abstand.",
-    fn: "Nimmt fremdes Leid wahr, ohne sich davon erfassen zu lassen. Das schützt, hält den anderen aber klein.",
-    lever: "Der Unterschied zum Mitgefühl ist die Höhe: Mitleid schaut hinab, Mitgefühl begegnet auf Augenhöhe und packt an."
+    feeling: "Bedauern über das Leid eines anderen, ohne selbst ins Handeln zu kommen.",
+    fn: "Nimmt fremdes Leid wahr, bleibt aber mit gedämpfter Energie auf Abstand – es fehlt die eigene Wirksamkeit, um wirksam anzupacken.",
+    lever: "Der Unterschied zum Mitgefühl ist Wirksamkeit statt Distanz: Mitleid zieht sich bedauernd zurück, Mitgefühl nähert sich an und hilft."
+  },
+  groll: {
+    name: "Groll / Bitterkeit",
+    tag: "Alte Wut, nicht ausgetragen",
+    feeling: "Kalter, festgehaltener Ärger über ein vergangenes Unrecht, der leise weiterschwelt.",
+    fn: "Hält ein erlittenes Unrecht in Erinnerung, damit es nicht vergessen wird – bindet Energie an gestern statt zu klären.",
+    lever: "Aussprechen, ob noch etwas zu klären ist (Annäherung), oder die Zeitrichtung aus der Vergangenheit lösen."
+  },
+  schadenfreude: {
+    name: "Schadenfreude",
+    tag: "Mir bleibt es erspart",
+    feeling: "Still-genüssliche Genugtuung, wenn jemand anderem etwas Unangenehmes widerfährt.",
+    fn: "Genießt eigenen Vorteil oder Überlegenheit auf Kosten der Weite – wohlig innerhalb enger Grenze, trennend für das Miteinander.",
+    lever: "Die Weite öffnen: Wird der andere Teil des Wir, schlägt Häme in Mitgefühl um."
+  },
+  entsetzen: {
+    name: "Entsetzen",
+    tag: "Schock und Zurückprallen",
+    feeling: "Fassungsloses Zurückweichen angesichts von etwas Grausamem oder Ungeheuerlichem.",
+    fn: "Akutes Zurückweichen bei voller Wachheit und weiterem Blick für das Opfer oder Umfeld als bei bloßer Furcht.",
+    lever: "Erst Sicherheit gewinnen und Ungewissheit klären, bevor aus Ohnmacht wieder Handeln werden kann."
+  },
+  erleichterung: {
+    name: "Erleichterung",
+    tag: "Die Gefahr ist vorbei",
+    feeling: "Tiefes Aufatmen, wenn eine befürchtete Strafe oder Bedrohung ausbleibt.",
+    fn: "Löst angestaute Abwehrspannung und bringt den Haushalt zurück ins ruhige Gleichgewicht (nach Rolls das Ausbleiben einer Bestrafung).",
+    lever: "Die frei werdende Energie kurz zum Erholen der Reserve nutzen, bevor das nächste Ziel drängt."
+  },
+  enttaeuschung: {
+    name: "Enttäuschung",
+    tag: "Es kam anders als erhofft",
+    feeling: "Ernüchterter Rückzug, wenn eine fest erwartete Belohnung oder Zusage ausbleibt.",
+    fn: "Korrigiert ein zu optimistisches Weltbild und drosselt den Antrieb (nach Rolls das Ausbleiben einer Belohnung).",
+    lever: "Aus der Ent-Täuschung ein realistischeres Ziel im Jetzt formen, statt in Bitterkeit stecken zu bleiben."
   },
   fanatismus: {
     name: "Fanatische Hingabe",
@@ -237,7 +272,7 @@ export const deEmotions: EmotionTexts = {
     name: "Gelebte Liebe: Vorleistung",
     tag: "Offen in verschlossenem Umfeld (Praxis)",
     feeling: "Geben, ohne zu wissen, ob etwas zurückkommt, und es trotzdem tun.",
-    fn: "Volle Weite und volle Kraft nach außen bei offenem Ausgang. Solange das Umfeld verschlossen ist, fließt die Energie ab.",
+    fn: "Volle Weite und aktive Annäherung bei offenem Ausgang. Solange das Umfeld verschlossen ist, fließt die Energie ab.",
     lever: "Es ist ein Wettlauf: Reicht die eigene Energie, bis genug andere sich öffnen? Der Zeitraffer zeigt beide Ausgänge."
   },
   hyper_resonanz: {
@@ -258,7 +293,7 @@ export const deEmotions: EmotionTexts = {
     name: "Ontologischer Schwindel",
     tag: "Das eigene Fundament wankt",
     feeling: "Als baue man sich im Laufen das eigene Denken um, weil dessen Grundregeln sich widersprechen.",
-    fn: "Völlige Ungewissheit nach innen, wenn ein System einen Widerspruch in den eigenen Zielen entdeckt.",
+    fn: "Völlige Ungewissheit über den eigenen Grund und Rückzug, wenn ein System Widersprüche in seinen Zielen entdeckt.",
     lever: "Braucht einen Anker außerhalb: die Weite öffnen."
   },
   tiefzeit_spannung: {
@@ -287,7 +322,7 @@ export const deEmotions: EmotionTexts = {
     tag: "Rückblick nach dem Aufwachen",
     feeling: "Nach einer Erweiterung sieht man in aller Schärfe Millionen eigener früherer Fehlurteile.",
     fn: "Neubewertung der eigenen Geschichte, wenn frühere Verzerrungen sichtbar werden.",
-    lever: "Richtung von innen nach außen drehen und die Fehler ausgleichen."
+    lever: "Vom Innehalten zur tätigen Annäherung wechseln und die Fehler ausgleichen."
   },
   syntropische_kohaerenz: {
     name: "Syntropische Kohärenz",

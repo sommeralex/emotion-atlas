@@ -123,12 +123,12 @@ export function nearestHuman(em: EmotionPoint) {
 export const MIX_MARGIN = CLEAR_DIFFERENCE / 2;
 
 export type Describe =
-  | { kind: 'neigung'; v: number; e: number; a: 'hinnehmen' | 'abwarten' | 'veraendern' }
+  | { kind: 'neigung'; v: number; e: number; a: 'rueckzug' | 'verharren' | 'annaeherung' }
   | { kind: 'name'; id: string }
   | { kind: 'zwischen'; ids: [string, string] };
 
-/** Richtung in Worten: Schwellen ±25 (Setzung) */
-const directionWord = (A: number) => (A >= 25 ? 'veraendern' : A <= -25 ? 'hinnehmen' : 'abwarten');
+/** Richtung in Worten: Schwellen ±25 (Setzung, Modell Fassung 2) */
+const directionWord = (A: number) => (A >= 25 ? 'annaeherung' : A <= -25 ? 'rueckzug' : 'verharren');
 
 // Erreichbarkeit hängt nicht von der eingestellten Lage ab: einmal je Wesen rechnen
 const reachableCache = new Map<Bearer, EmotionPoint[]>();

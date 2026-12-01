@@ -38,7 +38,7 @@ describe('Kapazität des Trägers', () => {
     for (const id of ['furcht', 'wut', 'panik', 'ekel', 'neugier']) expect(reachable(id, 'einfach'), id).toBe(true);
   });
 
-  it('Befund: Menschen erreichen alle 42 Lagen, auch die synthetischen', () => {
+  it('Befund: Menschen erreichen alle 47 Lagen, auch die synthetischen', () => {
     expect(count('mensch')).toBe(EMOTIONS.length);
   });
 
@@ -70,7 +70,7 @@ describe('Kapazität des Trägers', () => {
 
   it('F3b: ein einfaches Tier unterscheidet Körper und Neigung, ein Mensch das Gefühl', () => {
     const wut = coordsOf(byId('wut'));
-    expect(describeAs(wut, 'einfach')).toEqual({ kind: 'neigung', v: levelIndex('V', wut.V), e: levelIndex('E', wut.E), a: 'veraendern' });
+    expect(describeAs(wut, 'einfach')).toEqual({ kind: 'neigung', v: levelIndex('V', wut.V), e: levelIndex('E', wut.E), a: 'annaeherung' });
     expect(describeAs(wut, 'mensch')).toEqual({ kind: 'name', id: 'wut' });
   });
 

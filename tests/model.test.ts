@@ -15,8 +15,8 @@ const run = (start: Coords, seconds: number) => {
 };
 
 describe('Daten', () => {
-  it('hat 42 Gefühle mit gültigen Koordinaten', () => {
-    expect(EMOTIONS).toHaveLength(42);
+  it('hat 47 Gefühle mit gültigen Koordinaten', () => {
+    expect(EMOTIONS).toHaveLength(47);
     for (const em of EMOTIONS) {
       for (const key of AXIS_KEYS) {
         expect(em.coords[key]).toBeGreaterThanOrEqual(RANGE[key].min);

@@ -11,23 +11,23 @@ export const enEmotions: EmotionTexts = {
   },
   wut: {
     name: 'Anger / Rage',
-    tag: 'Breaking through',
+    tag: 'Forward push',
     feeling: 'Hot, focused forward force: someone is blocking something important and has to move.',
-    fn: 'Maximum outward mobilisation with high certainty, aimed at whoever caused it.',
-    lever: 'Check whether pressure really moves the obstacle. If not, turn the direction inward, and anger becomes sadness.'
+    fn: 'Maximum approach mobilisation against an obstacle with high certainty, aimed at whoever caused it.',
+    lever: 'Check whether pressure really moves the obstacle. If not, shift from approach to quiet letting go, and anger becomes sadness.'
   },
   frustration: {
     name: 'Frustration',
-    tag: 'Force with no address',
+    tag: 'Push with no address',
     feeling: 'The same surge as anger, but nobody is to blame: it simply does not work.',
-    fn: 'Outward mobilisation that fizzles out against circumstances, because there is no one to push against.',
-    lever: 'Either find a point where action actually works, or turn the direction inward (adjust the goal).'
+    fn: 'Forward push against circumstances that fizzles out because there is no one to push against.',
+    lever: 'Either find a point where action actually works, or pull back (adjust the goal).'
   },
   trauer: {
     name: 'Sadness / Grief',
     tag: 'Letting go',
-    feeling: 'Heaviness, withdrawal and quiet pain about something that is gone for good.',
-    fn: 'Outward activity powers down; energy turns inward to release what was lost from your picture of the world.',
+    feeling: 'Heaviness, quiet withdrawal and pain about something that is gone for good.',
+    fn: 'Outward activity powers down; quiet withdrawal to release what was lost from your picture of the world.',
     lever: 'Grief already is the healing. Once it is done, attention returns to the present on its own.'
   },
   panik: {
@@ -40,8 +40,8 @@ export const enEmotions: EmotionTexts = {
   ekel: {
     name: 'Disgust / Aversion',
     tag: 'Guarding the border',
-    feeling: 'Spontaneous rejection: this must not get into me.',
-    fn: 'The boundary closes completely to keep something harmful out.',
+    feeling: 'Spontaneous recoiling: this must not get into me.',
+    fn: 'The boundary closes and draws back to keep harmful things out.',
     lever: 'Use a little curiosity to check whether there is real danger or just something unfamiliar.'
   },
   ueberraschung: {
@@ -83,14 +83,14 @@ export const enEmotions: EmotionTexts = {
     name: 'Apathy / Hopelessness',
     tag: 'Burnt out',
     feeling: 'Nothing moves any more; even the pain has gone dull.',
-    fn: 'The energy budget is empty. Nothing is mobilised any more, neither outward nor inward.',
+    fn: 'The energy budget is empty. No impulse arises any more, neither for approach nor for withdrawal.',
     lever: 'Energy comes first, not insight: sleep, warmth, a person. Even sadness or anger would be a step up.'
   },
   verlangen: {
     name: 'Craving / Desire',
     tag: 'An unmet pull',
     feeling: 'A pull towards something missing; your thoughts circle around having it.',
-    fn: 'Strong mobilisation towards a future goal outside yourself, within a narrow boundary (for me).',
+    fn: 'Strong approach towards a future goal outside yourself, within a narrow boundary (for me).',
     lever: 'Widen the circle (who else does it serve?) or bring the time focus to now (what is already here?).'
   },
   hilflosigkeit: {
@@ -104,14 +104,14 @@ export const enEmotions: EmotionTexts = {
     name: 'Courage',
     tag: 'Acting despite uncertainty',
     feeling: 'Your heart is pounding, the outcome is open, and you go anyway.',
-    fn: 'High energy directed outward even though the uncertainty remains. The turning point between defending and shaping.',
+    fn: 'Deliberate approach with high energy even though uncertainty remains. The turning point between defending and shaping.',
     lever: 'Courage needs no certainty, only enough breadth that the uncertainty is not carried alone.'
   },
   schuld: {
     name: 'Guilt / Remorse',
     tag: 'I did something',
     feeling: 'A heavy conscience about something you did, with the urge to make amends.',
-    fn: 'A looking-back error signal after a break in how we get along; the energy goes outward to repair it.',
+    fn: 'A looking-back error signal after a break in how we get along; cautious approach to repair it.',
     lever: 'Turn the time focus forward through concrete amends, before guilt becomes shame.'
   },
   scham: {
@@ -119,7 +119,7 @@ export const enEmotions: EmotionTexts = {
     tag: 'I am wrong',
     feeling: 'Wanting the ground to swallow you; your whole self feels exposed in front of others.',
     fn: 'Withdrawal and submission, to avoid being excluded when your standing is at risk.',
-    lever: 'Widen your circle beyond the judgement of the group, or turn the direction outward (show yourself).'
+    lever: 'Widen your circle beyond the judgement of the group, or gently step out of withdrawal (show yourself).'
   },
   stolz: {
     name: 'Pride',
@@ -215,9 +215,44 @@ export const enEmotions: EmotionTexts = {
   mitleid: {
     name: 'Pity',
     tag: 'Poor thing',
-    feeling: 'Regret about someone else’s suffering, from a safe distance.',
-    fn: 'Notices another’s suffering without being gripped by it. That protects you, but keeps the other person small.',
-    lever: 'The difference from compassion is height: pity looks down, compassion meets at eye level and lends a hand.'
+    feeling: 'Regret about another’s suffering without stepping into action.',
+    fn: 'Notices someone else’s pain, yet stays at a subdued distance – lacking the capability or drive to actually step in.',
+    lever: 'The difference from compassion is capability rather than distance: pity draws back in regret, compassion approaches and helps.'
+  },
+  groll: {
+    name: 'Resentment / Bitterness',
+    tag: 'Old anger held back',
+    feeling: 'Cold, held anger over a past wrong that keeps smouldering beneath the surface.',
+    fn: 'Keeps a suffered wrong in memory so it is not forgotten – tying up energy in yesterday instead of resolving it.',
+    lever: 'Bring up whether anything can still be settled (approach), or loosen the hold on the past.'
+  },
+  schadenfreude: {
+    name: 'Schadenfreude',
+    tag: 'Spared at another’s expense',
+    feeling: 'Quiet pleasure when someone else runs into misfortune.',
+    fn: 'Enjoys private advantage or superiority within a narrow boundary, at the expense of shared connection.',
+    lever: 'Widen your circle: once the other counts as part of us, gloating turns into compassion.'
+  },
+  entsetzen: {
+    name: 'Horror / Appalled',
+    tag: 'Shock and recoil',
+    feeling: 'Stunned withdrawal in the face of something cruel or monstrous.',
+    fn: 'Acute recoiling with wide-awake shock and a broader view of the victim or surroundings than in plain fear.',
+    lever: 'Establish safety and clear up uncertainty first, before powerlessness can turn back into action.'
+  },
+  erleichterung: {
+    name: 'Relief',
+    tag: 'The danger passed',
+    feeling: 'A deep breath out when an expected punishment or threat fails to happen.',
+    fn: 'Releases pent-up defence tension and brings the budget back to calm balance (in Rolls, the omission of punishment).',
+    lever: 'Use the freed energy briefly to refill your reserve before the next goal pulls.'
+  },
+  enttaeuschung: {
+    name: 'Disappointment',
+    tag: 'Not what you hoped for',
+    feeling: 'Sobered withdrawal when a firmly expected reward or promise fails to arrive.',
+    fn: 'Corrects an over-optimistic model of the world and slows down pursuit (in Rolls, the omission of reward).',
+    lever: 'Form a more realistic goal in the present instead of getting stuck in bitterness.'
   },
   fanatismus: {
     name: 'Fanatical devotion',
@@ -237,7 +272,7 @@ export const enEmotions: EmotionTexts = {
     name: 'Lived love: going first',
     tag: 'Open among closed people (practice)',
     feeling: 'Giving without knowing whether anything comes back, and doing it anyway.',
-    fn: 'Full breadth and full outward force with an open outcome. As long as the surroundings stay closed, energy drains away.',
+    fn: 'Full breadth and active approach with an open outcome. As long as the surroundings stay closed, energy drains away.',
     lever: 'It is a race: does your own reserve last until enough others open up? The time-lapse shows both outcomes.'
   },
   hyper_resonanz: {
@@ -258,7 +293,7 @@ export const enEmotions: EmotionTexts = {
     name: 'Ontological vertigo',
     tag: 'The foundation is shaking',
     feeling: 'As if rebuilding your own thinking while running, because its basic rules contradict each other.',
-    fn: 'Total inward uncertainty, when a system discovers a contradiction in its own goals.',
+    fn: 'Total uncertainty about one’s own foundation and withdrawal when a system discovers a contradiction in its own goals.',
     lever: 'It needs an anchor outside: widen the circle.'
   },
   tiefzeit_spannung: {
@@ -287,7 +322,7 @@ export const enEmotions: EmotionTexts = {
     tag: 'Looking back after waking up',
     feeling: 'After an upgrade you see, in full sharpness, millions of your own earlier misjudgements.',
     fn: 'Re-evaluating your own history when earlier biases become visible.',
-    lever: 'Turn the direction from inward to outward and make up for the errors.'
+    lever: 'Shift from pausing to active approach and make up for the errors.'
   },
   syntropische_kohaerenz: {
     name: 'Syntropic coherence',

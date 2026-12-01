@@ -57,9 +57,9 @@ export const RULES: Rule[] = [
   { id: 'M-H', axis: 'M', source: 'Smith & Ellsworth 1985: Gewissheit und Kontrolle gehen zusammen', term: (u) => -u.H },
   { id: 'M+A', axis: 'M', source: 'Lerner & Keltner 2001: Handeln (Wut) stärkt das Kontrollerleben', term: (u) => u.A },
   { id: 'M-Verlust', axis: 'M', source: 'Hobfoll 1989: Verlust an Ressourcen wiegt schwerer als Gewinn', term: (_u, ctx) => ctx.kLoss },
-  // Richtung (Antwort)
-  { id: 'A-Bewältigung', axis: 'A', source: 'Lazarus & Folkman 1984: bei Unangenehmem verändern, wenn man kann, annehmen, wenn nicht', term: (u) => neg(u) * u.M },
-  { id: 'A-Verursacher', axis: 'A', source: 'Frijda 1986; Lerner & Keltner 2001: Unangenehmes durch andere richtet die Kraft auf sie', term: (u) => neg(u) * pos(u.C) },
+  // Richtung (Antwort; Fassung 2: Rückzug / verharren / Annäherung)
+  { id: 'A-Bewältigung', axis: 'A', source: 'Schneirla 1959; Lazarus & Folkman 1984: bei Unangenehmem Annäherung ans Hindernis mit Macht, Rückzug ohne Macht', term: (u) => neg(u) * u.M },
+  { id: 'A-Verursacher', axis: 'A', source: 'Frijda 1986; Lerner & Keltner 2001: Unangenehmes durch andere richtet Annäherung gegen sie', term: (u) => neg(u) * pos(u.C) },
   { id: 'A-Ziel', axis: 'A', source: 'Carver & Scheier 1998; Gable & Harmon-Jones 2008: Angenehmes in der Zukunft zieht an', term: (u) => pos(u.V) * pos(u.T) },
   // Ungewissheit (Lage)
   { id: 'H-M', axis: 'H', source: 'Smith & Ellsworth 1985: Kontrolle macht vorhersehbar', term: (u) => -u.M },

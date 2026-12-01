@@ -229,7 +229,7 @@ export interface Dictionary {
     };
     /** Wie ein Wesen den Zustand unterscheidet (src/model/bearer.ts, describeAs) */
     describe: {
-      direction: Record<'hinnehmen' | 'abwarten' | 'veraendern', string>;
+      direction: Record<'rueckzug' | 'verharren' | 'annaeherung', string>;
       /** {v}, {e}, {a}: Valenz und Energie in den Stufen der Achsen, dazu die Richtung */
       neigung: string;
       /** {a}, {b} */
