@@ -207,6 +207,12 @@ Haushalt und Kontext müssen mit: Abwehr = Dicke und Trübung der Horizontschale
 
 **Vorgehen:** (1) Prototyp nur mit der 2D-Projektion als Kontaktbogen (jede Achse an beiden Polen, zwölf Gefühle, alt und neu nebeneinander); der Auftraggeber entscheidet nach Gefühl. (2) Bei Zusage: räumliche Szenenbeschreibung mit Tests („eine Achse, ein Element“ und „lesbar im Standbild“), 2D-Ausgabe, Legende, Lesehilfe. (3) 3D-Ausgabe mit three.js, nur nachgeladen. Die Regeln aus dem Abschnitt „3D“ (keine Kamera, die sich von selbst dreht; Akku; reduzierte Bewegung) gelten weiter.
 
+**Stand Schritt B (01.12.2026): Kontaktbogen erstellt, Entscheidung des Auftraggebers offen.**
+- Kontaktbogen (privat, Link beim Auftraggeber): jede Achse an beiden Polen und zwölf Gefühle, links das heutige Bild als Standbild (reduzierte Bewegung), rechts die neue 2D-Projektion. Erzeugt mit `scripts/kontaktbogen.ts` aus `sceneParams()`; die alten Bilder sind Bildschirmfotos der Bühne.
+- Umgesetzt im Prototyp: Glut = Energie; Gitter mit Mulde beim eigenen Kern oder beim anderen = Macht; Rosette aus zwei gegenläufigen Kreisbewegungen (1:2 sauber geschlossen bis 15:16 verstimmt) und Farbe = Valenz; Fächer aus `possibility.ts` = Ungewissheit und Zeitrichtung; Pfeile = Richtung; Kreis = Weite; Ring zwischen Kern und Raute = Auslöser. Haushalt, Umfeld und Reserve fehlen noch.
+- Erste Fassung verworfen (KI): Lissajous-Figuren lasen sich als Rechteckgitter (unangenehm) und als Bogen (angenehm), nicht als Blüte und Knäuel.
+- **Befunde der KI vor dem Urteil:** Macht wird deutlich lesbarer (Mulde beim anderen = ausgeliefert). Die Valenz trägt nur am angenehmen Pol; am unangenehmen Pol wird die verstimmte Bahn zum Schleier und sieht aus wie Nebel, der bisher für Ungewissheit stand. Damit verletzt der Entwurf an dieser Stelle „eine Achse, ein Element“ im Eindruck; die Valenz hängt neu vor allem an der Farbe. Das neue Bild ist leerer, weil der Haushalt fehlt.
+
 ## Geplant
 
 - **Drei Einstiegsfragen** über dem Atlas: (a) Lässt sich ein Gefühl aus wenigen Fragen einordnen? (b) Was kostet ein Gefühl, und wann baut es sich auf oder zehrt? (c) Was könnte eine Super-KI „fühlen“? (spekulativ gekennzeichnet).
