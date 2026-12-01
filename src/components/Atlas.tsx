@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   BatteryMedium,
@@ -63,7 +63,8 @@ import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
 import { LanguageSwitch, SiteNav, ThemeSwitch } from './HeaderControls';
 import { Legend, XrayToggle, xrayLabels } from './Legend';
-import { BEARERS, CAPACITY, reachability, withinCapacity, type Bearer } from '@/model/bearer';
+import { BEARERS, CAPACITY, compareBearers, reachability, withinCapacity, type Bearer, type Describe } from '@/model/bearer';
+import type { ProfileKey } from '@/i18n/types';
 import { useSound } from './useSound';
 import { Segmented } from './Segmented';
 import { TabList, panelId, tabId } from './Tabs';
@@ -81,6 +82,8 @@ const ICONS: Record<Key, LucideIcon> = {
   R: Users,
   K: BatteryMedium
 };
+
+const PROFILE_KEYS: ProfileKey[] = ['selbstbild', 'zeit', 'weite', 'unterscheidung', 'koerper', 'erleben'];
 
 // Farben der Haushaltsanteile als Tokens (globals.css), gleich in beiden Schemata gut lesbar
 const BUDGET_COLORS = { shell: 'bg-budget-shell', fog: 'bg-budget-fog', fight: 'bg-budget-fight', leak: 'bg-budget-leak', avail: 'bg-budget-avail' } as const;
@@ -149,6 +152,14 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
   const capacity = CAPACITY[bearer];
   const feltCoords = useMemo(() => withinCapacity(felt(coords, habit), bearer), [coords, habit, bearer]);
   const limitedAxes = (['B', 'T', 'C'] as const).filter((key) => withinCapacity(coords, bearer)[key] !== coords[key]);
+  // F3b: derselbe Zustand für alle Wesen
+  const comparison = useMemo(() => compareBearers(coords), [coords]);
+  const describeText = (d: Describe) => {
+    const t = dict.bearers.describe;
+    if (d.kind === 'neigung') return fmt(t.neigung, { v: dict.axes.V.levels[d.v], e: dict.axes.E.levels[d.e], a: t.direction[d.a] });
+    if (d.kind === 'name') return dict.emotions[d.id].name;
+    return fmt(t.zwischen, { a: dict.emotions[d.ids[0]].name, b: dict.emotions[d.ids[1]].name });
+  };
   const drawRef = useRef<Coords>(feltCoords);
   const bearerRef = useRef({ body: capacity.body, scale: capacity.scale });
   useEffect(() => {
@@ -634,7 +645,53 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                     {fmt(dict.bearers.limited, { list: limitedAxes.map((key) => dict.bearers.limits[key]).join(', ') })}
                   </p>
                 )}
+                <h3 className="mt-3 text-xs font-semibold text-ink">{dict.bearers.profile.heading}</h3>
+                <dl className="mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs leading-relaxed">
+                  {PROFILE_KEYS.map((key) => (
+                    <Fragment key={key}>
+                      <dt className="text-muted">{dict.bearers.profile.labels[key]}</dt>
+                      <dd className="min-w-0 break-words hyphens-auto text-ink-2">
+                        {key === 'erleben' ? dict.bearers.profile.experience[capacity.experience] : dict.bearers.profile.values[key][bearer]}
+                      </dd>
+                    </Fragment>
+                  ))}
+                </dl>
+                <details className="mt-2 text-xs">
+                  <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-accent">{dict.bearers.profile.sourcesHeading}</summary>
+                  <dl className="space-y-1.5 leading-relaxed">
+                    {PROFILE_KEYS.map((key) => (
+                      <div key={key}>
+                        <dt className="font-semibold text-ink-2">{dict.bearers.profile.labels[key]}</dt>
+                        <dd className="min-w-0 break-words hyphens-auto text-muted">{dict.bearers.profile.sources[key]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
               </div>
+              <section aria-labelledby="compare-heading" className="rounded-2xl border border-line bg-surface p-4">
+                <h2 id="compare-heading" className="text-sm font-semibold text-ink">
+                  {dict.bearers.compare.heading}
+                </h2>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted">{dict.bearers.compare.note}</p>
+                <ul className="mt-2 space-y-1.5">
+                  {comparison.map((row) => (
+                    <li
+                      key={row.bearer}
+                      className={`rounded-xl border px-3 py-2 ${row.bearer === bearer ? 'border-warm bg-warm-soft' : 'border-line bg-sunken'}`}
+                    >
+                      <p className="text-xs font-semibold text-ink">
+                        {dict.bearers.names[row.bearer]}
+                        {row.bearer === bearer && <span className="ml-1 font-normal text-muted">{dict.bearers.compare.chosen}</span>}
+                      </p>
+                      <p className="min-w-0 break-words hyphens-auto text-xs leading-snug text-ink-2">{describeText(row.describe)}</p>
+                      {CAPACITY[row.bearer].experience === 'offen' && <p className="text-[11px] italic text-muted">{dict.bearers.compare.open}</p>}
+                      <p className="text-[11px] text-muted">
+                        {fmt(dict.bearers.compare.reserve, { p: fmt(dict.format.percent, { p: Math.round(row.reserve).toLocaleString(lang) }) })}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             </div>
 
             {/* ABLÄUFE: Zeitraffer und Übergänge */}

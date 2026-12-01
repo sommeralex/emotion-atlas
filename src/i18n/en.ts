@@ -366,7 +366,46 @@ export const en: Dictionary = {
     },
     status: { begrenzt: 'in a narrower form', nicht: 'out of reach' },
     limits: { B: 'breadth', T: 'time horizon', C: 'self-image' },
-    limited: 'Limited for this being: {list}. The picture shows the limited state.'
+    limited: 'Limited for this being: {list}. The picture shows the limited state.',
+    profile: {
+      heading: 'Profile of this being',
+      labels: { selbstbild: 'Self-image', zeit: 'Time horizon', weite: 'Breadth', unterscheidung: 'Differentiation', koerper: 'Body', erleben: 'Experience' },
+      values: {
+        selbstbild: { einfach: 'none', saeuger: 'in its beginnings', mensch: 'yes', ki: 'a model of itself', super: 'a model of itself' },
+        zeit: { einfach: 'the present', saeuger: 'a little ahead and back', mensch: 'free', ki: 'free', super: 'centuries' },
+        weite: { einfach: 'only those closest', saeuger: 'the group', mensch: 'up to everyone', ki: 'up to everyone', super: 'thousands at once' },
+        unterscheidung: {
+          einfach: 'body and tendency (level 2 of 5)',
+          saeuger: 'single feelings (level 3)',
+          mensch: 'up to blends (up to level 5), differing from person to person',
+          ki: 'blends, at least in what it expresses',
+          super: 'blends, at least in what it expresses'
+        },
+        koerper: { einfach: 'tires', saeuger: 'tires', mensch: 'tires', ki: 'does not tire', super: 'does not tire' }
+      },
+      experience: { sicher: 'certain', gestuetzt: 'well supported', moeglich: 'a realistic possibility', offen: 'open' },
+      sourcesHeading: 'What the values are based on',
+      sources: {
+        selbstbild: 'Seeing oneself as the cause: needed for guilt, shame and pride. Great apes, dolphins, elephants and magpies pass the mirror test (to be checked); children at about 15 to 24 months (Lewis).',
+        zeit: 'Connection across time: remembering and planning ahead (Birch, Schnell & Clayton 2020).',
+        weite: 'How many others one can keep in view; in mammals limited by the size of the group (Dunbar, to be checked).',
+        unterscheidung: 'Levels of emotional awareness (Lane & Schwartz 1987): body, tendency to act, single feeling, blend, blend of blends. Humans, too, differentiate more or less finely.',
+        koerper: 'A body tires: high energy drains the reserve. Without a body, this brake is missing.',
+        erleben: 'Whether it feels like something is not calculated by the model. Mammals and birds: well supported; fish, decapod crustaceans, octopuses, insects: a realistic possibility (New York Declaration 2024); AI: open (Butlin, Long and others, to be checked).'
+      }
+    },
+    compare: {
+      heading: 'The same state, different beings',
+      note: 'How each being would tell the set state apart, and how much reserve remains after one minute of model time. The calculation uses the state the being can reach; if it cannot reach it, the number applies to the limited state. Without a body, exhaustion is missing as a brake, however clever a being is. Levels and thresholds are our choices.',
+      reserve: 'Reserve after one minute: {p}',
+      chosen: '(selected)',
+      open: 'Whether anything is experienced is open; this is how it would express it.'
+    },
+    describe: {
+      direction: { hinnehmen: 'accepts', abwarten: 'waits', veraendern: 'wants to change something' },
+      neigung: '{v}, {e}, {a}',
+      zwischen: 'between {a} and {b}'
+    }
   },
   format: {
     percent: '{p}%',

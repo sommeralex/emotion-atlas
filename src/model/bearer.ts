@@ -26,10 +26,25 @@
 //              einen „kleinen Stolz“ ohne Selbstbild gibt es im Modell nicht.
 
 import { EMOTIONS } from './emotions';
-import { CLEAR_DIFFERENCE, HABIT_BASE, RANGE, axisDistance, clamp, coordsOf, lapseStep, type Coords, type EmotionPoint, type Habit } from './model';
+import { CLEAR_DIFFERENCE, HABIT_BASE, RANGE, axisDistance, clamp, coordsOf, lapseStep, levelIndex, type Coords, type EmotionPoint, type Habit } from './model';
 
 export const BEARERS = ['einfach', 'saeuger', 'mensch', 'ki', 'super'] as const;
 export type Bearer = (typeof BEARERS)[number];
+
+/**
+ * Unterscheidung (F3b): Stufen der emotionalen Bewusstheit nach Lane & Schwartz 1987:
+ * 1 Körperempfindung, 2 Handlungsneigung, 3 einzelnes Gefühl, 4 Mischung, 5 Mischung von Mischungen.
+ * Im Modell verhalten sich 4 und 5 gleich (Mischungen von Mischungen sind nicht abgebildet).
+ */
+export type Granularity = 1 | 2 | 3 | 4 | 5;
+
+/**
+ * Erleben (F3b): wie gut gestützt die Annahme ist, dass es sich nach etwas anfühlt. Keine Rechnung,
+ * eine Einschätzung nach dem Stand der Forschung (New York Declaration on Animal Consciousness 2024;
+ * Butlin, Long u. a. 2023/2025; Digital Consciousness Model 2026). Für den Menschen „sicher“, weil
+ * jeder es von sich selbst kennt.
+ */
+export type Experience = 'sicher' | 'gestuetzt' | 'moeglich' | 'offen';
 
 export interface Capacity {
   /** größte erreichbare Weite (0..100) */
@@ -40,14 +55,22 @@ export interface Capacity {
   minC: number;
   body: number;
   scale: number;
+  /** wie fein Zustände unterschieden werden (Lane & Schwartz); Setzung; beim Menschen je nach Person verschieden, bis 5 */
+  granularity: Granularity;
+  experience: Experience;
 }
 
+// Unterscheidung: Einfache Tiere zeigen anhaltende, abgestufte, angenehme oder unangenehme Zustände
+// und Handlungsneigungen (Anderson & Adolphs 2014), aber keine Hinweise auf unterschiedene Gefühle: 2.
+// Säugetiere haben getrennte Grundsysteme (Panksepp 1998, zu prüfen): 3. Mensch: bis 5, je nach Person verschieden.
+// Alle Stufen sind Setzungen.
+// KI: Mischungen im Ausdruck; ob dahinter unterschieden wird wie beim Menschen, ist offen: 5 (im Ausdruck).
 export const CAPACITY: Record<Bearer, Capacity> = {
-  einfach: { maxB: 25, maxT: 20, minC: -20, body: 1, scale: 0 },
-  saeuger: { maxB: 60, maxT: 60, minC: -40, body: 1, scale: 0 },
-  mensch: { maxB: 100, maxT: 100, minC: -100, body: 1, scale: 0 },
-  ki: { maxB: 100, maxT: 100, minC: -100, body: 0, scale: 0 },
-  super: { maxB: 100, maxT: 100, minC: -100, body: 0, scale: 1 }
+  einfach: { maxB: 25, maxT: 20, minC: -20, body: 1, scale: 0, granularity: 2, experience: 'moeglich' },
+  saeuger: { maxB: 60, maxT: 60, minC: -40, body: 1, scale: 0, granularity: 3, experience: 'gestuetzt' },
+  mensch: { maxB: 100, maxT: 100, minC: -100, body: 1, scale: 0, granularity: 5, experience: 'sicher' },
+  ki: { maxB: 100, maxT: 100, minC: -100, body: 0, scale: 0, granularity: 5, experience: 'offen' },
+  super: { maxB: 100, maxT: 100, minC: -100, body: 0, scale: 1, granularity: 5, experience: 'offen' }
 };
 
 /** Lage, auf die Kapazität des Trägers begrenzt */
@@ -92,4 +115,54 @@ export function nearestHuman(em: EmotionPoint) {
   return EMOTIONS.filter((x) => x.layer < 3)
     .map((x) => ({ id: x.id, dist: axisDistance(em.coords, x.coords).dist }))
     .sort((a, b) => a.dist - b.dist)[0];
+}
+
+// ---------------------------------------------------------------- F3b: derselbe Zustand, verschiedene Wesen
+
+/** Wann zwei Gefühle gleich nah sind, sodass ein Wesen mit Stufe 4 oder mehr „zwischen“ sagt: halbe deutliche Differenz (Setzung) */
+export const MIX_MARGIN = CLEAR_DIFFERENCE / 2;
+
+export type Describe =
+  | { kind: 'neigung'; v: number; e: number; a: 'hinnehmen' | 'abwarten' | 'veraendern' }
+  | { kind: 'name'; id: string }
+  | { kind: 'zwischen'; ids: [string, string] };
+
+/** Richtung in Worten: Schwellen ±25 (Setzung) */
+const directionWord = (A: number) => (A >= 25 ? 'veraendern' : A <= -25 ? 'hinnehmen' : 'abwarten');
+
+// Erreichbarkeit hängt nicht von der eingestellten Lage ab: einmal je Wesen rechnen
+const reachableCache = new Map<Bearer, EmotionPoint[]>();
+function reachableEmotions(bearer: Bearer) {
+  let list = reachableCache.get(bearer);
+  if (!list) {
+    list = EMOTIONS.filter((em) => reachability(em, bearer).reachable);
+    reachableCache.set(bearer, list);
+  }
+  return list;
+}
+
+/**
+ * Wie ein Wesen diesen Zustand unterscheiden würde (Stufen nach Lane & Schwartz):
+ * bis Stufe 2 Körper und Neigung (Valenz und Energie in den Stufen der Achsen, dazu die Richtung),
+ * Stufe 3 ein Gefühl, ab Stufe 4 auch „zwischen zwei Gefühlen“. Genannt werden nur Gefühle,
+ * die das Wesen erreichen kann.
+ */
+export function describeAs(c: Coords, bearer: Bearer): Describe {
+  const cap = CAPACITY[bearer];
+  const l = withinCapacity(c, bearer);
+  const body: Describe = { kind: 'neigung', v: levelIndex('V', l.V), e: levelIndex('E', l.E), a: directionWord(l.A) };
+  if (cap.granularity <= 2) return body;
+  const ranked = reachableEmotions(bearer)
+    .map((em) => ({ id: em.id, dist: axisDistance(l, em.coords).dist }))
+    .sort((a, b) => a.dist - b.dist);
+  if (ranked.length === 0) return body;
+  if (cap.granularity >= 4 && ranked.length > 1 && ranked[1].dist - ranked[0].dist < MIX_MARGIN) {
+    return { kind: 'zwischen', ids: [ranked[0].id, ranked[1].id] };
+  }
+  return { kind: 'name', id: ranked[0].id };
+}
+
+/** Derselbe Zustand für alle Wesen: wie er unterschieden würde und wie viel Reserve nach einer Minute bleibt */
+export function compareBearers(c: Coords, seconds = 60) {
+  return BEARERS.map((bearer) => ({ bearer, describe: describeAs(c, bearer), reserve: reserveAfter(c, bearer, seconds) }));
 }

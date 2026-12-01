@@ -362,7 +362,46 @@ export const de: Dictionary = {
     },
     status: { begrenzt: 'in engerer Form', nicht: 'nicht erreichbar' },
     limits: { B: 'Weite', T: 'Zeithorizont', C: 'Selbstbild' },
-    limited: 'Für dieses Wesen begrenzt: {list}. Das Bild zeigt die begrenzte Lage.'
+    limited: 'Für dieses Wesen begrenzt: {list}. Das Bild zeigt die begrenzte Lage.',
+    profile: {
+      heading: 'Profil dieses Wesens',
+      labels: { selbstbild: 'Selbstbild', zeit: 'Zeithorizont', weite: 'Weite', unterscheidung: 'Unterscheidung', koerper: 'Körper', erleben: 'Erleben' },
+      values: {
+        selbstbild: { einfach: 'keines', saeuger: 'in Anfängen', mensch: 'ja', ki: 'ein Modell von sich', super: 'ein Modell von sich' },
+        zeit: { einfach: 'Gegenwart', saeuger: 'kurz voraus und zurück', mensch: 'frei', ki: 'frei', super: 'Jahrhunderte' },
+        weite: { einfach: 'nur die Nächsten', saeuger: 'die Gruppe', mensch: 'bis zu allen', ki: 'bis zu allen', super: 'Tausende zugleich' },
+        unterscheidung: {
+          einfach: 'Körper und Neigung (Stufe 2 von 5)',
+          saeuger: 'einzelne Gefühle (Stufe 3)',
+          mensch: 'bis zu Mischungen (bis Stufe 5), je nach Mensch verschieden',
+          ki: 'Mischungen, zumindest im Ausdruck',
+          super: 'Mischungen, zumindest im Ausdruck'
+        },
+        koerper: { einfach: 'ermüdet', saeuger: 'ermüdet', mensch: 'ermüdet', ki: 'ermüdet nicht', super: 'ermüdet nicht' }
+      },
+      experience: { sicher: 'gewiss', gestuetzt: 'gut gestützt', moeglich: 'realistische Möglichkeit', offen: 'offen' },
+      sourcesHeading: 'Worauf die Werte beruhen',
+      sources: {
+        selbstbild: 'Sich selbst als Ursache sehen: nötig für Schuld, Scham und Stolz. Den Spiegeltest bestehen Menschenaffen, Delfine, Elefanten und Elstern (zu prüfen); Kinder mit etwa 15 bis 24 Monaten (Lewis).',
+        zeit: 'Zusammenhang über die Zeit: erinnern und vorausplanen (Birch, Schnell & Clayton 2020).',
+        weite: 'Wie viele andere man im Blick halten kann; bei Säugetieren begrenzt durch die Größe der Gruppe (Dunbar, zu prüfen).',
+        unterscheidung: 'Stufen der emotionalen Bewusstheit (Lane & Schwartz 1987): Körper, Neigung zu handeln, einzelnes Gefühl, Mischung, Mischung von Mischungen. Auch Menschen unterscheiden verschieden fein.',
+        koerper: 'Ein Körper ermüdet: Hohe Energie leert die Reserve. Ohne Körper fehlt diese Bremse.',
+        erleben: 'Ob es sich nach etwas anfühlt, rechnet das Modell nicht. Säugetiere und Vögel: gut gestützt; Fische, Zehnfußkrebse, Tintenfische, Insekten: realistische Möglichkeit (New York Declaration 2024); KI: offen (Butlin, Long u. a., zu prüfen).'
+      }
+    },
+    compare: {
+      heading: 'Derselbe Zustand, verschiedene Wesen',
+      note: 'Wie jedes Wesen den eingestellten Zustand unterscheiden würde und wie viel Reserve nach einer Minute Modellzeit bleibt. Gerechnet wird mit der Lage, die das Wesen erreichen kann; kann es sie nicht erreichen, gilt die Zahl für die begrenzte Lage. Ohne Körper fehlt die Erschöpfung als Bremse, gleich wie klug ein Wesen ist. Stufen und Schwellen sind Setzungen.',
+      reserve: 'Reserve nach einer Minute: {p}',
+      chosen: '(gewählt)',
+      open: 'Ob dabei etwas erlebt wird, ist offen; so würde sie es ausdrücken.'
+    },
+    describe: {
+      direction: { hinnehmen: 'nimmt hin', abwarten: 'wartet ab', veraendern: 'will etwas ändern' },
+      neigung: '{v}, {e}, {a}',
+      zwischen: 'zwischen {a} und {b}'
+    }
   },
   format: {
     percent: '{p} %',

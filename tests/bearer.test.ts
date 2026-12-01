@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { EMOTIONS } from '@/model/emotions';
-import { BEARERS, CAPACITY, nearestHuman, reachability, reserveAfter, withinCapacity } from '@/model/bearer';
-import { coordsOf } from '@/model/model';
+import { BEARERS, CAPACITY, compareBearers, describeAs, nearestHuman, reachability, reserveAfter, withinCapacity } from '@/model/bearer';
+import { coordsOf, levelIndex } from '@/model/model';
+import { de } from '@/i18n/de';
+import { en } from '@/i18n/en';
 
 const byId = (id: string) => EMOTIONS.find((em) => em.id === id)!;
 const reachable = (id: string, b: (typeof BEARERS)[number]) => reachability(byId(id), b).reachable;
@@ -57,5 +59,66 @@ describe('Kapazität des Trägers', () => {
     const l = withinCapacity(c, 'einfach');
     for (const key of ['V', 'E', 'M', 'H', 'A', 'R', 'K'] as const) expect(l[key]).toBe(c[key]);
     expect(l.C).toBe(CAPACITY.einfach.minC);
+  });
+
+  it('F3b: Unterscheidung wächst vom einfachen Tier zum Menschen (Lane & Schwartz)', () => {
+    expect(CAPACITY.einfach.granularity).toBeLessThan(CAPACITY.saeuger.granularity);
+    expect(CAPACITY.saeuger.granularity).toBeLessThan(CAPACITY.mensch.granularity);
+    expect(CAPACITY.mensch.experience).toBe('sicher');
+    expect(CAPACITY.ki.experience).toBe('offen');
+  });
+
+  it('F3b: ein einfaches Tier unterscheidet Körper und Neigung, ein Mensch das Gefühl', () => {
+    const wut = coordsOf(byId('wut'));
+    expect(describeAs(wut, 'einfach')).toEqual({ kind: 'neigung', v: levelIndex('V', wut.V), e: levelIndex('E', wut.E), a: 'veraendern' });
+    expect(describeAs(wut, 'mensch')).toEqual({ kind: 'name', id: 'wut' });
+  });
+
+  it('F3b: genannt werden nur Gefühle, die das Wesen erreichen kann', () => {
+    const d = describeAs(coordsOf(byId('schuld')), 'saeuger');
+    expect(d.kind).toBe('name');
+    if (d.kind === 'name') expect(reachability(byId(d.id), 'saeuger').reachable).toBe(true);
+    expect(describeAs(coordsOf(byId('schuld')), 'mensch')).toEqual({ kind: 'name', id: 'schuld' });
+  });
+
+  it('F3b: zwischen zwei nahen Gefühlen sagt erst ein Wesen ab Stufe 4 „zwischen“', () => {
+    const a = coordsOf(byId('wut')), b = coordsOf(byId('hass'));
+    const mid = Object.fromEntries(Object.keys(a).map((k) => [k, (a[k as keyof typeof a] + b[k as keyof typeof b]) / 2])) as typeof a;
+    const m = describeAs(mid, 'mensch');
+    expect(m.kind).toBe('zwischen');
+    if (m.kind === 'zwischen') expect([...m.ids].sort()).toEqual(['hass', 'wut']);
+    expect(describeAs(mid, 'saeuger').kind).toBe('name');
+  });
+
+  it('F3b: Aussage der Karte – ohne Körper bleibt die Reserve, wo sie war; mit gleichem Körper unterscheidet nur die Begrenzung', () => {
+    for (const em of EMOTIONS) {
+      const c = coordsOf(em);
+      const rows = compareBearers(c);
+      const get = (b: string) => rows.find((r) => r.bearer === b)!.reserve;
+      expect(get('ki'), em.id).toBe(c.K);
+      expect(get('super'), em.id).toBe(c.K);
+      const unlimited = (['einfach', 'saeuger'] as const).every((b) => JSON.stringify(withinCapacity(c, b)) === JSON.stringify(c));
+      if (unlimited) {
+        expect(get('einfach'), em.id).toBeCloseTo(get('mensch'));
+        expect(get('saeuger'), em.id).toBeCloseTo(get('mensch'));
+      }
+    }
+  });
+
+  it('F3b: die Texte des Profils passen zu den Stufen im Modell', () => {
+    for (const dict of [de, en]) {
+      expect(dict.bearers.profile.values.unterscheidung.einfach).toContain(String(CAPACITY.einfach.granularity));
+      expect(dict.bearers.profile.values.unterscheidung.saeuger).toContain(String(CAPACITY.saeuger.granularity));
+      expect(dict.bearers.profile.values.unterscheidung.mensch).toContain(String(CAPACITY.mensch.granularity));
+    }
+  });
+
+  it('F3b: derselbe Zustand – ohne Körper bleibt die Reserve, mit Körper sinkt sie', () => {
+    const rows = compareBearers(coordsOf(byId('panik')));
+    expect(rows.map((r) => r.bearer)).toEqual([...BEARERS]);
+    const get = (b: string) => rows.find((r) => r.bearer === b)!.reserve;
+    expect(get('ki')).toBe(100);
+    expect(get('super')).toBe(100);
+    expect(get('mensch')).toBeLessThan(100);
   });
 });

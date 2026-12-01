@@ -3,8 +3,11 @@ import type { HorizonUnit } from '@/model/scale';
 import type { SurpriseKind } from '@/model/surprise';
 import type { SceneElement } from '@/model/scene';
 import type { LegendGroup } from '@/model/legend';
-import type { Bearer } from '@/model/bearer';
+import type { Bearer, Experience } from '@/model/bearer';
 import type { WheelFamily, WordId, WordKind } from '@/model/words';
+
+/** Größen des Trägerprofils (F3b) */
+export type ProfileKey = 'selbstbild' | 'zeit' | 'weite' | 'unterscheidung' | 'koerper' | 'erleben';
 
 export interface EmotionText {
   name: string;
@@ -204,6 +207,34 @@ export interface Dictionary {
     status: { begrenzt: string; nicht: string };
     limits: Record<'B' | 'T' | 'C', string>;
     limited: string;
+    /** F3b: Profil statt Stufe */
+    profile: {
+      heading: string;
+      labels: Record<ProfileKey, string>;
+      /** Erleben kommt aus `experience` (src/model/bearer.ts), nicht aus dieser Liste */
+      values: Record<Exclude<ProfileKey, 'erleben'>, Record<Bearer, string>>;
+      experience: Record<Experience, string>;
+      sourcesHeading: string;
+      sources: Record<ProfileKey, string>;
+    };
+    /** F3b: derselbe Zustand, verschiedene Wesen */
+    compare: {
+      heading: string;
+      note: string;
+      /** {p}: Reserve in Prozent, schon formatiert */
+      reserve: string;
+      chosen: string;
+      /** unter Wesen, deren Erleben offen ist */
+      open: string;
+    };
+    /** Wie ein Wesen den Zustand unterscheidet (src/model/bearer.ts, describeAs) */
+    describe: {
+      direction: Record<'hinnehmen' | 'abwarten' | 'veraendern', string>;
+      /** {v}, {e}, {a}: Valenz und Energie in den Stufen der Achsen, dazu die Richtung */
+      neigung: string;
+      /** {a}, {b} */
+      zwischen: string;
+    };
   };
   /** Wörter verorten (F4): Gefühlsrad und Wörter aus einzelnen Sprachen (src/model/words.ts) */
   words: {
