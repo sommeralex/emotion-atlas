@@ -21,7 +21,7 @@ Stand: 30.11.2026, nachts.
 
 **Seit dem Entwurf gebaut (30.11.2026):** Gewöhnung und körperabhängige Reserve im Modell, Bildsprache „eine Achse, ein Element“ mit Test, Lesehilfe neu.
 
-**Was als Nächstes kommt:** Abschnitt „Reihenfolge“. Er ist am 30.11.2026 priorisiert worden und wird Schritt für Schritt abgearbeitet; erledigte Schritte werden dort durchgestrichen. **Nächster Schritt (Stand 01.12.2026): B (Bildsprache 2: Entwurf und Kontaktbogen), dann die Story.** A, F4, F5, F5b und F3b sind erledigt.
+**Was als Nächstes kommt:** Abschnitt „Reihenfolge“. Er ist am 30.11.2026 priorisiert worden und wird Schritt für Schritt abgearbeitet; erledigte Schritte werden dort durchgestrichen. **Nächster Schritt (Stand 01.12.2026): Entscheidung über die Bildsprache (Optionen A bis D, Empfehlung D gestuft, Abschnitt „Bildsprache 2“), dann deren erste Stufe, dann die Story.** A, F4, F5, F5b und F3b sind erledigt, der Kontaktbogen zu B liegt vor.
 
 ## Wozu die Seite da ist
 
@@ -212,6 +212,33 @@ Haushalt und Kontext müssen mit: Abwehr = Dicke und Trübung der Horizontschale
 - Umgesetzt im Prototyp: Glut = Energie; Gitter mit Mulde beim eigenen Kern oder beim anderen = Macht; Rosette aus zwei gegenläufigen Kreisbewegungen (1:2 sauber geschlossen bis 15:16 verstimmt) und Farbe = Valenz; Fächer aus `possibility.ts` = Ungewissheit und Zeitrichtung; Pfeile = Richtung; Kreis = Weite; Ring zwischen Kern und Raute = Auslöser. Haushalt, Umfeld und Reserve fehlen noch.
 - Erste Fassung verworfen (KI): Lissajous-Figuren lasen sich als Rechteckgitter (unangenehm) und als Bogen (angenehm), nicht als Blüte und Knäuel.
 - **Befunde der KI vor dem Urteil:** Macht wird deutlich lesbarer (Mulde beim anderen = ausgeliefert). Die Valenz trägt nur am angenehmen Pol; am unangenehmen Pol wird die verstimmte Bahn zum Schleier und sieht aus wie Nebel, der bisher für Ungewissheit stand. Damit verletzt der Entwurf an dieser Stelle „eine Achse, ein Element“ im Eindruck; die Valenz hängt neu vor allem an der Farbe. Das neue Bild ist leerer, weil der Haushalt fehlt.
+
+**Option D: Kanäle statt Dimensionen, „3D zuerst“ (Vorschlag des Auftraggebers vom 01.12.2026, eingeordnet von der KI)**
+
+Idee des Auftraggebers: die Bildsprache bewusst zuerst in 3D denken, dann Zeit (4D), Farbe (5D), Form (6D), Bewegung der Form an ihrer Grenze (7D) und im Inneren (8D). Vielleicht gibt es kein perfektes Modell, aber eine extrem gute visuelle Darstellung.
+
+*Einordnung:* Acht Achsen auf acht getrennte Bildkanäle ist „eine Achse, ein Element“ in Reinform. Drei Grenzen:
+1. Farbe, Form und Bewegung sind Bildkanäle, keine Dimensionen; sie sind verschieden gut lesbar (Bertin 1967; Cleveland & McGill 1984; Munzner 2014, zu prüfen): Lage und Länge vor Winkel und Fläche, vor Helligkeit und Farbton, vor Form; Bewegung fällt stark auf, taugt aber schlecht für Mengen. Wichtige Achsen auf starke Kanäle. Kanäle, die das Auge zusammen wahrnimmt (Helligkeit und Farbton; Garner 1974, zu prüfen), nicht zwei Achsen geben.
+2. Drei Kanäle sind Bewegung und im Standbild unsichtbar. Regel dazu: **Jede Bewegung hinterlässt eine Spur** (Glut, Schweif, Bahn), damit Vorschaubilder, SVG und reduzierte Bewegung lesbar bleiben.
+3. 3D für abstrakte Größen ist heikel (Verdeckung, schlecht geschätzte Tiefe). 3D trägt hier die *Szene* (Kern, Horizont, Kegel, der andere), nicht ein Koordinatensystem; die 2D-Projektion ist Pflicht, nicht Notlösung.
+4. „Perfekte Darstellung“ heißt treu und lesbar, nicht überzeugend. Je vollendeter das Bild, desto mehr wirkt es wie Wahrheit; Legende, Röntgenblick und die Kennzeichnung der Setzungen bleiben.
+
+*Zuordnung nach den Gruppen (Entwurf):*
+
+| Kanal (Auftraggeber) | Achse | Bild | Spur im Standbild |
+|---|---|---|---|
+| 3D: Raum um den Kern | Lage: Weite, Zeitrichtung, Ungewissheit, Auslöser | Horizontsphäre (Weite); Möglichkeitskegel, der nach vorn oder hinten zeigt und sich verzweigt (Zeit, Ungewissheit); Ziel innen oder beim anderen (Auslöser) | ist selbst räumlich, in der Projektion Kreis, Fächer, Ring |
+| 4D: Zeit (Takt) | Energie | Tempo von Puls und allem Laufen | Glut des Kerns |
+| 5D: Farbe | Valenz | Licht und Farbton | ist schon still |
+| 6D: Form | Macht | Masse: Der Raum beult sich zum Kern (überlegen) oder zum anderen (ausgeliefert) | Mulde, Höhenringe (im Kontaktbogen der klarste Gewinn) |
+| 7D: Bewegung an der Grenze | Richtung | Strom über die Horizontgrenze: einwärts, kreisend, auswärts | Schweife an der Grenze |
+| 8D: Bewegung im Inneren | Haushalt, dazu die Harmonie der Bahnen als zweite Spur der Valenz | Was im Inneren gebunden ist (Abwehr, Kampf, Nebel); harmonische oder schwebende Bahnen | Bahnspur; die Valenz bleibt im Standbild über die Farbe lesbar, die Harmonie ergänzt nur in Bewegung (dort scheiterte sie im Kontaktbogen nicht, nur im Standbild) |
+
+*Optionen für die Bildsprache (Entscheidung des Auftraggebers offen):*
+- **A:** nur übernehmen, was im Kontaktbogen klar gewinnt (Macht als Mulde), sonst wie bisher.
+- **B:** Bildsprache 2 wie im Kontaktbogen (mit Rosette als Valenz).
+- **C:** bei der bisherigen bleiben.
+- **D (Empfehlung der KI seit 01.12.2026):** Kanäle wie oben, räumlich gedacht, gestuft gebaut: (1) räumliche Szenenbeschreibung als reines Modell mit Tests („ein Kanal, eine Achse“, „jede Bewegung hat eine Spur“); (2) 2D-Projektion ersetzt das heutige Canvas-Bild; (3) 3D mit three.js, nachgeladen. Vor jeder Stufe ein Kontaktbogen, über den der Auftraggeber nach Gefühl entscheidet. Begründung: D enthält den Gewinn aus A, behebt den Fehler aus B (Valenz im Standbild über Farbe, Harmonie nur in Bewegung) und folgt einer Begründung (Gruppen, Kanalrangfolge) statt Einzelideen. Risiko: Aufwand vor der Story; deshalb gestuft.
 
 ## Geplant
 
@@ -777,6 +804,7 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 - **01.12.2026 · Gruppen statt einzelner Achsen · Claude Opus 5.5.** *These des Auftraggebers:* Die Dimensionen sind vielleicht nicht isoliert, sondern Teile von Gruppen, deren Auswahl sich rational erklären lässt. *Antwort:* Ja. Vier Gruppen aus dem Regelkreis jedes sich selbst erhaltenden Systems: Kern (Valenz, Energie), Lage (Ungewissheit, Zeit, Auslöser, Weite), Vermögen (Macht, Reserve, Umfeld), Antwort (Richtung). Der Kern ist universell, die Lage wächst mit dem Bewusstseinsprofil. Die Gruppen sagen voraus, welche Abhängigkeiten echt sind, korrigieren die Gewichte im Abstand (die Lage stellt heute die Hälfte) und machen eine Lücke sichtbar: Scherers normative Bedeutung hat keine Achse. *Ergebnis:* Abschnitt „Gruppen statt einzelner Achsen“; vierte Abstandsvariante in F5; vorab festgelegte Vorhersage zu den Gefühlen, die einen Maßstab brauchen, statt sofort einer neunten Achse (Option A, vom Auftraggeber gewählt).
 - **01.12.2026 · Synthese oder Zusammenfassung? Mathematische Muster · Claude Opus 5.5.** *Frage des Auftraggebers:* Haben wir Neues synthetisiert oder nur zusammengefasst? Warum braucht die KI seine Anstöße, statt selbst kreativ zu recherchieren? Gibt es mathematische Muster in den Werten der Gefühle? *Antwort:* Überwiegend geordnet und verbunden, neu sind vor allem prüfbare Vorhersagen. Die KI hat dann selbst gesucht, Vorhersagen vorher festgeschrieben und gerechnet: zwei Vorhersagen verfehlt (Spiegelsymmetrie), dafür an fremden Daten gefunden, dass der Kern jeder Familie ein Ideal ist (6 von 6) und dass die Richtung vom Neutralpunkt die Familie besser trifft als der Abstand (Hinweis). Eigene Recherche: DynAffect für F5, Kipppunkte mit Vorwarnung, Rolls als Gegenprobe mit der Lücke Erleichterung/Enttäuschung. *Ergebnis:* Ergebnis M1 und Kandidatenliste im Abschnitt F4; „Name aus der Richtung, Stärke aus dem Abstand“ als Hypothese für die ehrliche Benennung.
 - **01.12.2026 · Sind Gefühle stabile Zustände? · Claude Opus 5.5.** *These (aus dem Plan, Lewis 2005):* Gefühle sind Attraktoren der Wechselwirkung der Achsen. *Prüfung:* 22 Regeln aus der Literatur vorab festgeschrieben, dann gerechnet. *Ergebnis:* Die Lage sagt die Antwort voraus (gestützt, aber schwach), doch es entsteht nur eine Ruhelage, keine Landschaft von Gefühlen; Ellis’ Einwand gegen Lewis trifft auch hier. Passend zu DynAffect: Gefühle sind Antworten auf Lagen, keine Orte zum Bleiben. Nachträglich: Mit summierten Regeln entsteht ein zweiter, depressiver Attraktor (Hypothese für F5b). *Ergebnis für Modell und Plan:* Ergebnis F5, Vorschlag F5b, keine Achse „Maßstab“. *Nachtrag F5b:* Die Regeln sagen Erregung und Dominanz von Menschen über die Valenz hinaus voraus (erster Befund ohne Zirkel); der Kipppunkt besteht die drei Vorhersagen nicht und bleibt Hypothese.
+- **01.12.2026 · Bildsprache: 3D zuerst, dann Zeit, Farbe, Form, Bewegung an der Grenze und im Inneren (bis „8D“) · Claude Opus 5.5.** *These des Auftraggebers:* Die Bildsprache zuerst räumlich denken und Schritt für Schritt Zeit, Farbe, Form und Bewegung dazunehmen; vielleicht gibt es kein perfektes Modell, aber eine extrem gute Darstellung. *Antwort:* Acht Kanäle für acht Achsen ist „eine Achse, ein Element“ in Reinform, und die Reihenfolge passt zu den Gruppen (Raum = Lage, Takt = Energie, Farbe = Valenz, Form = Macht, Grenze = Richtung, Inneres = Haushalt). Aber: Kanäle sind verschieden gut lesbar, drei sind Bewegung und brauchen eine Spur im Standbild, 3D trägt die Szene, nicht ein Koordinatensystem, und „perfekt“ muss heißen treu und lesbar, nicht überzeugend. *Ergebnis:* Option D im Abschnitt „Bildsprache 2“, Empfehlung gestuft; Übergabeprompt für die nächste Sitzung.
 
 ## Welches Modell für welche Arbeit
 
