@@ -546,6 +546,15 @@ Anlass: Alle Koordinaten stammen von einem einzigen Bewerter (der KI). Das ist d
 - **Grenze der Prüfung:** Die KI hat aus Texten gelernt, in denen dieselben Wortbedeutungen stecken, die Menschen in Normlisten bewerten. Die Übereinstimmung zeigt, dass die gesetzten Werte dem allgemeinen Sprachgebrauch folgen. Sie zeigt nicht, dass die Achsen das Erleben richtig zerlegen.
 - **Lizenz:** NRC VAD ist frei für nicht-kommerzielle Forschung und Lehre, Weitergabe der Daten verboten. Im Repository liegt deshalb nur das Skript. Wird die Kennzahl in der Oberfläche genannt, gehört der Hinweis dazu („NRC VAD Lexicon, Saif M. Mohammad, National Research Council Canada“). Kommerzielle Nutzung bräuchte eine Lizenz.
 
+**Mustersuche M1: Spiegel und Invarianten – Vorhersagen festgeschrieben am 01.12.2026, vor dem Rechnen**
+
+Frage: Gibt es mathematische Muster in den Lagen der Gefühle untereinander? Vorbehalt vorab: Muster in von Hand gesetzten Lagen können Muster des Setzenden sein. Aussagekräftig ist deshalb vor allem, was eine *fremde* Theorie vorhersagt und die Daten bestätigen oder widerlegen.
+
+- **Spiegel-Operatoren:** Für jede Teilmenge der acht Achsen wird gespiegelt (Valenz, Richtung, Zeit, Auslöser am Nullpunkt, die übrigen an der Mitte 50); 256 Operatoren. Maß: mittlerer Abstand jedes gespiegelten Punkts zum nächsten Punkt der Menge (Katalog und Wörter, 151 Punkte). Vergleich: dieselbe Rechnung für Mengen, in denen jede Achse unabhängig durchgemischt ist (200 Durchläufe, fester Startwert).
+- **Vorhersage V1 (aus Ortony, Clore & Collins 1988, Attributionsgefühle):** Der Spiegel des Auslösers (ich ↔ der andere) bildet ab: Stolz → Bewunderung, Schuld → Wut oder Empörung, Scham → Verachtung oder Missbilligung, Stolz/Fiero → Dankbarkeit (gratification ↔ gratitude). Bestätigt, wenn mindestens 3 der 4 Partner unter den 3 nächsten Punkten des Spiegelbilds liegen.
+- **Vorhersage V2:** Der Spiegel des Auslösers liegt näher an der eigenen Menge als der Zufall (z ≥ 2).
+- **Ohne Vorhersage, nur erkundend:** welcher Operator am besten abbildet; die Richtungen mit der kleinsten Streuung (Invarianten, also Größen, die bei allen Gefühlen fast gleich sind); ob die äußeren Wörter des Rads in allen Familien in dieselbe Richtung von den mittleren abweichen. Erkundende Befunde gelten erst als Befund, wenn sie an anderen Daten bestätigt sind.
+
 ## Klangmodell – neu gefasst am 30.11.2026, noch nicht gebaut
 
 Gebaut ist nur der Platzhalter aus drei Tönen (`src/components/useSound.ts`). Geplant ist ein Klang, der wie das Bild aus dem Modell entsteht. Grundsatz: **Jedes Bildelement bekommt eine Stimme**, statt jede Achse einzeln auf einen Klangregler zu legen. So bleiben Bild und Klang gemeinsam erklärbar: Was man sieht, hört man. Fachbegriff: Sonifikation über Parameter (Hermann, Hunt & Neuhoff 2011).
