@@ -322,6 +322,22 @@ Frage des Auftraggebers: Lassen sich aus dem Klangspektrum Muster ableiten wie a
 1. **Annäherung ist gerichtet.** Der Affe wendet sich der lauter werdenden *Quelle* zu. In `space.ts` fließt der Strom bei Annäherung radial nach außen in alle Richtungen; das liest sich als Ausdehnung. Vorschlag für Stufe 2: Annäherung und Rückzug zeigen auf den Auslöser zu oder von ihm weg (beim anderen auf die Raute, bei „ich“ nach innen), und in 3D als Bewegung in der Tiefe (*looming*). Ohne Ziel (Auslöser neutral) bleibt der Strom ungerichtet.
 2. **Die Regel `A-Verursacher` braucht die Macht.** F5-v2 sagt Furcht, Ekel und Entsetzen weiter als Annäherung voraus, weil die Regel Unangenehmes durch andere pauschal nach vorn schiebt. Frijda (1986) und Lazarus & Folkman trennen das über das Bewältigungspotenzial: durch andere und gewachsen heißt *gegen* (Wut, Annäherung), durch andere und unterlegen heißt *weg* (Furcht, Rückzug). Vorschlag für eine Fassung 3 der Regeln, vorab festzuschreiben: `A-Verursacher = neg · pos(C) · M` (mit Vorzeichen der Macht) statt `neg · pos(C)`, zusammen mit dem umgekehrten U für `V-H`; danach F5 als vorregistrierte Wiederholung. Ehrlich dazu: Die Änderung ist angeregt durch das Ergebnis von F5-v2; sie gilt erst, wenn sie an fremden Daten (NRC, Teil 1 von F5b) besteht.
 
+**F5-v3: Regeln und Vorhersagen – festgeschrieben am 02.12.2026, vor dem Rechnen** (Entscheidung des Auftraggebers: Option A)
+
+Code: `rulesV3()` in `src/model/stability.ts` (Fassung 1/2 bleibt unverändert als `RULES`), Eigenschaftstests in `tests/stability.test.ts`, Auswertung `scripts/f5-v3.ts`. Alles in diesem Commit, bevor die Auswertung gelaufen ist. Koordinaten: Fassung 2 (unverändert).
+
+*Zwei geänderte Regeln, die übrigen 20 wie bisher:*
+1. `A-Verursacher` = Unangenehm · Auslöser beim anderen · **Macht mit Vorzeichen** (Frijda 1986; Lazarus & Folkman 1984): gewachsen heißt „gegen“ (Annäherung), unterlegen heißt „weg“ (Rückzug).
+2. `V-H` als **umgekehrtes U**: f(h) = a·h − b·h², h = H/100, f(0) = 0, Gipfel bei h = 0,3, null bei 0,6, f(1) = −1 (Berlyne 1971, zu prüfen; Witek u. a. 2014; Cheung u. a. 2019). Gipfel 0,3 ist eine Setzung; 0,2 und 0,4 werden mitgerechnet. Nicht abgebildet: die Wechselwirkung mit der Überraschung (Cheung u. a.), weil das Modell keine Überraschung als Größe hat.
+
+*Vorhersagen und Kriterien (g = 1, wo nicht anders genannt):*
+- **V3-a (Richtung bei Bedrohung):** Fassung 3 sagt für Furcht und Entsetzen Rückzug voraus (A < 0). Ehrliche Erwartung vorab: Bei Ekel gelingt das nicht, weil Ekel mit Macht 65 gesetzt ist und die Regel dann „gegen“ ergibt. Ekel ist eher Abstoßen als Fliehen; das bleibt eine bekannte Grenze.
+- **V3-b (keine Verschlechterung an den eigenen Daten):** P1 in S1 und S2 mit p < 0,05 und einem Fehler, der nicht über dem von Fassung 2 aus demselben Lauf liegt.
+- **V3-c (fremde Daten, entscheidet über `A-Verursacher`):** Energie ~ Erregung und Macht ~ Dominanz (NRC, wie F5b Teil 1): Fassung 3 jeweils höchstens 0,05 unter Fassung 2, und die Teilkorrelation über die Valenz hinaus p < 0,05.
+- **V3-d (fremde Daten, entscheidet über `V-H`):** Neue Variante „Lage fest, Valenz frei“: Aus Ungewissheit, Zeit, Weite und Auslöser stellen sich Valenz, Energie, Macht und Richtung ein. Die errechnete Valenz korreliert mit der NRC-Valenz; Fassung 3 (Gipfel 0,3) höher als Fassung 2 (linear), r > 0 mit p < 0,05, und der Unterschied hat bei Gipfel 0,2 und 0,4 dasselbe Vorzeichen.
+- **Gültigkeit:** Jede Regel gilt einzeln. `A-Verursacher` (Fassung 3) wird Standard, wenn V3-a für Furcht und Entsetzen, V3-b und V3-c bestehen. `V-H` (Fassung 3) wird Standard, wenn V3-b und V3-d bestehen. Sonst bleibt die Regel wie in Fassung 2, und das Ergebnis wird so berichtet.
+- Ohne Vorhersage berichtet: Zahl der freien Attraktoren mit Fassung 3.
+
 *Hypothese für Schritt 4 (spekulativ, ohne Daten):* Rauheit entsteht nicht bei weit entfernten, sondern bei *nahen, aber verschiedenen* Frequenzen (Plomp & Levelt). Übertragen: Ambivalenz quält am meisten zwischen nahen Gefühlen (Neid und Bewunderung, Liebe und Eifersucht), weniger zwischen fernen. Vor jeder Verwendung an Daten zur Ambivalenz prüfen.
 
 **Vorschlag zur Entscheidung: Richtung als Annäherung/Rückzug (Modell, Fassung 2)**

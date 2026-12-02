@@ -76,6 +76,52 @@ export const RULES: Rule[] = [
   { id: 'C-Ohnmacht', axis: 'C', source: 'Abramson, Seligman & Teasdale 1978: Ohnmacht führt zur Selbstzuschreibung', term: (u) => -neg(u) * pos(-u.M) }
 ];
 
+// ---------------------------------------------------------------- Fassung 3 der Regeln (02.12.2026)
+// Vorab festgeschrieben vor jeder Rechnung mit ihr (PLAN.md, „F5-v3: Regeln und Vorhersagen“).
+// Zwei Regeln ändern sich, die übrigen 20 bleiben wie in Fassung 1/2:
+// 1. A-Verursacher braucht die Macht: Unangenehmes durch andere heißt „gegen“ (Annäherung), wenn man
+//    gewachsen ist, und „weg“ (Rückzug), wenn nicht (Frijda 1986; Lazarus & Folkman 1984). Angeregt durch
+//    den Fehler bei Furcht und Entsetzen in F5-v2; deshalb erst gültig, wenn sie an fremden Daten besteht.
+// 2. V-H als umgekehrtes U: wenig Ungewissheit ist neutral, mäßige angenehm, viel unangenehm (Berlyne 1971,
+//    zu prüfen; Witek u. a. 2014; Cheung u. a. 2019). Form f(h) = a·h − b·h² mit h = H/100, f(0) = 0,
+//    Gipfel bei h = p, f(1) = −1. Setzung: p = 0,3; geprüft wird auch p = 0,2 und 0,4.
+
+/** Umgekehrtes U der Ungewissheit mit Gipfel bei p (0 < p < 0,5) */
+export function invertedU(p: number) {
+  const b = 1 / (1 - 2 * p);
+  const a = 2 * p * b;
+  return (u: U) => {
+    const h = (u.H + 1) / 2;
+    return a * h - b * h * h;
+  };
+}
+
+export const UNCERTAINTY_PEAK = 0.3;
+
+export function rulesV3(peak = UNCERTAINTY_PEAK): Rule[] {
+  return RULES.map((r) => {
+    if (r.id === 'A-Verursacher') {
+      return {
+        id: r.id,
+        axis: r.axis,
+        source: 'Frijda 1986; Lazarus & Folkman 1984: Unangenehmes durch andere heißt „gegen“ mit Macht, „weg“ ohne (Fassung 3)',
+        term: (u: U) => neg(u) * pos(u.C) * u.M
+      };
+    }
+    if (r.id === 'V-H') {
+      return {
+        id: r.id,
+        axis: r.axis,
+        source: 'Berlyne 1971; Witek u. a. 2014; Cheung u. a. 2019: mäßige Ungewissheit angenehm, viel unangenehm (Fassung 3)',
+        term: invertedU(peak)
+      };
+    }
+    return r;
+  });
+}
+
+export const RULES_V3: Rule[] = rulesV3();
+
 export const GROUPS: Record<'kern' | 'lage' | 'vermoegen' | 'antwort', AxisKey[]> = {
   kern: ['V', 'E'],
   lage: ['H', 'T', 'B', 'C'],
@@ -102,6 +148,8 @@ export interface StabilityOptions {
   capacity?: Capacity;
   /** Zusammenfassung der Regelterme: Mittelwert (vorregistriert) oder Summe (nach F5 ergänzt, nur erkundend) */
   aggregate?: 'mean' | 'sum';
+  /** Regelsatz; Standard: Fassung 1/2 (RULES). Fassung 3: RULES_V3 */
+  rules?: Rule[];
 }
 
 /** Antrieb jeder Achse: gewichteter Mittelwert ihrer Regelterme */
@@ -109,7 +157,7 @@ export function drive(u: U, opts: StabilityOptions): U {
   const kLoss = -pos((50 - (opts.K ?? 100)) / 50);
   const sum = Object.fromEntries(AXIS_KEYS.map((k) => [k, 0])) as U;
   const wsum = Object.fromEntries(AXIS_KEYS.map((k) => [k, 0])) as U;
-  for (const r of RULES) {
+  for (const r of opts.rules ?? RULES) {
     const w = opts.weights?.[r.id] ?? 1;
     sum[r.axis] += w * r.term(u, { kLoss });
     wsum[r.axis] += w;
@@ -194,6 +242,23 @@ export function responses(situation: AxisCoords, opts: StabilityOptions) {
   const ends: U[] = [];
   for (const e of GRID) for (const m of GRID) for (const a of GRID) {
     const r = settle({ ...s, E: e, M: m, A: a }, o);
+    if (r.converged) ends.push(r.u);
+  }
+  return cluster(ends);
+}
+
+/** Achsen der Lage ohne Valenz: Variante „Lage fest, Valenz frei“ (F5-v3) */
+export const LAGE_AXES: AxisKey[] = ['H', 'T', 'B', 'C'];
+
+/** Variante „Lage fest, Valenz frei“: Valenz, Energie, Macht und Richtung stellen sich ein (Ruhelage neutral) */
+export function responsesFreeValence(situation: AxisCoords, opts: StabilityOptions) {
+  const s = toU(situation);
+  const home = { ...NEUTRAL_U };
+  for (const k of LAGE_AXES) home[k] = s[k];
+  const o = { ...opts, fixed: LAGE_AXES, home };
+  const ends: U[] = [];
+  for (const v of GRID) for (const e of GRID) for (const m of GRID) for (const a of GRID) {
+    const r = settle({ ...s, V: v, E: e, M: m, A: a }, o);
     if (r.converged) ends.push(r.u);
   }
   return cluster(ends);

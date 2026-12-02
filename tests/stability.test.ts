@@ -68,3 +68,26 @@ describe('F5: Regeln der stabilen Zustände', () => {
     expect(c.C).toBeGreaterThanOrEqual(CAPACITY.einfach.minC - 1e-9);
   });
 });
+
+describe('F5-v3: Regeln Fassung 3', () => {
+  it('das umgekehrte U: neutral bei Gewissheit, Gipfel bei p, unangenehm bei voller Ungewissheit', async () => {
+    const { invertedU } = await import('@/model/stability');
+    const f = invertedU(0.3);
+    const atH = (H: number) => f({ ...NEUTRAL_U, H: H / 50 - 1 });
+    expect(atH(0)).toBeCloseTo(0);
+    expect(atH(100)).toBeCloseTo(-1);
+    expect(atH(30)).toBeGreaterThan(atH(20));
+    expect(atH(30)).toBeGreaterThan(atH(40));
+    expect(atH(60)).toBeCloseTo(0);
+  });
+
+  it('nur zwei Regeln ändern sich; Unangenehmes durch andere ohne Macht heißt Rückzug', async () => {
+    const { rulesV3 } = await import('@/model/stability');
+    const v3 = rulesV3();
+    const changed = v3.filter((r, i) => r !== RULES[i]).map((r) => r.id);
+    expect(changed.sort()).toEqual(['A-Verursacher', 'V-H']);
+    const o3 = { gain: 1, rules: v3 };
+    expect(drive(at({ V: -0.8, C: 0.9, M: -0.6 }), o3).A).toBeLessThan(drive(at({ V: -0.8, C: 0.9, M: -0.6 }), opts).A);
+    expect(drive(at({ V: -0.8, C: 0.9, M: 0.6 }), o3).A).toBeGreaterThan(0);
+  });
+});
