@@ -1,207 +1,455 @@
-// Prototyp Bildsprache 2 (Schritt B): 2D-Projektion als Standbild (SVG) und Kontaktbogen. Nicht Produktcode.
-// Aufruf: npx tsx scripts/kontaktbogen.ts <Ordner>; die alten Bilder liegen dort unter alt/ (Standbilder der Bühne).
-// Jede Größe kommt aus sceneParams() des bestehenden Modells; eine Achse, ein Element.
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { sceneParams } from '../src/model/scene';
+// Erzeugt einen Kontaktbogen für Bildsprache Option D (Stufe 1: spaceScene -> 2D-SVG)
+// zur Prüfung nach Gefühl über alle 8 Achsen (Darwin-Gegensätze), Haushalt/Umfeld/Reserve
+// sowie Schlüsselgefühle und die fünf neuen Kataloggefühle in Fassung 2.
+// Aufruf: npx tsx scripts/kontaktbogen.ts [--out archiv/kontaktbogen.html]
+
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { rgba } from '../src/model/color';
 import { EMOTIONS } from '../src/model/emotions';
-import { NEUTRAL, RANGE, lerp, withContext, type Coords, type AxisKey } from '../src/model/model';
-import { oklch, rgba } from '../src/model/color';
-import { possibilityFan } from '../src/model/possibility';
+import { AXIS_KEYS, NEUTRAL, RANGE, clamp, type AxisKey, type Coords } from '../src/model/model';
+import { spaceScene, type SpaceScene } from '../src/model/space';
 
-const S = 300, C = S / 2, R = 120;
-const OTHER = { x: C + 0.62 * R, y: C - 0.62 * R }; // „der andere“: fester Ort oben rechts
-const f = (n: number) => n.toFixed(1);
-
-// Valenz → Frequenzverhältnis der Bahn: angenehm = einfach (Oktave 1:2), unangenehm = verwickelt (15:16)
-const RATIOS: [number, number][] = [[15, 16], [11, 12], [8, 9], [7, 8], [5, 6], [4, 5], [3, 4], [2, 3], [1, 2]];
-
-export function svg(coords: Coords) {
-  const sp = sceneParams(coords);
-  const v = sp.licht.v, e = sp.takt.e, pw = sp.gewicht.pw, h = sp.unschaerfe.h, a = sp.stroemung.a, t = sp.zeit.t, b = sp.grenze.b, cz = sp.ziel.cz;
-  const col = oklch(sp.licht.L, sp.farbe.Ch, sp.farbe.hue);
-  const out: string[] = [];
-  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}">`);
-  out.push(`<defs><radialGradient id="g"><stop offset="0" stop-color="${rgba(col, 0.3 + 0.7 * e)}"/><stop offset="0.4" stop-color="${rgba(col, 0.15 + 0.5 * e)}"/><stop offset="1" stop-color="${rgba(col, 0)}"/></radialGradient></defs>`);
-  out.push(`<rect width="${S}" height="${S}" rx="14" fill="#07080c"/>`);
-
-  // MACHT = Masse: Gitter, eingebeult zum eigenen Kern (mächtig) oder zur Mulde des anderen (ohnmächtig)
-  const own = Math.max(0, pw - 0.5) * 2, oth = Math.max(0, 0.5 - pw) * 2;
-  const wells = [{ x: C, y: C, s: own }, { x: OTHER.x, y: OTHER.y, s: oth }];
-  const warp = (x: number, y: number) => {
-    let dx = 0, dy = 0;
-    for (const w of wells) {
-      const rx = x - w.x, ry = y - w.y, d2 = (rx * rx + ry * ry) / (R * R);
-      const k = w.s * 0.8 * Math.exp(-d2 / 0.3);
-      dx -= rx * k; dy -= ry * k;
-    }
-    return [x + dx, y + dy];
-  };
-  for (let i = 0; i <= 14; i++) {
-    const g = (i / 14) * S;
-    for (const vert of [true, false]) {
-      const pts: string[] = [];
-      for (let j = 0; j <= 60; j++) {
-        const u = (j / 60) * S;
-        const [x, y] = vert ? warp(g, u) : warp(u, g);
-        pts.push(`${f(x)},${f(y)}`);
-      }
-      out.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="rgba(150,165,190,0.16)" stroke-width="0.7"/>`);
-    }
-  }
-  // Höhenringe um die tiefere Mulde
-  const deep = own >= oth ? wells[0] : wells[1];
-  for (let r = 1; r <= 3; r++) {
-    if (deep.s < 0.05) break;
-    out.push(`<circle cx="${f(deep.x)}" cy="${f(deep.y)}" r="${f(r * 9 + 4)}" fill="none" stroke="rgba(150,165,190,${f(0.1 + 0.3 * deep.s)})" stroke-width="0.7"/>`);
-  }
-  // der andere (fester Ort)
-  out.push(`<rect x="${f(OTHER.x - 4)}" y="${f(OTHER.y - 4)}" width="8" height="8" transform="rotate(45 ${f(OTHER.x)} ${f(OTHER.y)})" fill="rgba(200,205,215,0.55)"/>`);
-
-  // WEITE = Horizontsphäre (in 2D ein Kreis)
-  const rB = lerp(0.24, 0.92, b) * R;
-  out.push(`<circle cx="${C}" cy="${C}" r="${f(rB)}" fill="rgba(200,210,230,0.03)" stroke="rgba(200,210,230,0.45)" stroke-width="1"/>`);
-
-  // ZEITRICHTUNG + UNGEWISSHEIT = Möglichkeitskegel, von der Seite ein Fächer
-  const fan = possibilityFan(h, t);
-  if (fan.visible) {
-    for (const br of fan.branches) {
-      const len = fan.reach * R * 1.55;
-      const x2 = C + Math.cos(br.angle) * len, y2 = C + Math.sin(br.angle) * len;
-      out.push(`<line x1="${C}" y1="${C}" x2="${f(x2)}" y2="${f(y2)}" stroke="rgba(235,235,245,${f(0.15 + 0.75 * Math.sqrt(br.weight))})" stroke-width="${f(0.6 + 2.2 * br.weight)}" stroke-linecap="round"/>`);
-    }
-  }
-
-  // VALENZ = Harmonie der Bahn: Rosette aus zwei gegenläufigen Kreisbewegungen mit dem Frequenzverhältnis p:q
-  // (p + q Blütenblätter). Angenehm: einfaches Verhältnis, die Figur schließt sich sauber (Konsonanz).
-  // Unangenehm: verwickeltes Verhältnis, leicht verstimmt, die Figur schließt sich nicht und verschmiert
-  // (Schwebung, Rauigkeit nach Plomp & Levelt 1965, zu prüfen). Die Spur bleibt als Standbild stehen.
-  const vn = (v + 1) / 2;
-  const idx = Math.round(vn * (RATIOS.length - 1));
-  const [p, q] = RATIOS[idx];
-  const detune = (1 - vn) * 0.05;
-  const turns = detune > 0.001 ? 3 : 1;
-  const rr = Math.min(rB * 0.85, 0.58 * R);
-  const pts: string[] = [];
-  const N = 4000 * turns;
-  for (let j = 0; j <= N; j++) {
-    const s = (j / N) * Math.PI * 2 * turns;
-    const x = 0.62 * Math.cos(p * s) + 0.38 * Math.cos(-(q + detune) * s);
-    const y = 0.62 * Math.sin(p * s) + 0.38 * Math.sin(-(q + detune) * s);
-    pts.push(`${f(C + rr * x)},${f(C + rr * y)}`);
-  }
-  out.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${rgba(col, turns > 1 ? 0.55 : 0.8)}" stroke-width="${turns > 1 ? 0.7 : 1.1}"/>`);
-
-  // ENERGIE = Glut des Kerns
-  out.push(`<circle cx="${C}" cy="${C}" r="${f(lerp(18, 110, e))}" fill="url(#g)"/>`);
-  out.push(`<circle cx="${C}" cy="${C}" r="9" fill="${rgba(col, 1)}"/>`);
-  out.push(`<circle cx="${C}" cy="${C}" r="${f(lerp(1.5, 6, e))}" fill="rgba(255,255,255,${f(0.25 + 0.7 * e)})"/>`);
-
-  // RICHTUNG = Strom: einwärts, kreisend, auswärts
-  const ring = Math.max(rB * 0.7, 30);
-  for (let k = 0; k < 16; k++) {
-    const ang = (k / 16) * Math.PI * 2;
-    const x = C + Math.cos(ang) * ring, y = C + Math.sin(ang) * ring;
-    const rad = [Math.cos(ang), Math.sin(ang)], tan = [-Math.sin(ang), Math.cos(ang)];
-    const dx = rad[0] * a + tan[0] * (1 - Math.abs(a)), dy = rad[1] * a + tan[1] * (1 - Math.abs(a));
-    const n = Math.hypot(dx, dy) || 1, L = 12;
-    const ux = dx / n, uy = dy / n;
-    const x1 = x - ux * L / 2, y1 = y - uy * L / 2, x2 = x + ux * L / 2, y2 = y + uy * L / 2;
-    out.push(`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="rgba(220,225,235,0.7)" stroke-width="1"/>`);
-    out.push(`<path d="M${f(x2)},${f(y2)} L${f(x2 - ux * 4 - uy * 2.5)},${f(y2 - uy * 4 + ux * 2.5)} L${f(x2 - ux * 4 + uy * 2.5)},${f(y2 - uy * 4 - ux * 2.5)} Z" fill="rgba(220,225,235,0.7)"/>`);
-  }
-
-  // AUSLÖSER = Ziel: am Kern (ich) bis beim anderen
-  const w = (cz + 1) / 2;
-  const tx = lerp(C, OTHER.x, w), ty = lerp(C, OTHER.y, w);
-  out.push(`<circle cx="${f(tx)}" cy="${f(ty)}" r="7" fill="none" stroke="rgba(255,200,120,0.9)" stroke-width="1.3"/>`);
-  out.push(`<circle cx="${f(tx)}" cy="${f(ty)}" r="2" fill="rgba(255,200,120,0.9)"/>`);
-
-  out.push('</svg>');
-  return out.join('');
+interface CardSpec {
+  title: string;
+  subtitle: string;
+  coords: Coords;
+  tag?: string;
 }
 
-// ---------------------------------------------------------------- Kontaktbogen
-const NAMES: Record<string, string> = { V: 'Valenz', E: 'Energie', M: 'Macht', H: 'Ungewissheit', A: 'Richtung', T: 'Zeitrichtung', B: 'Weite', C: 'Auslöser' };
-const POLES: Record<string, [string, string]> = { V: ['unangenehm', 'angenehm'], E: ['leer', 'unter Hochspannung'], M: ['ausgeliefert', 'überlegen'], H: ['sicher', 'völlig ungewiss'], A: ['ganz nach innen', 'ganz nach außen'], T: ['Vergangenheit', 'Zukunft'], B: ['nur ich', 'alle'], C: ['an mir', 'am anderen'] };
-const EMOS: [string, string][] = [['freude', 'Freude'], ['trauer', 'Trauer'], ['wut', 'Wut'], ['furcht', 'Furcht'], ['ekel', 'Ekel'], ['ueberraschung', 'Überraschung'], ['gelassenheit', 'Gelassenheit'], ['scham', 'Scham'], ['stolz', 'Stolz'], ['neid', 'Neid'], ['ehrfurcht', 'Ehrfurcht'], ['hoffnung', 'Hoffnung']];
-const NEW_ELEMENT: Record<string, string> = { V: 'Harmonie der Bahn: Rosette mit Frequenzverhältnis 1:2 (sauber geschlossen) bis 15:16 (verstimmt, verschmiert), dazu der Farbton', E: 'Glut des Kerns', M: 'Masse: Gitter eingebeult, beim eigenen Kern oder beim anderen', H: 'Zahl und Stärke der Zweige im Kegel', A: 'Pfeile einwärts, kreisend, auswärts', T: 'wohin der Kegel zeigt (rechts Zukunft, links Vergangenheit, rundum Jetzt)', B: 'Horizontkreis', C: 'Ziel (Ring) am Kern oder beim anderen (Raute)' };
+const withCtx = (base: Partial<Coords>, r = 60, k = 80): Coords => ({
+  ...NEUTRAL,
+  ...base,
+  R: base.R ?? r,
+  K: base.K ?? k
+});
 
-const OUT = process.argv[2];
-if (!OUT) throw new Error('Zielordner fehlt (dort liegen die alten Bilder unter alt/)');
-process.chdir(OUT);
-mkdirSync('neu', { recursive: true });
-const tiles: string[] = [];
-const pair = (title: string, sub: string, img: string, s: string) =>
-  `<figure><figcaption><strong>${title}</strong><span>${sub}</span></figcaption><div class="pair"><div><img src="alt/${img}.png" alt="bisher: ${title}"><small>bisher</small></div><div>${s}<small>neu</small></div></div></figure>`;
-for (const k of Object.keys(NAMES) as AxisKey[]) {
-  const sec: string[] = [];
-  for (const [i, pole] of (['min', 'max'] as const).entries()) {
-    const c = withContext({ ...NEUTRAL, [k]: RANGE[k][pole] });
-    const s = svg(c);
-    writeFileSync(`neu/${k}-${pole}.svg`, s);
-    sec.push(pair(`${NAMES[k]}: ${POLES[k][i]}`, '', `${k}-${pole}`, s));
+const byId = (id: string, r = 60, k = 80): Coords => {
+  const found = EMOTIONS.find((e) => e.id === id);
+  if (!found) throw new Error(`Unbekanntes Gefühl: ${id}`);
+  return { ...found.coords, R: r, K: k };
+};
+
+const AXIS_LABELS: Record<
+  AxisKey,
+  { name: string; min: string; mid: string; max: string; darwin: string }
+> = {
+  V: {
+    name: 'V · Valenz',
+    min: '−100 sehr unangenehm',
+    mid: '0 neutral',
+    max: '+100 sehr angenehm',
+    darwin: 'Kern sinkt tief & dunkel vs. steigt hoch & hell (ohne Bewegungsharmonie nach Pollick 2001)'
+  },
+  E: {
+    name: 'E · Energie',
+    min: '0 ganz ruhig',
+    mid: '40 Mitte',
+    max: '100 hochgeladen',
+    darwin: 'Eine weiche Ruhekontur vs. mehrfache dichte Takt-Spurringe'
+  },
+  M: {
+    name: 'M · Macht',
+    min: '0 ohnmächtig',
+    mid: '50 ebenbürtig',
+    max: '100 überlegen',
+    darwin: 'Kleiner Kern in eingedrückter Mulde unter großem Gegenüber vs. großer Kern auf Kuppe über kleinem Gegenüber'
+  },
+  H: {
+    name: 'H · Ungewissheit',
+    min: '0 gewiss',
+    mid: '40 neutral',
+    max: '100 völlig ungewiss',
+    darwin: 'Ein scharfer Strahl vs. weiter 8-Zweig-Susskind-Fächer'
+  },
+  A: {
+    name: 'A · Richtung (Fassung 2)',
+    min: '−100 Rückzug',
+    mid: '0 verharren',
+    max: '+100 Annäherung',
+    darwin: 'Einwärts-Pfeile ziehen in den Schutz vs. ruhige Tangente vs. Auswärts-Pfeile über die Grenze'
+  },
+  T: {
+    name: 'T · Zeitrichtung',
+    min: '−100 Vergangenheit',
+    mid: '0 Jetzt',
+    max: '+100 Zukunft',
+    darwin: 'Echo-Bögen nach links vs. zentrierter Ring vs. Richtungskeile nach rechts'
+  },
+  B: {
+    name: 'B · Weite',
+    min: '0 eng',
+    mid: '40 Mitte',
+    max: '100 weit offen',
+    darwin: 'Dicke schließende Grenze mit Einwärts-Haken vs. weiter gestrichelter offener Horizont'
+  },
+  C: {
+    name: 'C · Auslöser',
+    min: '−100 „ich“',
+    mid: '0 unklar',
+    max: '+100 „der andere“',
+    darwin: 'Rückschleife am eigenen Kern vs. Zielvektor mit Fadenkreuz auf dem Gegenüber'
   }
-  tiles.push(`<section><h2>${NAMES[k]}</h2><p class="el">Neu: ${NEW_ELEMENT[k]}</p><div class="row">${sec.join('')}</div></section>`);
-}
-const emoSec: string[] = [];
-for (const [id, name] of EMOS) {
-  const em = EMOTIONS.find((x) => x.id === id)!;
-  const s = svg(withContext({ ...em.coords, ...(em.R !== undefined ? { R: em.R } : {}), ...(em.K !== undefined ? { K: em.K } : {}) }));
-  writeFileSync(`neu/emo-${id}.svg`, s);
-  emoSec.push(pair(name, '', `emo-${id}`, s));
-}
-tiles.push(`<section><h2>Zwölf Gefühle</h2><div class="row">${emoSec.join('')}</div></section>`);
+};
 
-const html = `<title>Kontaktbogen Bildsprache 2</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const n1 = (v: number) => v.toFixed(1);
+const deg2rad = (deg: number) => (deg * Math.PI) / 180;
+
+function polar(cx: number, cy: number, r: number, deg: number): [number, number] {
+  const rad = deg2rad(deg);
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+function arrowHead(x1: number, y1: number, x2: number, y2: number, size: number): string {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const a1 = ang + Math.PI * 0.78;
+  const a2 = ang - Math.PI * 0.78;
+  return `M ${n1(x2 + size * Math.cos(a1))} ${n1(y2 + size * Math.sin(a1))} L ${n1(x2)} ${n1(y2)} L ${n1(x2 + size * Math.cos(a2))} ${n1(y2 + size * Math.sin(a2))}`;
+}
+
+function projectSvg(scene: SpaceScene): string {
+  const W = 320;
+  const H = 228;
+  const cx = W / 2;
+  const groundY = 122;
+  const cy = groundY - scene.lightColor.elevation * 34;
+  const coreR = Math.max(5.5, 11 * scene.mass.coreScale);
+  const horizonR = 26 + scene.horizon.b * 58;
+  const coreColor = rgba(scene.lightColor.rgb, 0.96);
+  const glowColor = rgba(scene.lightColor.rgb, 0.45);
+  const strokeMain = `rgb(${scene.lightColor.rgb.join(',')})`;
+
+  const parts: string[] = [];
+
+  // Hintergrundfläche der Bühne
+  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#0b101b"/>`);
+
+  // 1. Nebel (Haushalt fog) über dem Umfeld
+  if (scene.budget.fogOpacity > 0.03) {
+    parts.push(
+      `<circle cx="${cx}" cy="${groundY}" r="${n1(horizonR + 46)}" fill="rgba(148,163,184,${(scene.budget.fogOpacity * 0.24).toFixed(3)})"/>`,
+      `<circle cx="${cx}" cy="${groundY}" r="${n1(horizonR + 22)}" fill="rgba(148,163,184,${(scene.budget.fogOpacity * 0.16).toFixed(3)})"/>`
+    );
+  }
+
+  // 2. Höhenlinien / Mulde-Kuppe-Profil (Macht M: Darwin-Gegenteil)
+  const wellDip = -scene.mass.ownWellDepth * 20; // >0 = nach unten eingedrückte Mulde, <0 = Kuppe nach oben
+  const otherDip = -scene.mass.otherRidge * 14;
+  const baseLineY = groundY + 34;
+  parts.push(
+    `<path d="M 28 ${baseLineY} C 92 ${baseLineY}, 115 ${n1(baseLineY + wellDip)}, ${cx} ${n1(baseLineY + wellDip)} C 205 ${n1(baseLineY + wellDip)}, 232 ${n1(baseLineY + otherDip)}, 292 ${baseLineY}" fill="none" stroke="rgba(148,163,184,0.38)" stroke-width="1.4" ${
+      scene.mass.ownWellDepth < -0.15 ? 'stroke-dasharray="4 3"' : ''
+    }/>`
+  );
+  for (const ring of scene.mass.contourRings) {
+    const rx = (horizonR + 24) * ring.radiusFactor;
+    const ry = rx * 0.32;
+    const oy = baseLineY + ring.depthOffset * -10;
+    const stroke = ring.depthOffset < 0 ? 'rgba(244,114,182,0.5)' : 'rgba(56,189,248,0.5)';
+    parts.push(
+      `<ellipse cx="${cx}" cy="${n1(oy)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="none" stroke="${ring.depthOffset === 0 ? 'rgba(148,163,184,0.28)' : stroke}" stroke-width="1" stroke-opacity="${ring.alpha.toFixed(2)}" ${
+        ring.dashed ? 'stroke-dasharray="3 3"' : ''
+      }/>`
+    );
+  }
+
+  // 3. Sozialer Ring & primäres Gegenüber
+  const otherAngle = -26;
+  const otherDist = Math.max(horizonR + 18, 92);
+  const [ox, oy] = polar(cx, groundY, otherDist, otherAngle);
+  const otherR = Math.max(4, 7.5 * scene.mass.nodeScale);
+  const nodeTotal = 12;
+  const openCount = Math.round(nodeTotal * scene.context.openRatio);
+
+  for (let i = 0; i < nodeTotal; i++) {
+    const ang = -155 + (i / (nodeTotal - 1)) * 310;
+    if (Math.abs(ang - otherAngle) < 16) continue;
+    const [nx, ny] = polar(cx, groundY, horizonR + 22, ang);
+    const isOpen = i < openCount;
+    parts.push(
+      isOpen
+        ? `<circle cx="${n1(nx)}" cy="${n1(ny)}" r="3" fill="#0b101b" stroke="rgba(110,231,183,0.75)" stroke-width="1.3"/>`
+        : `<circle cx="${n1(nx)}" cy="${n1(ny)}" r="2.7" fill="rgba(100,116,139,0.55)"/>`
+    );
+  }
+
+  // Leck-Zugleinen (geschlossen/saugend) & Geben-Fäden (offen/wärmend)
+  for (let i = 0; i < scene.budget.leakCables; i++) {
+    const ang = 135 + i * 24;
+    const [nx, ny] = polar(cx, groundY, horizonR + 22, ang);
+    parts.push(`<line x1="${n1(cx)}" y1="${n1(cy)}" x2="${n1(nx)}" y2="${n1(ny)}" stroke="rgba(248,113,113,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>`);
+  }
+  for (let i = 0; i < scene.budget.giveThreads; i++) {
+    const ang = -135 + i * 24;
+    const [nx, ny] = polar(cx, groundY, horizonR + 22, ang);
+    parts.push(`<line x1="${n1(cx)}" y1="${n1(cy)}" x2="${n1(nx)}" y2="${n1(ny)}" stroke="rgba(52,211,153,0.6)" stroke-width="1.3"/>`);
+  }
+
+  // 4. Horizont-Grenze (Weite B)
+  const hStroke = scene.horizon.wallStyle === 'enclosing' ? 'rgba(226,232,240,0.72)' : scene.horizon.wallStyle === 'open' ? 'rgba(125,211,252,0.48)' : 'rgba(148,163,184,0.55)';
+  const dash = scene.horizon.wallStyle === 'open' ? 'stroke-dasharray="7 6"' : '';
+  parts.push(
+    `<circle cx="${cx}" cy="${groundY}" r="${n1(horizonR)}" fill="none" stroke="${hStroke}" stroke-width="${scene.horizon.wallWidth.toFixed(1)}" ${dash}/>`
+  );
+  if (scene.horizon.wallStyle === 'enclosing') {
+    for (let i = 0; i < scene.horizon.tickCount; i++) {
+      const ang = (i * 360) / scene.horizon.tickCount;
+      const [p1x, p1y] = polar(cx, groundY, horizonR, ang);
+      const [p2x, p2y] = polar(cx, groundY, Math.max(8, horizonR - 7), ang);
+      parts.push(`<line x1="${n1(p1x)}" y1="${n1(p1y)}" x2="${n1(p2x)}" y2="${n1(p2y)}" stroke="rgba(226,232,240,0.6)" stroke-width="1.2"/>`);
+    }
+  }
+
+  // 5. Möglichkeitsfächer (H) orientiert nach Zeitrichtung (T), mit zartem Öffnungstrichter (Susskind)
+  const baseFanDeg = scene.time.direction === 'past' ? 180 : scene.time.direction === 'future' ? 0 : -90;
+  if (scene.fan.branches.length > 1) {
+    const wedgeR = Math.max(46, Math.min(92, 34 + scene.fan.reach * 62));
+    const half = scene.fan.openDeg / 2;
+    const [w1x, w1y] = polar(cx, cy, wedgeR, baseFanDeg - half);
+    const [w2x, w2y] = polar(cx, cy, wedgeR, baseFanDeg + half);
+    const largeArc = scene.fan.openDeg > 180 ? 1 : 0;
+    parts.push(
+      `<path d="M ${n1(cx)} ${n1(cy)} L ${n1(w1x)} ${n1(w1y)} A ${n1(wedgeR)} ${n1(wedgeR)} 0 ${largeArc} 1 ${n1(w2x)} ${n1(w2y)} Z" fill="rgba(186,230,253,0.09)" stroke="rgba(186,230,253,0.22)" stroke-width="0.8"/>`
+    );
+  }
+  for (const br of scene.fan.branches) {
+    const len = 18 + br.reach * 86;
+    const ang = baseFanDeg + br.relativeAngleDeg;
+    const [fx, fy] = polar(cx, cy, len, ang);
+    parts.push(
+      `<line x1="${n1(cx)}" y1="${n1(cy)}" x2="${n1(fx)}" y2="${n1(fy)}" stroke="rgba(186,230,253,${br.alpha.toFixed(2)})" stroke-width="${(0.9 + br.weight * 1.6).toFixed(1)}" stroke-linecap="round"/>`
+    );
+  }
+
+  // 6. Zeit-Spurbögen (Vergangenheit links vs Zukunft rechts)
+  for (const arc of scene.time.traceArcs) {
+    if (arc.side === 0) {
+      parts.push(`<circle cx="${cx}" cy="${n1(cy)}" r="22" fill="none" stroke="rgba(165,243,252,0.32)" stroke-width="1"/>`);
+    } else {
+      const ax = cx + arc.offsetX * 76;
+      const dirSign = arc.side;
+      parts.push(
+        `<path d="M ${n1(ax - dirSign * 7)} ${n1(cy - 14)} Q ${n1(ax + dirSign * 6)} ${n1(cy)} ${n1(ax - dirSign * 7)} ${n1(cy + 14)}" fill="none" stroke="rgba(125,211,252,${arc.alpha.toFixed(2)})" stroke-width="1.4"/>`
+      );
+    }
+  }
+
+  // 7. Richtung über die Grenze (A Fassung 2: Rückzug nach innen vs Verharren vs Annäherung nach außen)
+  for (const tr of scene.stream.traces) {
+    if (tr.arrowDir === 0) {
+      const r = tr.fromFactor * horizonR;
+      const [s1x, s1y] = polar(cx, groundY, r, tr.angleDeg);
+      const [s2x, s2y] = polar(cx, groundY, r, tr.angleDeg + tr.sweepDeg);
+      parts.push(`<path d="M ${n1(s1x)} ${n1(s1y)} A ${n1(r)} ${n1(r)} 0 0 1 ${n1(s2x)} ${n1(s2y)}" fill="none" stroke="rgba(226,232,240,${tr.alpha.toFixed(2)})" stroke-width="${tr.width.toFixed(1)}" stroke-linecap="round"/>`);
+    } else {
+      const rFrom = tr.fromFactor * horizonR;
+      const rTo = tr.toFactor * horizonR;
+      const [sx, sy] = polar(cx, groundY, rFrom, tr.angleDeg);
+      const [ex, ey] = polar(cx, groundY, rTo, tr.angleDeg);
+      const col = tr.arrowDir < 0 ? `rgba(147,197,253,${tr.alpha.toFixed(2)})` : `rgba(253,186,116,${tr.alpha.toFixed(2)})`;
+      parts.push(
+        `<line x1="${n1(sx)}" y1="${n1(sy)}" x2="${n1(ex)}" y2="${n1(ey)}" stroke="${col}" stroke-width="${tr.width.toFixed(1)}" stroke-linecap="round"/>`,
+        `<path d="${arrowHead(sx, sy, ex, ey, 5)}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linecap="round"/>`
+      );
+    }
+  }
+
+  // 8. Auslöser (C): Selbst-Rückschleife vs Fokus auf äußeres Gegenüber
+  if (scene.source.selfLoop > 0.05) {
+    const lr = coreR + 8;
+    parts.push(
+      `<path d="M ${n1(cx - 2)} ${n1(cy - lr)} A ${n1(lr)} ${n1(lr)} 0 1 0 ${n1(cx + lr)} ${n1(cy)}" fill="none" stroke="rgba(244,114,182,${(0.35 + 0.6 * scene.source.selfLoop).toFixed(2)})" stroke-width="2"/>`,
+      `<path d="${arrowHead(cx + lr + 2, cy - 6, cx + lr, cy, 4.5)}" fill="none" stroke="rgba(244,114,182,0.9)" stroke-width="1.6"/>`
+    );
+  }
+  if (scene.source.otherFocus > 0.05) {
+    parts.push(
+      `<line x1="${n1(cx)}" y1="${n1(cy)}" x2="${n1(ox)}" y2="${n1(oy)}" stroke="rgba(251,191,36,${(0.35 + 0.6 * scene.source.otherFocus).toFixed(2)})" stroke-width="1.7" stroke-dasharray="5 3"/>`,
+      `<circle cx="${n1(ox)}" cy="${n1(oy)}" r="${n1(otherR + 5)}" fill="none" stroke="rgba(251,191,36,0.9)" stroke-width="1.5"/>`
+    );
+  }
+  parts.push(`<circle cx="${n1(ox)}" cy="${n1(oy)}" r="${n1(otherR)}" fill="rgba(226,232,240,0.85)" stroke="#0f172a" stroke-width="1.2"/>`);
+
+  // 9. Haushalt Schutzhülle & Kampfspitzen
+  if (scene.budget.shellThickness > 0.4) {
+    parts.push(
+      `<circle cx="${cx}" cy="${n1(cy)}" r="${n1(coreR + 5)}" fill="none" stroke="rgba(196,181,253,0.75)" stroke-width="${scene.budget.shellThickness.toFixed(1)}" stroke-dasharray="10 4"/>`
+    );
+  }
+  for (let i = 0; i < scene.budget.fightSpikes; i++) {
+    const ang = (i * 360) / scene.budget.fightSpikes + 18;
+    const [p1x, p1y] = polar(cx, cy, coreR + 2, ang);
+    const [p2x, p2y] = polar(cx, cy, coreR + 13, ang);
+    parts.push(`<line x1="${n1(p1x)}" y1="${n1(p1y)}" x2="${n1(p2x)}" y2="${n1(p2y)}" stroke="rgba(248,113,113,0.85)" stroke-width="1.7" stroke-linecap="round"/>`);
+  }
+
+  // 10. Energie-Spurringe (E) & Kern (V + M)
+  for (const ring of scene.rhythm.glowRings) {
+    parts.push(
+      `<circle cx="${cx}" cy="${n1(cy)}" r="${n1(coreR * ring.radiusFactor)}" fill="none" stroke="${strokeMain}" stroke-opacity="${ring.alpha.toFixed(2)}" stroke-width="${ring.width.toFixed(1)}" ${
+        ring.dashed ? 'stroke-dasharray="3 2"' : ''
+      }/>`
+    );
+  }
+  parts.push(`<circle cx="${cx}" cy="${n1(cy)}" r="${n1(coreR * 1.4)}" fill="${glowColor}"/>`);
+  parts.push(`<circle cx="${cx}" cy="${n1(cy)}" r="${n1(coreR)}" fill="${coreColor}" stroke="#f8fafc" stroke-opacity="0.45" stroke-width="1"/>`);
+
+  // 11. Reserve-Leiste (K) & Rückfluss am Boden der Karte
+  const barW = 140;
+  const barX = (W - barW) / 2;
+  const barY = H - 18;
+  const kPct = clamp(scene.context.reserveArc);
+  const kCol = kPct < 0.25 ? '#f87171' : kPct < 0.55 ? '#fbbf24' : '#34d399';
+  parts.push(
+    `<rect x="${barX}" y="${barY}" width="${barW}" height="5" rx="2.5" fill="rgba(148,163,184,0.22)"/>`,
+    `<rect x="${barX}" y="${barY}" width="${n1(barW * kPct)}" height="5" rx="2.5" fill="${kCol}" ${kPct < 0.25 ? 'fill-opacity="0.75"' : ''}/>`
+  );
+  if (scene.budget.gainGlow > 0.08) {
+    parts.push(`<rect x="${barX - 2}" y="${barY - 2}" width="${n1(barW * kPct + 4)}" height="9" rx="4" fill="none" stroke="rgba(52,211,153,${(scene.budget.gainGlow * 0.5).toFixed(2)})" stroke-width="1.2"/>`);
+  }
+
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img">${parts.join('')}</svg>`;
+}
+
+function renderCard(card: CardSpec): string {
+  const scene = spaceScene(card.coords);
+  const svg = projectSvg(scene);
+  const meta = `Hülle ${Math.round(scene.budget.shell * 100)}% · Nebel ${Math.round(scene.budget.fog * 100)}% · Kampf ${Math.round(scene.budget.fight * 100)}% · Leck ${Math.round(scene.budget.leak * 100)}% · R ${Math.round(card.coords.R)} · K ${Math.round(card.coords.K)}`;
+  return `<article class="card">
+    <header>
+      <div class="title">${esc(card.title)}${card.tag ? ` <span class="tag">${esc(card.tag)}</span>` : ''}</div>
+      <div class="sub">${esc(card.subtitle)}</div>
+    </header>
+    ${svg}
+    <footer>${esc(meta)}</footer>
+  </article>`;
+}
+
+function parseOutArg(): string {
+  const idx = process.argv.indexOf('--out');
+  if (idx >= 0 && process.argv[idx + 1]) return resolve(process.argv[idx + 1]);
+  return resolve('archiv/kontaktbogen.html');
+}
+
+function main() {
+  const outPath = parseOutArg();
+  const axisSections = AXIS_KEYS.map((axis) => {
+    const info = AXIS_LABELS[axis];
+    const cards: CardSpec[] = [
+      { title: info.min, subtitle: `${axis} = ${RANGE[axis].min}`, coords: withCtx({ [axis]: RANGE[axis].min }), tag: 'Min-Pol' },
+      { title: info.mid, subtitle: `${axis} = ${NEUTRAL[axis]}`, coords: withCtx({}), tag: 'Mitte' },
+      { title: info.max, subtitle: `${axis} = ${RANGE[axis].max}`, coords: withCtx({ [axis]: RANGE[axis].max }), tag: 'Max-Pol' }
+    ];
+    return `<section class="group">
+      <h2>${esc(info.name)}</h2>
+      <p class="darwin"><strong>Darwin-Prüfung:</strong> ${esc(info.darwin)}</p>
+      <div class="grid cols-3">${cards.map(renderCard).join('')}</div>
+    </section>`;
+  }).join('');
+
+  const householdCards: CardSpec[] = [
+    {
+      title: 'Schutz · Scham im engen Rückhalt',
+      subtitle: 'Hülle dämpft bei niedriger Macht & schwacher Reserve',
+      coords: withCtx({ V: -55, E: 25, M: 20, H: 35, A: -70, B: 20, C: -60 }, 15, 25),
+      tag: 'Haushalt: shell'
+    },
+    {
+      title: 'Nebel · Überlast bei leerer Reserve',
+      subtitle: 'Wenig Reserve K=10, viel Ungewissheit H=85',
+      coords: withCtx({ V: -60, E: 20, M: 30, H: 85, A: -40, T: 40, B: 25 }, 15, 10),
+      tag: 'Haushalt: fog'
+    },
+    {
+      title: 'Kampf · Wut im verschlossenen Umfeld',
+      subtitle: 'Kampfspitzen + Zielstrahl bei niederem Rückhalt R=10, K=20',
+      coords: byId('wut', 10, 20),
+      tag: 'Haushalt: fight'
+    },
+    {
+      title: 'Leck · Offen ohne Macht & Halt',
+      subtitle: 'Gestrichelte Zugleinen saugen bei M=10, B=85, R=10, K=20',
+      coords: withCtx({ V: -45, E: 35, M: 10, H: 60, A: -30, B: 85, C: 40 }, 10, 20),
+      tag: 'Haushalt: leak'
+    },
+    {
+      title: 'Geben & Rückfluss · Offenes Umfeld',
+      subtitle: 'Offene Außenknoten nähren den Reservebalken (K=75, R=95)',
+      coords: byId('freude', 95, 75),
+      tag: 'Haushalt: give + gain'
+    }
+  ];
+
+  const feelingCards: CardSpec[] = [
+    { title: 'Furcht (Susskind offen)', subtitle: 'Rückzug A=−75, weiter Möglichkeitsfächer H=80', coords: byId('furcht'), tag: 'Paar 1a' },
+    { title: 'Ekel (Susskind geschlossen)', subtitle: 'Rückzug A=−80, eng geschlossener Fächer H=25', coords: byId('ekel'), tag: 'Paar 1b' },
+    { title: 'Stolz (Darwin hoch/groß)', subtitle: 'Kuppe, groß, gehoben, frei', coords: byId('stolz'), tag: 'Paar 2a' },
+    { title: 'Scham (Darwin klein/Mulde)', subtitle: 'Mulde, klein, gesunken, Rückzug', coords: byId('scham'), tag: 'Paar 2b' },
+    { title: 'Wut vs. Mut · Wut', subtitle: 'Gegen anderen C=+90, Kampf, rote/heiße Lage', coords: byId('wut'), tag: 'Paar 3a' },
+    { title: 'Wut vs. Mut · Mut', subtitle: 'Zukunft T=+70, Annäherung A=+75, eigene Stärke', coords: byId('mut'), tag: 'Paar 3b' },
+    { title: 'Trauer (Verharren niedrig)', subtitle: 'A=0 verharren, V=−75 gesunken', coords: byId('trauer'), tag: 'Kern' },
+    { title: 'Gelassenheit', subtitle: 'V=+45 gehoben, E=15 ruhig, A=0 verharren', coords: byId('gelassenheit'), tag: 'Kern' },
+    { title: 'Mitleid (Fassung 2)', subtitle: 'M=45, A=−20 (überarbeitet gegenüber Fassung 1)', coords: byId('mitleid'), tag: 'v2 neu begründet' },
+    { title: 'Groll', subtitle: 'Leise Anspannung V=−65, E=45, A=+20', coords: byId('groll'), tag: 'F2 neu' },
+    { title: 'Schadenfreude', subtitle: 'Angenehm überlegen über Missgeschick anderer (C=+85)', coords: byId('schadenfreude'), tag: 'F2 neu' },
+    { title: 'Entsetzen', subtitle: 'Tiefer Schock, weite Ungewissheit, starker Rückzug', coords: byId('entsetzen'), tag: 'F2 neu' },
+    { title: 'Erleichterung', subtitle: 'Vergangenheit T=−60, Spannung fällt, frei atmend', coords: byId('erleichterung'), tag: 'F2 neu' },
+    { title: 'Enttäuschung', subtitle: 'Vergangenheit T=−50, leichte Trauer V=−55, Verharren', coords: byId('enttaeuschung'), tag: 'F2 neu' },
+    { title: 'Neutral (Mitte)', subtitle: 'Kein Gefühl dominiert — ehrliche Null-Ansicht', coords: withCtx({}), tag: 'Referenz' }
+  ];
+
+  const html = `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Emotion-Atlas 2.0 · Kontaktbogen Option D (Stufe 1)</title>
 <style>
-/* Layout: ein Raster aus Bildpaaren (bisher | neu), je Achse zwei Pole, dann zwölf Gefühle */
-:root{--bg:#f3f4f7;--surface:#ffffff;--line:#dcdfe7;--ink:#171b26;--muted:#5a6273;--accent:#1d6f86;--stage:#07080c;
---display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--surface:#161a23;--line:#272d3a;--ink:#e7e9ef;--muted:#9aa3b6;--accent:#6cc3d8;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1117;--surface:#161a23;--line:#272d3a;--ink:#e7e9ef;--muted:#9aa3b6;--accent:#6cc3d8;color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
-main{max-width:1240px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:8px}
-h1{font:700 1.6rem/1.2 var(--display);margin:0;text-wrap:balance}
-h2{font:700 1.2rem/1.3 var(--display);margin:1.6em 0 0;text-wrap:balance}
-p{margin:0;max-width:68ch}.muted{color:var(--muted)}
-.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 18px;margin:6px 0 4px;padding:0;list-style:none}
-.key b{font-weight:600}
-.notes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;max-width:none}
-.notes ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
-.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:12px}
-figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;min-width:0}
-figcaption{font-weight:600}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pair>div{display:grid;gap:2px;justify-items:center;min-width:0}
-.pair img,.pair svg{width:100%;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--stage);display:block}
-small{color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: #070b14; color: #e2e8f0; line-height: 1.45; }
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  h2 { margin: 0 0 4px; font-size: 16px; color: #7dd3fc; }
+  .lead { margin: 0 0 22px; color: #94a3b8; font-size: 14px; max-width: 860px; }
+  .group { margin-bottom: 30px; padding-bottom: 22px; border-bottom: 1px solid rgba(148,163,184,0.16); }
+  .darwin { margin: 0 0 12px; font-size: 13px; color: #cbd5e1; }
+  .grid { display: grid; gap: 14px; }
+  .cols-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .cols-4 { grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); }
+  .card { background: #101727; border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .title { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(56,189,248,0.14); color: #7dd3fc; font-weight: 600; white-space: nowrap; }
+  .sub { font-size: 12px; color: #94a3b8; }
+  svg { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid rgba(148,163,184,0.16); }
+  footer { font-size: 11px; color: #64748b; }
 </style>
+</head>
+<body>
 <main>
-<h1>Kontaktbogen Bildsprache 2</h1>
-<p>Links das heutige Bild als Standbild, rechts die neue Zuordnung als flache Projektion der geplanten räumlichen Szene. Jede Achse ist an beiden Polen gezeigt, alle anderen Achsen neutral; darunter zwölf Gefühle. Bitte nach Gefühl urteilen: Welche Seite liest sich besser, und wo fühlt sich ein Bild falsch an?</p>
-<ul class="key">
-<li><b>Glut</b> des Kerns: Energie</li>
-<li><b>Gitter und Mulde</b>: Macht (eigene Mulde = überlegen, Mulde beim anderen = ausgeliefert)</li>
-<li><b>Bahnfigur und Farbe</b>: Valenz (klare Blüte oder verschmiertes Knäuel)</li>
-<li><b>Zweige</b>: Ungewissheit (viele schwache = ungewiss)</li>
-<li><b>Wohin die Zweige zeigen</b>: Zeitrichtung (rechts Zukunft, links Vergangenheit, rundum Jetzt)</li>
-<li><b>Pfeile</b>: Richtung (einwärts, kreisend, auswärts)</li>
-<li><b>Kreis</b>: Weite</li>
-<li><b>Ring</b>: Auslöser, zwischen Kern und <b>Raute</b> (der andere)</li>
-</ul>
-<div class="notes">
-<p><b>Was die KI selbst sieht (vor deinem Urteil)</b></p>
-<ul>
-<li>Macht ist neu deutlich lesbarer: Die Mulde beim anderen zeigt „ausgeliefert“ auf einen Blick. Bisher war Macht nur Größe.</li>
-<li>Valenz trägt am angenehmen Pol (klare Blüte), am unangenehmen Pol wird die verstimmte Bahn zu einem Schleier. Der sieht aus wie Nebel, und Nebel stand bisher für Ungewissheit. Die Valenz hängt neu also vor allem an der Farbe.</li>
-<li>Das neue Bild ist leerer, weil Haushalt, Umfeld und Reserve im Entwurf noch fehlen. Der Vergleich ist deshalb nicht fair, was Lebendigkeit angeht; er prüft nur die acht Achsen.</li>
-<li>Pfeile für die Richtung sind eindeutig, aber technisch. Im Raum wären es fließende Teilchen.</li>
-</ul>
-</div>
-${tiles.join('\n')}
-</main>`;
-writeFileSync('kontaktbogen.html', html);
+  <h1>Kontaktbogen · Bildsprache Option D (Stufe 1)</h1>
+  <p class="lead">Projektion aus <code>spaceScene()</code> (Fassung 2, mit Rückzug/Verharren/Annäherung, Darwin-Gegensätzen, Susskind-Fächer, Spurpflicht im Standbild, Haushalt, Umfeld R und Reserve-Balken K unten).</p>
 
-console.log('Kontaktbogen geschrieben');
+  ${axisSections}
+
+  <section class="group">
+    <h2>Haushalt, Umfeld (R) &amp; Reserve (K)</h2>
+    <p class="darwin"><strong>Prüffrage:</strong> Sind Schutzhülle, Nebel, Kampfspitzen, Zugleinen (Leck), grüne Geben-Fäden, offene/geschlossene Außenknoten und Reserve-Balken auf einen Blick lesbar?</p>
+    <div class="grid cols-3">${householdCards.map(renderCard).join('')}</div>
+  </section>
+
+  <section class="group">
+    <h2>Schlüsselgefühle, Forschungspaare &amp; Fassung 2 (inkl. 5 neuer Gefühle)</h2>
+    <p class="darwin"><strong>Prüffrage:</strong> Trennen die Bilder Furcht vs. Ekel (Fächeröffnung), Stolz vs. Scham (Höhe + Mulde/Kuppe) und Wut vs. Mut (Farbe, Kampf vs. offene Kraft) ohne Legende?</p>
+    <div class="grid cols-3">${feelingCards.map(renderCard).join('')}</div>
+  </section>
+</main>
+</body>
+</html>`;
+
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, html, 'utf8');
+  const total = AXIS_KEYS.length * 3 + householdCards.length + feelingCards.length;
+  console.log(`Kontaktbogen Option D (Stufe 1) geschrieben: ${outPath} (${total} Bilder)`);
+}
+
+main();
