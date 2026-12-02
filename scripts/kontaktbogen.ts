@@ -327,6 +327,12 @@ function renderCard(card: CardSpec): string {
   </article>`;
 }
 
+/** Untertitel aus den Koordinaten, damit er nie von dem abweicht, was gezeichnet wird */
+const withValues = (card: CardSpec): CardSpec => ({
+  ...card,
+  subtitle: AXIS_KEYS.map((k) => `${k} ${card.coords[k]}`).join(" · ")
+});
+
 function parseOutArg(): string {
   const idx = process.argv.indexOf('--out');
   if (idx >= 0 && process.argv[idx + 1]) return resolve(process.argv[idx + 1]);
@@ -383,21 +389,21 @@ function main() {
   ];
 
   const feelingCards: CardSpec[] = [
-    { title: 'Furcht (Susskind offen)', subtitle: 'Rückzug A=−75, weiter Möglichkeitsfächer H=80', coords: byId('furcht'), tag: 'Paar 1a' },
-    { title: 'Ekel (Susskind geschlossen)', subtitle: 'Rückzug A=−80, eng geschlossener Fächer H=25', coords: byId('ekel'), tag: 'Paar 1b' },
-    { title: 'Stolz (Darwin hoch/groß)', subtitle: 'Kuppe, groß, gehoben, frei', coords: byId('stolz'), tag: 'Paar 2a' },
-    { title: 'Scham (Darwin klein/Mulde)', subtitle: 'Mulde, klein, gesunken, Rückzug', coords: byId('scham'), tag: 'Paar 2b' },
-    { title: 'Wut vs. Mut · Wut', subtitle: 'Gegen anderen C=+90, Kampf, rote/heiße Lage', coords: byId('wut'), tag: 'Paar 3a' },
-    { title: 'Wut vs. Mut · Mut', subtitle: 'Zukunft T=+70, Annäherung A=+75, eigene Stärke', coords: byId('mut'), tag: 'Paar 3b' },
-    { title: 'Trauer (Verharren niedrig)', subtitle: 'A=0 verharren, V=−75 gesunken', coords: byId('trauer'), tag: 'Kern' },
-    { title: 'Gelassenheit', subtitle: 'V=+45 gehoben, E=15 ruhig, A=0 verharren', coords: byId('gelassenheit'), tag: 'Kern' },
-    { title: 'Mitleid (Fassung 2)', subtitle: 'M=45, A=−20 (überarbeitet gegenüber Fassung 1)', coords: byId('mitleid'), tag: 'v2 neu begründet' },
-    { title: 'Groll', subtitle: 'Leise Anspannung V=−65, E=45, A=+20', coords: byId('groll'), tag: 'F2 neu' },
-    { title: 'Schadenfreude', subtitle: 'Angenehm überlegen über Missgeschick anderer (C=+85)', coords: byId('schadenfreude'), tag: 'F2 neu' },
-    { title: 'Entsetzen', subtitle: 'Tiefer Schock, weite Ungewissheit, starker Rückzug', coords: byId('entsetzen'), tag: 'F2 neu' },
-    { title: 'Erleichterung', subtitle: 'Vergangenheit T=−60, Spannung fällt, frei atmend', coords: byId('erleichterung'), tag: 'F2 neu' },
-    { title: 'Enttäuschung', subtitle: 'Vergangenheit T=−50, leichte Trauer V=−55, Verharren', coords: byId('enttaeuschung'), tag: 'F2 neu' },
-    { title: 'Neutral (Mitte)', subtitle: 'Kein Gefühl dominiert — ehrliche Null-Ansicht', coords: withCtx({}), tag: 'Referenz' }
+    { title: 'Furcht (Susskind offen)', subtitle: '', coords: byId('furcht'), tag: 'Paar 1a' },
+    { title: 'Ekel (Susskind geschlossen)', subtitle: '', coords: byId('ekel'), tag: 'Paar 1b' },
+    { title: 'Stolz (Darwin hoch/groß)', subtitle: '', coords: byId('stolz'), tag: 'Paar 2a' },
+    { title: 'Scham (Darwin klein/Mulde)', subtitle: '', coords: byId('scham'), tag: 'Paar 2b' },
+    { title: 'Wut vs. Mut · Wut', subtitle: '', coords: byId('wut'), tag: 'Paar 3a' },
+    { title: 'Wut vs. Mut · Mut', subtitle: '', coords: byId('mut'), tag: 'Paar 3b' },
+    { title: 'Trauer (Verharren niedrig)', subtitle: '', coords: byId('trauer'), tag: 'Kern' },
+    { title: 'Gelassenheit', subtitle: '', coords: byId('gelassenheit'), tag: 'Kern' },
+    { title: 'Mitleid (Fassung 2)', subtitle: '', coords: byId('mitleid'), tag: 'v2 neu begründet' },
+    { title: 'Groll', subtitle: '', coords: byId('groll'), tag: 'F2 neu' },
+    { title: 'Schadenfreude', subtitle: '', coords: byId('schadenfreude'), tag: 'F2 neu' },
+    { title: 'Entsetzen', subtitle: '', coords: byId('entsetzen'), tag: 'F2 neu' },
+    { title: 'Erleichterung', subtitle: '', coords: byId('erleichterung'), tag: 'F2 neu' },
+    { title: 'Enttäuschung', subtitle: '', coords: byId('enttaeuschung'), tag: 'F2 neu' },
+    { title: 'Neutral (Mitte)', subtitle: '', coords: withCtx({}), tag: 'Referenz' }
   ];
 
   const html = `<!doctype html>
@@ -441,7 +447,7 @@ function main() {
   <section class="group">
     <h2>Schlüsselgefühle, Forschungspaare &amp; Fassung 2 (inkl. 5 neuer Gefühle)</h2>
     <p class="darwin"><strong>Prüffrage:</strong> Trennen die Bilder Furcht vs. Ekel (Fächeröffnung), Stolz vs. Scham (Höhe + Mulde/Kuppe) und Wut vs. Mut (Farbe, Kampf vs. offene Kraft) ohne Legende?</p>
-    <div class="grid cols-3">${feelingCards.map(renderCard).join('')}</div>
+    <div class="grid cols-3">${feelingCards.map(withValues).map(renderCard).join('')}</div>
   </section>
 </main>
 </body>
