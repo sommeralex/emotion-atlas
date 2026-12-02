@@ -82,7 +82,18 @@ export const en: Dictionary = {
   },
   stage: {
     nearest: 'closest match',
-    similarity: '{p}% match, then {name} ({p2}%)',
+    directionKicker: 'direction',
+    directionSub: 'strength {s}% in this direction · next {name}',
+    betweenKicker: 'blend',
+    betweenTitle: 'lies between {a} and {b}',
+    betweenSub: 'strength {s}% · similarly close to both',
+    neutralKicker: 'quiet centre',
+    neutralTitle: 'near neutral · no specific feeling',
+    neutralHint: 'only a slight tilt (towards {name})',
+    neutralZero: 'starting point of all eight axes',
+    gapKicker: 'open state',
+    gapTitle: 'no feeling in the catalogue lies close',
+    gapHint: 'still closest: {name} (distance {d})',
     intensity: 'Intensity: {level}',
     intensityLevels: ['weak', 'moderate', 'strong', 'very strong'],
     reserveGrows: 'Reserve growing',
@@ -90,7 +101,7 @@ export const en: Dictionary = {
     reserveHolds: 'Reserve holding',
     introTitle: 'How are you right now?',
     introText:
-      'Use the sliders to set how it feels to you. The atlas shows which feeling lies closest. Or pick a feeling from the catalogue.',
+      'Use the sliders to set how it feels to you. The atlas shows which feeling lies closest – or honestly tells you when none fits well. Or pick a feeling from the catalogue.',
     canvasSelf: 'me',
     canvasOther: 'the other',
     canvasLabel: 'Picture of the current state: {name}'
@@ -111,7 +122,10 @@ export const en: Dictionary = {
     feeling: 'How it feels',
     fn: 'What it is for',
     lever: 'Lever',
-    speculative: 'Speculative'
+    speculative: 'Speculative',
+    neutralNote: 'This state lies near the quiet centre – no clear feeling stands out yet. Below is the nearest direction ({name}) for orientation.',
+    betweenNote: 'This state lies between {a} and {b}. Below is the first neighbour for reference.',
+    gapNote: 'None of the catalogue entries lies close to this combination (distance {d}). Below is only the closest reference ({name}).'
   },
   controls: {
     heading: 'State',
@@ -600,7 +614,7 @@ export const en: Dictionary = {
       moeglichkeiten: {
         name: 'Fan of possibilities',
         meaning: 'What you see coming (uncertainty): with certainty one bright branch that reaches far; with uncertainty up to eight faint, short branches, each as clear as its probability. Time focus decides where the fan points: right into the future, left back into the past (“what if”), all around in the present.',
-        basis: 'Uncertainty as entropy (Shannon; 0 to 3 bits is our choice); surprise as the basic quantity: Joffily & Coricelli 2013'
+        basis: 'Uncertainty measured in bits (0 to 3 bits is our choice, up to eight possibilities); surprise as the basic quantity: Joffily & Coricelli 2013'
       },
       ziel: {
         name: '“me” and “the other”',

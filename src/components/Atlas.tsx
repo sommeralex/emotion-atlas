@@ -40,7 +40,6 @@ import {
   LAPSE,
   NEUTRAL,
   RANGE,
-  axisDistance,
   clamp,
   HABIT_BASE,
   coordsOf,
@@ -58,6 +57,7 @@ import {
   type Habit,
   type Key
 } from '@/model/model';
+import { nameState } from '@/model/naming';
 import { advancePhases, drawScene, newPhases } from '@/model/scene';
 import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
@@ -186,13 +186,39 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
   const model = useMemo(() => derive(feltCoords), [feltCoords]);
   const sound = useSound(model);
 
-  const ranked = useMemo(
-    () => EMOTIONS.map((em) => ({ em, ...axisDistance(feltCoords, em.coords) })).sort((x, y) => x.dist - y.dist),
-    [feltCoords]
-  );
-  const nearest = ranked[0];
-  const second = ranked[1];
-  const nearestText = dict.emotions[nearest.em.id];
+  const naming = useMemo(() => nameState(feltCoords), [feltCoords]);
+  const nearestEm = naming.primary;
+  const nearestText = dict.emotions[nearestEm.id];
+  const secondText = dict.emotions[naming.secondary.id];
+  const stageKicker =
+    naming.kind === 'neutral'
+      ? dict.stage.neutralKicker
+      : naming.kind === 'gap'
+        ? dict.stage.gapKicker
+        : naming.kind === 'between'
+          ? dict.stage.betweenKicker
+          : naming.by === 'direction'
+            ? dict.stage.directionKicker
+            : dict.stage.nearest;
+  const stageTitle =
+    naming.kind === 'neutral'
+      ? dict.stage.neutralTitle
+      : naming.kind === 'gap'
+        ? dict.stage.gapTitle
+        : naming.kind === 'between'
+          ? fmt(dict.stage.betweenTitle, { a: nearestText.name, b: secondText.name })
+          : nearestText.name;
+  const stageSub =
+    naming.kind === 'neutral'
+      ? naming.showHint
+        ? fmt(dict.stage.neutralHint, { name: nearestText.name })
+        : dict.stage.neutralZero
+      : naming.kind === 'gap'
+        ? fmt(dict.stage.gapHint, { name: nearestText.name, d: naming.dist.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) })
+        : naming.kind === 'between'
+          ? fmt(dict.stage.betweenSub, { s: naming.strengthPct.toLocaleString(lang) })
+          : fmt(dict.stage.directionSub, { s: naming.strengthPct.toLocaleString(lang), name: secondText.name });
+  const stageDotColor = naming.kind === 'match' ? emotionColor(nearestEm.coords) : emotionColor(feltCoords);
 
   const selectEmotion = useCallback((em: EmotionPoint) => {
     setExpPlaying(false);
@@ -509,14 +535,12 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
           <div className="relative h-full overflow-hidden rounded-2xl border border-line bg-stage">
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3">
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-wider text-slate-400">{dict.stage.nearest}</div>
+                <div className="text-[10px] uppercase tracking-wider text-slate-400">{stageKicker}</div>
                 <div className="flex items-center gap-2 text-base font-bold text-white">
-                  <span className="h-3 w-3 shrink-0 rounded-full border border-white/30" style={{ background: emotionColor(nearest.em.coords) }} />
-                  {nearestText.name}
+                  <span className="h-3 w-3 shrink-0 rounded-full border border-white/30" style={{ background: stageDotColor }} />
+                  {stageTitle}
                 </div>
-                <div className="text-[11px] text-slate-400">
-                  {fmt(dict.stage.similarity, { p: nearest.similarity, name: dict.emotions[second.em.id].name, p2: second.similarity })}
-                </div>
+                <div className="text-[11px] text-slate-400">{stageSub}</div>
               </div>
               <div className="shrink-0 text-right">
                 <div className={`flex items-center justify-end gap-1 text-xs font-semibold ${tendency.tone}`}>
@@ -528,7 +552,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                 </div>
               </div>
             </div>
-            <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label={fmt(dict.stage.canvasLabel, { name: nearestText.name })} />
+            <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label={fmt(dict.stage.canvasLabel, { name: stageTitle })} />
             {experiment && expTexts ? (
               <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 to-transparent p-3">
                 <div className="text-xs font-bold text-cyan-200">{expTexts.steps[expStepIndex].title}</div>
@@ -796,7 +820,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
               <section className="rounded-2xl border border-line bg-surface p-4">
                 <h2 id="catalog-heading" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-2">
                   <Layers className="h-4 w-4 text-accent" aria-hidden />
-                  {fmt(dict.catalog.heading, { count: EMOTIONS.length })}
+                  {fmt(dict.catalog.heading, { count: EMOTIONS.length.toLocaleString(lang) })}
                 </h2>
                 <Segmented
                   ids={LAYER_TABS}
@@ -844,16 +868,28 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
 
             {/* VERORTUNG */}
             <div role="tabpanel" id={panelId('atlas', 'verortung')} aria-labelledby={tabId('atlas', 'verortung')} hidden={tab !== 'verortung'}>
-              <Verortung coords={feltCoords} activeId={nearest.em.id} onSelect={selectEmotion} onPlace={placeWord} dict={dict} lang={lang} />
+              <Verortung coords={feltCoords} activeId={nearestEm.id} onSelect={selectEmotion} onPlace={placeWord} dict={dict} lang={lang} />
             </div>
 
             {/* BILD LESEN: Gefühl, Haushalt, Legende */}
             <div role="tabpanel" id={panelId('atlas', 'lesen')} aria-labelledby={tabId('atlas', 'lesen')} hidden={tab !== 'lesen'} className="space-y-4">
+              {naming.kind !== 'match' && (
+                <div className="rounded-2xl border border-warm/40 bg-warm-soft px-4 py-3 text-xs leading-relaxed text-ink-2">
+                  {naming.kind === 'neutral'
+                    ? fmt(dict.details.neutralNote, { name: nearestText.name })
+                    : naming.kind === 'between'
+                      ? fmt(dict.details.betweenNote, { a: nearestText.name, b: secondText.name })
+                      : fmt(dict.details.gapNote, {
+                          name: nearestText.name,
+                          d: naming.dist.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                        })}
+                </div>
+              )}
               <div className="rounded-2xl border border-line bg-surface p-4">
                 <h2 className="flex flex-wrap items-center gap-2 text-base font-bold text-ink">
                   <Heart className="h-4 w-4 text-bad" aria-hidden />
                   {nearestText.name}
-                  {nearest.em.layer === 3 && (
+                  {nearestEm.layer === 3 && (
                     <span className="rounded-full border border-warm/50 bg-warm-soft px-2 py-0.5 text-[11px] font-semibold text-warm">{dict.details.speculative}</span>
                   )}
                 </h2>
@@ -884,7 +920,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                   {model.gain > 0.005 && (
                     <span className="flex items-center gap-1 text-xs font-semibold text-good">
                       <Sparkles className="h-3.5 w-3.5" aria-hidden />
-                      {fmt(dict.budget.returns, { p: pct(model.gain) })}
+                      {fmt(dict.budget.returns, { p: pct(model.gain).toLocaleString(lang) })}
                     </span>
                   )}
                 </div>

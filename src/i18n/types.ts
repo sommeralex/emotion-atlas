@@ -126,7 +126,18 @@ export interface Dictionary {
   };
   stage: {
     nearest: string;
-    similarity: string;
+    directionKicker: string;
+    directionSub: string;
+    betweenKicker: string;
+    betweenTitle: string;
+    betweenSub: string;
+    neutralKicker: string;
+    neutralTitle: string;
+    neutralHint: string;
+    neutralZero: string;
+    gapKicker: string;
+    gapTitle: string;
+    gapHint: string;
     intensity: string;
     intensityLevels: [string, string, string, string];
     reserveGrows: string;
@@ -144,7 +155,15 @@ export interface Dictionary {
     inPicture: string;
     parts: Record<'shell' | 'fog' | 'fight' | 'leak' | 'avail', { label: string; picture: string }>;
   };
-  details: { feeling: string; fn: string; lever: string; speculative: string };
+  details: {
+    feeling: string;
+    fn: string;
+    lever: string;
+    speculative: string;
+    neutralNote: string;
+    betweenNote: string;
+    gapNote: string;
+  };
   controls: { heading: string; showAll: string; showCore: string; contextHeading: string; contextNote: string };
   axes: Record<Key, AxisText>;
   lapse: {

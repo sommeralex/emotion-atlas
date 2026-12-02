@@ -82,7 +82,18 @@ export const de: Dictionary = {
   },
   stage: {
     nearest: 'am nächsten',
-    similarity: '{p} % Übereinstimmung, danach {name} ({p2} %)',
+    directionKicker: 'Richtung',
+    directionSub: 'Ausprägung {s} % dieser Richtung · danach {name}',
+    betweenKicker: 'Mischlage',
+    betweenTitle: 'liegt zwischen {a} und {b}',
+    betweenSub: 'Ausprägung {s} % · ähnlich nah an beiden',
+    neutralKicker: 'ruhige Mitte',
+    neutralTitle: 'neutralnah · kein bestimmtes Gefühl',
+    neutralHint: 'nur leichter Ausschlag (Richtung {name})',
+    neutralZero: 'Ausgangspunkt aller acht Achsen',
+    gapKicker: 'freie Lage',
+    gapTitle: 'kein Gefühl aus dem Katalog liegt nahe',
+    gapHint: 'noch am nächsten: {name} (Abstand {d})',
     intensity: 'Intensität: {level}',
     intensityLevels: ['schwach', 'mittel', 'stark', 'sehr stark'],
     reserveGrows: 'Reserve wächst',
@@ -90,7 +101,7 @@ export const de: Dictionary = {
     reserveHolds: 'Reserve hält sich',
     introTitle: 'Wie geht es dir gerade?',
     introText:
-      'Stell mit den Reglern ein, wie es sich für dich anfühlt. Der Atlas zeigt, welches Gefühl am nächsten liegt. Oder wähle ein Gefühl aus dem Katalog.',
+      'Stell mit den Reglern ein, wie es sich für dich anfühlt. Der Atlas zeigt, welches Gefühl am nächsten liegt – oder ehrlich, wenn keines nah genug liegt. Oder wähle ein Gefühl aus dem Katalog.',
     canvasSelf: 'ich',
     canvasOther: 'der andere',
     canvasLabel: 'Bild des eingestellten Zustands: {name}'
@@ -111,7 +122,10 @@ export const de: Dictionary = {
     feeling: 'Wie es sich anfühlt',
     fn: 'Wozu es dient',
     lever: 'Hebel',
-    speculative: 'Spekulativ'
+    speculative: 'Spekulativ',
+    neutralNote: 'Dieser Zustand liegt nahe der ruhigen Mitte – es gibt noch kein ausgeprägtes Gefühl. Unten steht zur Orientierung die nächste Richtung ({name}).',
+    betweenNote: 'Dieser Zustand liegt zwischen {a} und {b}. Unten steht der erste Nachbar zur Orientierung.',
+    gapNote: 'Keines der Katalog-Gefühle liegt dieser Kombination nahe (Abstand {d}). Unten steht zum Vergleich nur der noch nächste Eintrag ({name}).'
   },
   controls: {
     heading: 'Zustand',
@@ -596,7 +610,7 @@ export const de: Dictionary = {
       moeglichkeiten: {
         name: 'Möglichkeitsfächer',
         meaning: 'Was du kommen siehst (Ungewissheit): Bei Gewissheit ein heller Zweig, der weit reicht; bei Ungewissheit bis zu acht schwache, kurze Zweige, jeder so deutlich wie seine Wahrscheinlichkeit. Die Zeitrichtung bestimmt, wohin der Fächer zeigt: nach rechts in die Zukunft, nach links zurück („was wäre gewesen, wenn“), im Jetzt rundum.',
-        basis: 'Ungewissheit als Entropie (Shannon; 0 bis 3 bit sind eine Setzung); Überraschung als Grundgröße: Joffily & Coricelli 2013'
+        basis: 'Ungewissheit als Informationsmaß (0 bis 3 bit sind eine Setzung, bis zu acht Möglichkeiten); Überraschung als Grundgröße: Joffily & Coricelli 2013'
       },
       ziel: {
         name: '„ich“ und „der andere“',

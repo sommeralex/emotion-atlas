@@ -257,6 +257,32 @@ Idee des Auftraggebers: die Bildsprache bewusst zuerst in 3D denken, dann Zeit (
   - **N2:** Schadenfreude (exakt und abgemildert) wird korrekt als `schadenfreude` (nicht mehr `mitleid`) erkannt; auf milden Strahlen ab `NEUTRAL` (`s = 0,25 / 0,4 / 0,6`) erkennt die Richtung die 15 Grundgefühle verlässlicher wieder als der euklidische Abstand.
   - **N3 (Ehrlichkeitsschwellen für die Bühne):** Neutralnah bei `mag < 0,14`; „kein Gefühl liegt nahe“ (Lücke) bei `cos < 0,65` und `dist > 0,48`; „liegt zwischen A und B“ bei Kosinus-Abstand `< 0,04` oder Abstands-Differenz `< 0,1` (`CLEAR_DIFFERENCE / 2`).
 
+**Ergebnis F5-v2 (gerechnet nach Vorregistrierung `254fd02`, unveränderte Regeln `stability.ts`):**
+- **Umfang:** `S1 = 39`, `S2 = 70`, `S3 = 8`.
+- **P1 (Vorhersagegüte der 22 Regeln):**
+  - `S1` (`g = 1`): Fehler `0,396` (gemischt `0,451`), `p = 0,0005` (gegenüber Fassung 1 mit `0,42` vs. `0,48` verbessert); auch bei `g = 0,5 / 1 / 2 / 3` jeweils `p = 0,0005`.
+  - `S2` (`g = 1`): Fehler `0,374` (gemischt `0,423`), `p = 0,0005`.
+  - `S3` (Ebene 3, erkundend, `g = 1`): Fehler `0,423`, `p = 0,0345`.
+  - Mahalanobis-Prüfung: `S1 p = 0,0005`, `S2 p = 0,0005`. Achsengewichte `20/20`, Regelgewichte `30/30`.
+  - Mittlerer Fehler auf `A` (`|A_set - A_pred|` im `u`-Raum, `S1, g = 1`): `0,430`.
+- **Fokus-Zustände (`g = 1`) und ehrlicher Befund zu `A-Verursacher`:**
+  - Gut getroffen bzw. deutlich enger: `erleichterung` (`err 0,04`, `A 0 -> -0`), `groll` (`err 0,10`, `A 20 -> 20`), `mitleid` (`err 0,17`, `E 35 -> 35`, `M 45 -> 56`, `A -20 -> 5`), `schadenfreude` (`err 0,18`, `M 70 -> 67`), `enttaeuschung` (`err 0,31`), `scham` (`err 0,45`, `A -75 -> -4`).
+  - **Offener Widerspruch bleibt bei Flucht/Abwehr trotz gekipptem `A`:** `furcht` (`err 0,51`, `A -75 -> +2`), `ekel` (`err 0,52`, `A -80 -> +15`), `entsetzen` (`err 0,67`, `A -80 -> +14`). Ursache in der vorab festgeschriebenen Regel `A-Verursacher` (`neg(u) * pos(u.C)`): Sie drückt `A` bei negativem `u` und `C > 0` pauschal ins Positive (Angriff/Gegenwehr) und unterscheidet nicht zwischen starker Gegenwehr (`Wut`) und Flucht/Abwendung (`Furcht`, `Ekel`, `Entsetzen`). Die Regeln wurden wegen der Vorregistrierung nicht angepasst; dieser Befund wird als neue Hypothese für eine spätere Regelprüfung geführt.
+- **P2 (Normen gegen Übrige):** Nicht gestützt (mittlerer Rang Norm `60,6` vs. Übrige `54,4`, `p = 0,2941`).
+- **P3 (Attraktoren):** Weiterhin jeweils `1` freier Attraktor je Verstärkung (`g = 0,5`: `V6 E39 M52 H39 A-0 T-4 B41 C-2`, am nächsten an `unwohl` `0,35`; `g = 1`: `V24 E39 M57 H32 A-0 T-16 B46 C-12`, am nächsten an `erleichterung` `0,33`; `g = 2`: am nächsten an `stolz` `0,58`; `g = 3`: `V99 E40 M95 H0 A-0 T-96 B85 C-90`, am nächsten an `stolz` `0,65`).
+
+**Ergebnis Benennungstest (`scripts/naming-eval.ts`, gerechnet auf `254fd02`):**
+- **N1 (Radel-Wörter ohne Kerne/Doppelfamilien, `n = 85`):** Familien-Treffer über Richtung `62 (72,9 %)` gegenüber Abstand `58 (68,2 %)` (Zufall `16,7 %`, `onlyDir: 6`, `onlyDist: 2`, McNemar `p = 0,2891`).
+- **N2b (15 Grundgefühle auf milden Strahlen ab `NEUTRAL`):** Richtung erkennt bei allen drei Stärken `15/15` (`s = 0,25`, `0,40`, `0,60`), der reine Abstand nur `3/15` (`s = 0,25`), `3/15` (`s = 0,40`) und `12/15` (`s = 0,60`).
+- **N2a & N3 (Einzelproben):**
+  - `Schadenfreude (exakt)`: `mag = 0,71 [KLAR]`, beide -> `schadenfreude` (`d = 0,00`, `cos = 1,00`).
+  - `Schadenfroh-Variante (abgemildert)`: `mag = 0,57 [KLAR]`, beide -> `schadenfreude` (`d = 0,16`, `cos = 0,99`).
+  - `Mitte zwischen Wut und Hass`: `mag = 0,98 [ZWISCHEN]`, `d = 0,16 / 0,16`, `cos = 0,99 / 0,99`.
+  - `Leichte Trauer (s = 0,35)`: `mag = 0,27`, Abstand ergibt `enttaeuschung (d = 0,29)`, Richtung ergibt `trauer (cos = 1,00, enttaeuschung cos = 0,94)`.
+  - `Nahe Neutral`: `mag = 0,05 [NEUTRALNAH]`.
+  - `Unbenannte Ecke`: `mag = 1,22 [LUECKE]`, `d = 1,15`, `cos = 0,39`.
+- **Umsetzung in `src/model/naming.ts`:** „Name aus der Richtung (`cos`), Stärke aus dem Abstand“, exakt eingerastet nur am Katalogpunkt selbst (`dist < 0,06`), plus Strahlschutz gegen Scheintie auf demselben Richtungsstrahl (`onBestRay`, da `furcht` und `panik` `cos = 0,97` teilen) sowie ehrliche Zustandsarten `neutral`, `between` und `gap`.
+
 **Was Ausdrucksbilder von Menschen und Tieren lehren (01.12.2026)**
 
 Frage des Auftraggebers: Wenn man Bilder von Gefühlen bei Menschen und Tieren nimmt und die wichtigsten Vektoren betrachtet, gibt es etwas für Modell und Bild? Geprüft am 01.12.2026: Jack, Garrod & Schyns 2014 (Current Biology 24, 187–192), Pollick u. a. 2001 (Cognition 82, B51–B61), Susskind u. a. 2008 (Nature Neuroscience 11, 843–850), Schneirla 1959 (Nebraska Symposium on Motivation 7). Übrige Quellen zu prüfen.
@@ -879,7 +905,7 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 | F5 | ~~**Stabile Zustände prüfen**~~ (erledigt 01.12.2026: vorregistriert in af2b021; P1 gestützt, aber schwach; P2 und P3 nicht gestützt: eine Ruhelage statt vieler Attraktoren; siehe „Ergebnis F5“) | Wechselwirkung der Achsen aus der Literatur, **vor** dem Rechnen festgeschrieben; Attraktoren von einem festen Gitter aus; Vergleich mit Katalog und Wörtern gegen gleichmäßig verteilte Vergleichspunkte; Ergebnis ehrlich berichten. | F4 | L | KI |
 | F5b | ~~**Gegenprobe an fremden Daten**~~ (erledigt 01.12.2026, vorregistriert in a6b3281: Teil 1 gestützt, die Regeln sagen Erregung und Dominanz von Menschen über die Valenz hinaus voraus; Teil 2 nicht gestützt, kein Kipppunkt als Modellmerkmal; siehe „Ergebnis F5b“) | NRC-Abgleich der Regeln; Summen-Fassung mit drei Vorhersagen | F5 | S | KI |
 | F3b | ~~**Trägerprofil**~~ (erledigt 01.12.2026: Profil, Unterscheidung nach Lane & Schwartz, Erleben als Einschätzung, Vergleich „derselbe Zustand, verschiedene Wesen“; keine Zahl für die Spanne; siehe „Ergebnis F3b“) | Profil statt Stufe (Abschnitt „Universelles Modell“): Granularität und Spanne neu, jede Profil-Größe mit Anker aus Tier- und Entwicklungsforschung; Erleben als Einschätzung je Träger; Repertoire jedes Trägers als stabile Zustände aus F5 innerhalb seines Profils; Zeitraffer „derselbe Zustand, verschiedene Profile“. | F5 | M | KI |
-| F5-v2 | **Richtung (Fassung 2), 5 Kataloggefühle & Bühnen-Benennung** | Vorregistrierung festgeschrieben (01.12.2026); danach F5-v2 und Benennungstest rechnen, Ergebnisse ehrlich berichten und ehrliche Bühnenbenennung umsetzen. | F5 | M | KI |
+| F5-v2 | ~~**Richtung (Fassung 2), 5 Kataloggefühle & Bühnen-Benennung**~~ (erledigt 01.12.2026: Vorregistrierung `254fd02`, F5-v2 `p = 0,0005`, ehrlicher Befund zu `A-Verursacher`, `naming.ts` + ehrliche Bühnenanzeige umgesetzt; siehe „Ergebnis F5-v2“) | Vorregistrierung festgeschrieben (01.12.2026); danach F5-v2 und Benennungstest rechnen, Ergebnisse ehrlich berichten und ehrliche Bühnenbenennung umsetzen. | F5 | M | KI |
 | B | **Bildsprache Option D (Stufe 1: Raummodell + Kontaktbogen)** | Entschieden 01.12.2026 (Option D, angepasst an `b022e98`, gestuft). Stufe 1: räumliche Szenenbeschreibung mit Tests („ein Kanal, eine Achse“, Spurpflicht, Darwin-Prüfregel) + neuer Kontaktbogen inkl. Haushalt, Umfeld, Reserve für Prüfung nach Gefühl; erst danach Stufe 2 (2D-Projektion im Atlas) vor der Story. | F5-v2 | L | KI, Prüfung nach Gefühl: Auftraggeber |
 | 2 | **Story-Gerüst auf vier Akte** | Neue Kapitelfolge nach dem Abschnitt „Scroll-Story“, Start bei 0 (leere Bühne, Farbe nach Entscheidung E1), Sprungnavigation zu Akten und Kapiteln (immer erreichbar, Tastatur, 44 px), Anker und Tests anpassen. Vorhandene Kapitel ziehen nur um, neue Inhalte kommen in 3 und 4. Die Story erzählt Bild und Herleitung; deshalb erst nach F1 bis F3, damit sie nicht zweimal geschrieben wird. | E1, F1–F3 | M | KI |
 | 3 | **Akt 2: Herleitung** | Kapitel „Wie hat man versucht, Gefühle zu ordnen?“ mit offener Erklärung der KI-Synthese; die dafür genannten Quellen am Original prüfen (nur Geprüftes oder als „zu prüfen“ Geführtes erscheint); Formulierung „leitet nicht her“ in `dict.guide.assumptions`, Kapitel 0 und `CLAUDE.md` angleichen. Gewöhnung im Kapitel „Obergrenze“ zeigen (Gegenreaktion im Zeitraffer). | 2 | M | KI |
