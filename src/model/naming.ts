@@ -1,5 +1,6 @@
 // Ehrliche Benennung eines eingestellten Zustands (Name aus der Richtung, Stärke aus dem Abstand).
 // Vorregistriert in PLAN.md und scripts/naming-eval.ts; verdeckt Lücken, Neutralnähe und Mischlagen nicht.
+// Die Richtung ist eine Setzung: An crowd-enVent (F4c, 02.12.2026) traf der Abstand knapp besser.
 
 import { EMOTIONS } from './emotions';
 import { AXIS_KEYS, CLEAR_DIFFERENCE, NEUTRAL, RANGE, axisDistance, clamp, type AxisCoords, type EmotionPoint } from './model';
