@@ -275,8 +275,8 @@ function auc(idx: number[], score: number[], y: number[]): number {
 
 // --- c) Benennung -----------------------------------------------------------
 type Vec = number[];
-const delta = (c: Record<string, number>, axes: AxisKey[]): Vec =>
-  axes.map((k) => (c[k] - NEUTRAL[k]) / (RANGE[k].max - RANGE[k].min));
+const delta = (c: Partial<Record<AxisKey, number>>, axes: AxisKey[]): Vec =>
+  axes.map((k) => (c[k]! - NEUTRAL[k]) / (RANGE[k].max - RANGE[k].min));
 const norm = (v: Vec) => Math.hypot(...v);
 const dist = (a: Vec, b: Vec) => Math.hypot(...a.map((x, i) => x - b[i]));
 const cosine = (a: Vec, b: Vec) => {
