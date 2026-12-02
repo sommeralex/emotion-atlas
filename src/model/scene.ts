@@ -247,6 +247,52 @@ export function sceneParams(sc: Coords, options: SceneOptions = {}) {
 }
 export type SceneParams = ReturnType<typeof sceneParams>;
 
+export interface StreamTrail {
+  angle: number;
+  /** Abstand vom Kern am blassen Ende */
+  tail: number;
+  /** Abstand vom Kern an der Spitze: dorthin fließt es */
+  head: number;
+  alpha: number;
+}
+
+/**
+ * Die Spur der Richtung (Teil des Stroms): wenige spitz zulaufende Bahnen, die auch im Standbild
+ * zeigen, wohin es geht. Annäherung läuft vom Kern hinaus, Rückzug herein; ein Auslöser beim
+ * anderen bündelt sie auf das Gegenüber (hin zu ihm oder weg von ihm, Regel 5). Beim Verharren
+ * gibt es keine Spur.
+ */
+export function streamTrails(
+  s: { a: number; cz: number; e: number; avail: number; flow: number },
+  inner: number,
+  outer: number,
+  focusAngle: number
+): StreamTrail[] {
+  const mag = Math.abs(s.a);
+  const onset = smooth((mag - 0.1) / 0.3);
+  if (onset <= 0) return [];
+  const focusK = 0.88 * Math.max(0, s.cz);
+  const room = Math.max(0, outer - inner);
+  const length = room * (0.35 + 0.4 * mag);
+  // Regel 1 und 3: Energie und verfügbarer Anteil geben die Stärke, nie ganz bis null
+  const strength = onset * (0.55 + 0.45 * clamp(s.e)) * clamp(0.4 + s.avail);
+  const count = 7;
+  return Array.from({ length: count }, (_, i) => {
+    const base = ((i + 0.5) / count) * TAU;
+    const d = wrapPi(base - focusAngle);
+    // Jede Bahn wandert über den freien Rest; feste Versätze, kein Zufall
+    const u = frac(Math.abs(s.flow) + i * GOLD);
+    const start = inner + (room - length) * u;
+    const out = s.a > 0;
+    return {
+      angle: focusAngle + d * (1 - focusK),
+      tail: out ? start : outer - (start - inner),
+      head: out ? start + length : outer - (start - inner) - length,
+      alpha: strength * lerp(1, Math.pow(Math.cos(d / 2), 2), focusK) * (0.7 + 0.3 * Math.sin(Math.PI * u))
+    };
+  });
+}
+
 export function drawScene(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -279,7 +325,11 @@ export function drawScene(
 
   const main = oklch(P.licht.L, P.farbe.Ch, P.farbe.hue);
   const light = oklch(Math.min(0.96, P.licht.L + 0.14), P.farbe.Ch * 0.75, P.farbe.hue);
-  const dim = oklch(P.licht.L * 0.8, P.farbe.Ch * 0.5, P.farbe.hue);
+  // Linien (Grenze, Spur) haben eine Mindesthelligkeit, damit dunkle Gefühle sichtbar bleiben;
+  // die Valenz liest man am Licht von Kern und Schein, die dunkel bleiben dürfen
+  const edge = oklch(Math.max(P.licht.L, 0.66), P.farbe.Ch * 0.9, P.farbe.hue);
+  const edgeDim = oklch(Math.max(P.licht.L * 0.8, 0.58), P.farbe.Ch * 0.5, P.farbe.hue);
+  const trail = oklch(Math.max(P.licht.L + 0.14, 0.76), P.farbe.Ch * 0.8, P.farbe.hue);
 
   ctx.clearRect(0, 0, w, h);
 
@@ -558,7 +608,7 @@ export function drawScene(
     ctx.fill();
     const width = 1 + 11 * Math.pow(H.shell, 0.7) * (0.4 + 0.6 * e);
     ctx.lineJoin = H.fight * e > 0.12 ? 'miter' : 'round';
-    ctx.strokeStyle = rgba(H.shell > 0.15 ? dim : main, memA);
+    ctx.strokeStyle = rgba(H.shell > 0.15 ? edgeDim : edge, memA);
     ctx.lineWidth = width;
     ctx.stroke();
     if (H.shell > 0.08) {
@@ -696,6 +746,32 @@ export function drawScene(
       if (alpha > 0.4 && Math.hypot(x - coreX, y - coreY) > rc * 3) mark('strom', x, y);
       ctx.fillStyle = rgba(light, alpha);
       ctx.fill();
+    }
+  }
+
+  // Spur der Richtung: spitz zulaufend, damit man auch im Standbild sieht, wohin es geht
+  {
+    const inner = rc * 1.6;
+    const outer = Math.max(inner + 0.16 * U, Math.min(field, U * 0.95) * 0.94);
+    const width = U * (0.008 + 0.022 * aAbs);
+    for (const tr of streamTrails({ a, cz, e, avail: H.avail, flow: ph.flow }, inner, outer, focusAngle)) {
+      const cs = Math.cos(tr.angle);
+      const sn = Math.sin(tr.angle);
+      const tx = coreX + cs * tr.tail;
+      const ty = coreY + sn * tr.tail;
+      const hx = coreX + cs * tr.head;
+      const hy = coreY + sn * tr.head;
+      const g = ctx.createLinearGradient(tx, ty, hx, hy);
+      g.addColorStop(0, rgba(trail, 0));
+      g.addColorStop(1, rgba(trail, tr.alpha));
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(hx - sn * width, hy + cs * width);
+      ctx.arc(hx, hy, width, tr.angle + Math.PI / 2, tr.angle - Math.PI / 2, tr.head > tr.tail);
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+      if (tr.alpha > 0.3) mark('strom', hx, hy);
     }
   }
 

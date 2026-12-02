@@ -187,7 +187,7 @@ export const en: Dictionary = {
       right: 'approach',
       levels: ['strong withdrawal', 'rather withdrawal', 'hold still', 'rather approach', 'strong approach'],
       picture:
-        'Flow: when withdrawing, the particles stream inwards; when holding still, they circle; when approaching, they push outwards; the sparks of fighting follow this direction too. Direction does not colour, so that courage and anger do not look alike.',
+        'Flow: when withdrawing, the particles stream inwards; when holding still, they circle; when approaching, they push outwards; the sparks of fighting follow this direction too. Direction does not colour, so that courage and anger do not look alike. Withdrawal and approach also leave a trail, pointing towards the other or away from them when the other is the trigger.',
       basis: 'Schneirla 1959; Jack et al. 2014; Frijda 1986'
     },
     T: {
@@ -603,7 +603,7 @@ export const en: Dictionary = {
       },
       strom: {
         name: 'Particles with tails',
-        meaning: 'The freely available energy. It flows inwards in withdrawal, circles when holding still, or pushes outwards in approach (direction); the tails show where to.',
+        meaning: 'The freely available energy. It flows inwards in withdrawal, circles when holding still, or pushes outwards in approach (direction); the tails show where to. In withdrawal or approach, broad streaks are added that start thin and end round: the round end shows where it is heading.',
         basis: 'Approach and withdrawal: Schneirla 1959; Frijda 1986'
       },
       zeit: {
