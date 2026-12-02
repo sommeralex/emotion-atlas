@@ -1,10 +1,11 @@
 // Erzeugt einen Kontaktbogen für Bildsprache Option D (Stufe 1: spaceScene -> 2D-SVG)
 // zur Prüfung nach Gefühl über alle 8 Achsen (Darwin-Gegensätze), Haushalt/Umfeld/Reserve
 // sowie Schlüsselgefühle und die fünf neuen Kataloggefühle in Fassung 2.
-// Aufruf: npx tsx scripts/kontaktbogen.ts [--out archiv/kontaktbogen.html]
+// Aufruf: npx tsx scripts/kontaktbogen.ts [--out <Datei>]  (ohne --out: Temp-Ordner des Systems; nie nach archiv/)
 
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { rgba } from '../src/model/color';
 import { EMOTIONS } from '../src/model/emotions';
 import { AXIS_KEYS, NEUTRAL, RANGE, clamp, type AxisKey, type Coords } from '../src/model/model';
@@ -329,7 +330,7 @@ function renderCard(card: CardSpec): string {
 function parseOutArg(): string {
   const idx = process.argv.indexOf('--out');
   if (idx >= 0 && process.argv[idx + 1]) return resolve(process.argv[idx + 1]);
-  return resolve('archiv/kontaktbogen.html');
+  return join(tmpdir(), 'kontaktbogen.html');
 }
 
 function main() {
