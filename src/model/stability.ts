@@ -77,6 +77,7 @@ export const RULES: Rule[] = [
 ];
 
 // ---------------------------------------------------------------- Fassung 3 der Regeln (02.12.2026)
+// ERGEBNIS (F5-v3, PLAN.md): NICHT BESTANDEN. Standard bleibt Fassung 2 (RULES); rulesV3() nur zum Nachrechnen.
 // Vorab festgeschrieben vor jeder Rechnung mit ihr (PLAN.md, „F5-v3: Regeln und Vorhersagen“).
 // Zwei Regeln ändern sich, die übrigen 20 bleiben wie in Fassung 1/2:
 // 1. A-Verursacher braucht die Macht: Unangenehmes durch andere heißt „gegen“ (Annäherung), wenn man
