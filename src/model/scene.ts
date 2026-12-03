@@ -313,6 +313,19 @@ export function trailLean(a: number, cz: number, e: number, avail: number) {
   return onset * Math.max(0, cz) * (0.55 + 0.45 * clamp(e)) * clamp(0.4 + avail);
 }
 
+/**
+ * Wie deutlich ein Knoten gezeichnet wird: nach Nähe fallend (Kreis 5, 15, 50, dann die großen
+ * Kreise des Maßstabsmodus). Darstellungsanpassung, keine Kopplung an eine Achse: Die Punkte
+ * haben feste Pixelgrößen, auf kleinen Bühnen (U) stünden die äußeren Kreise also dichter.
+ * Deshalb wird der Schleier dort leiser; die Zahl der anderen bleibt gleich.
+ */
+export function nodeRank(ring: number, U: number) {
+  if (ring === 0) return 1;
+  if (ring === 1) return 0.62;
+  const veilK = clamp(U / 380, 0.55, 1);
+  return 0.34 * veilK * Math.pow(0.8, ring - 2);
+}
+
 export function drawScene(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -531,27 +544,33 @@ export function drawScene(
     });
   }
 
-  // Die anderen: offen = rund und hell, verschlossen = kantig und dunkel
-  // Bei starker Macht-Verschiebung zeigen menschliche Knoten eine Spur vom ursprünglichen Ringplatz
+  // Die anderen: offen = rund und hell, verschlossen = kantig und dunkel.
+  // Rangfolge nach Nähe (nodeRank): Kreis 5 trägt (Macht, Auslöser), Kreis 15 ist leiser, Kreis 50
+  // und die großen Kreise des Maßstabsmodus liegen als immer leiserer Schleier aus Punkten darum
+  // (verschlossen dort nur dunkler, ohne eigene Form).
   pts.forEach((p, i) => {
     if (!p) return;
+    const ring = NODES[i].ring;
     const linkS = giveS * p.inR;
     // Die anderen pulsieren nicht mit dem eigenen Takt (sie sind nicht man selbst)
     const wave = 0.5;
-    const baseA = (0.3 + 0.55 * p.inR) * p.vis;
-    // Die Punkte der großen Kreise werden vereinfacht gezeichnet; die menschlichen bleiben wie im Atlas
-    const tiny = NODES[i].ring >= HUMAN_RING_COUNT;
-    if (NODES[i].ring === 1 && p.inR > 0.5) {
+    const rank = nodeRank(ring, U);
+    const baseA = (0.3 + 0.55 * p.inR) * p.vis * rank;
+    // Kreis 50 und die großen Kreise des Maßstabsmodus werden als einfache Punkte gezeichnet
+    const veil = ring >= HUMAN_RING_COUNT - 1;
+    if (ring === 1 && p.inR > 0.5) {
       if (p.open > 0.6) mark('offen', p.x, p.y);
       if (p.open < 0.4) mark('verschlossen', p.x, p.y);
     }
-    if (NODES[i].ring === HUMAN_RING_COUNT - 1 && p.ang > 1.2) mark('kreise', p.x, p.y);
+    if (ring === 1 && p.ang > 1.2) mark('kreise', p.x, p.y);
     if (p.open < 0.98) {
       const sz = p.size * p.scale * (1 + 0.7 * linkS * (1 - p.open));
       const closedA = baseA * (1 - p.open);
       ctx.fillStyle = `rgba(108,116,134,${closedA.toFixed(3)})`;
-      if (tiny) {
-        ctx.fillRect(p.x - sz * 0.8, p.y - sz * 0.8, sz * 1.6, sz * 1.6);
+      if (veil) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, sz * 0.8, 0, TAU);
+        ctx.fill();
       } else {
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -565,10 +584,10 @@ export function drawScene(
     }
     if (p.open > 0.02) {
       const sz = p.size * p.scale * (0.9 + 0.3 * wave * linkS);
-      if (!tiny) {
+      if (!veil) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, sz * 2.6, 0, TAU);
-        ctx.fillStyle = rgba(light, 0.12 * p.open * p.vis * (0.3 + 0.7 * linkS * wave));
+        ctx.fillStyle = rgba(light, 0.12 * rank * p.open * p.vis * (0.3 + 0.7 * linkS * wave));
         ctx.fill();
       }
       ctx.beginPath();

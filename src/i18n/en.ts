@@ -230,7 +230,7 @@ export const en: Dictionary = {
       mid: 'mixed',
       right: 'open',
       levels: ['closed', 'rather closed', 'mixed', 'rather open', 'open'],
-      picture: 'Open nodes are round and bright and give back more. Closed ones are angular and dull and swallow what they get.',
+      picture: 'Open nodes are round and bright and give back more. Closed ones are angular and dull and swallow what they get; in the outer circle they are just darker.',
       basis: 'Reciprocity in game theory (Nowak & Sigmund 1993)'
     },
     K: {
@@ -653,12 +653,12 @@ export const en: Dictionary = {
       },
       verschlossen: {
         name: 'Angular dull diamonds',
-        meaning: 'Others who are closed (surroundings). They swallow what they receive and give nothing back.',
+        meaning: 'Others who are closed (surroundings). They swallow what they receive and give nothing back. In the outer circle they are just darker dots.',
         basis: 'Jagged looks repellent: Bar & Neta 2006; reciprocity: Nowak & Sigmund 1993'
       },
       kreise: {
         name: 'Three circles of others',
-        meaning: 'The people around you: inside 5 close ones, then 15 trusted ones, outside 50 in the wider circle. Those closer are drawn larger.',
+        meaning: 'The people around you: inside 5 close ones, then 15 trusted ones, outside 50 in the wider circle. Those closer are drawn larger and brighter; the outer circle lies around them like a faint veil.',
         basis: 'Layers after Dunbar'
       },
       faeden: {

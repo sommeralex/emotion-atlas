@@ -226,7 +226,7 @@ export const de: Dictionary = {
       mid: 'gemischt',
       right: 'offen',
       levels: ['verschlossen', 'eher verschlossen', 'gemischt', 'eher offen', 'offen'],
-      picture: 'Offene Knoten sind rund und hell und geben verstärkt zurück. Verschlossene sind kantig und matt und schlucken, was sie bekommen.',
+      picture: 'Offene Knoten sind rund und hell und geben verstärkt zurück. Verschlossene sind kantig und matt und schlucken, was sie bekommen; im äußeren Kreis sind sie nur dunkler.',
       basis: 'Gegenseitigkeit in der Spieltheorie (Nowak & Sigmund 1993)'
     },
     K: {
@@ -649,12 +649,12 @@ export const de: Dictionary = {
       },
       verschlossen: {
         name: 'Kantige matte Rauten',
-        meaning: 'Andere, die verschlossen sind (Umfeld). Sie schlucken, was sie bekommen, und geben nichts zurück.',
+        meaning: 'Andere, die verschlossen sind (Umfeld). Sie schlucken, was sie bekommen, und geben nichts zurück. Im äußeren Kreis sind sie nur dunklere Punkte.',
         basis: 'Kantig wirkt abweisend: Bar & Neta 2006; Gegenseitigkeit: Nowak & Sigmund 1993'
       },
       kreise: {
         name: 'Drei Kreise der anderen',
-        meaning: 'Die Menschen um dich: innen 5 Nahestehende, dann 15 Vertraute, außen 50 im weiteren Kreis. Wer näher ist, ist größer gezeichnet.',
+        meaning: 'Die Menschen um dich: innen 5 Nahestehende, dann 15 Vertraute, außen 50 im weiteren Kreis. Wer näher ist, ist größer und heller gezeichnet; der äußere Kreis liegt als leiser Schleier darum.',
         basis: 'Schichten nach Dunbar'
       },
       faeden: {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AXIS_KEYS, NEUTRAL, RANGE, type AxisKey, type Coords } from '@/model/model';
-import { sceneParams, streamTrails, trailBounds, trailLean, type SceneParams } from '@/model/scene';
+import { nodeRank, sceneParams, streamTrails, trailBounds, trailLean, type SceneParams } from '@/model/scene';
 
 // Jede Achse hat genau ein Element im Bild. Erlaubt ist zusätzlich der Haushalt (wie viel),
 // und Valenz und Energie teilen sich den Farbton (Lage auf dem Rad).
@@ -111,5 +111,19 @@ describe('Gewicht: Größenverhältnis', () => {
   it('Ausgeliefert sind die nahen anderen größer als der Kern, überlegen kleiner, deutlich', () => {
     expect(ratio(0)).toBeLessThan(0.3);
     expect(ratio(100)).toBeGreaterThan(3);
+  });
+});
+
+describe('Rangfolge der anderen', () => {
+  it('Wer näher ist, ist deutlicher gezeichnet, auch im Maßstabsmodus', () => {
+    for (const U of [150, 250, 400, 600]) {
+      for (let ring = 0; ring < 5; ring++) expect(nodeRank(ring + 1, U)).toBeLessThan(nodeRank(ring, U));
+    }
+  });
+
+  it('Nur der Schleier hängt an der Bühnengröße, die nahen Kreise nicht', () => {
+    expect(nodeRank(0, 150)).toBe(nodeRank(0, 600));
+    expect(nodeRank(1, 150)).toBe(nodeRank(1, 600));
+    expect(nodeRank(2, 150)).toBeLessThan(nodeRank(2, 600));
   });
 });

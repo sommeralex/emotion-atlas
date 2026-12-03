@@ -84,8 +84,8 @@ const GLYPHS: Record<SceneElement, ReactNode> = {
   kreise: (
     <>
       <circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" strokeDasharray="1 2" />
-      <circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" strokeDasharray="1 2" />
-      <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeDasharray="1 2" />
+      <circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" strokeOpacity="0.65" strokeDasharray="1 2" />
+      <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeDasharray="1 2" />
     </>
   ),
   faeden: (
