@@ -47,7 +47,7 @@ export const de: Dictionary = {
       'Die Weite gibt den Raum vor: Alle Elemente liegen innerhalb der Grenze.',
       'Der Haushalt bestimmt, wie viel zu sehen ist: Abwehr macht die Grenze dick, Ungewissheit den Nebel dicht, Kampf erzeugt Funken, Asche und Zacken an der Grenze, Abfluss die Fäden zu Verschlossenen. Was verfügbar bleibt, sind Kern und Strom.',
       'Der Farbton ist die Lage auf dem Rad aus Valenz und Energie. Er ist die einzige Größe, die sich zwei Achsen bewusst teilen.',
-      'Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen.',
+      'Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und Funken fließen; der Auslöser, worauf Strom, Funken und der Kraftfluss der Macht zielen.',
       'Ungewissheit und Zeitrichtung teilen sich den Möglichkeitsfächer mit getrennten Rollen: Die Ungewissheit bestimmt, wie viele Zweige es gibt und wie weit sie reichen, die Zeitrichtung, wohin sie zeigen.'
     ],
     habit: {
@@ -164,7 +164,7 @@ export const de: Dictionary = {
       right: 'überlegen',
       levels: ['ausgeliefert', 'unterlegen', 'gewachsen', 'stark', 'überlegen'],
       picture:
-        'Gewicht: das Größenverhältnis zwischen deinem Kern und den anderen. Wer überlegen ist, hat einen großen Kern und zieht äußere Knoten an Zugleinen nach innen, verschlossene gegen ihren Widerstand. Wer ausgeliefert ist, hat einen kleinen Kern, und große Knoten saugen über graue Kanäle Kraft von ihm ab. Auf Augenhöhe geschieht keins von beidem.',
+        'Gewicht: das Größenverhältnis zwischen deinem Kern und den anderen. Wer überlegen ist, hat einen großen Kern, die nahen anderen wirken klein, und ihr Licht fließt zu ihm; äußere Knoten rücken heran, verschlossene gegen ihren Widerstand. Wer ausgeliefert ist, hat einen kleinen Kern, die nahen anderen werden groß, und sein Licht fließt zu ihnen ab. Auf Augenhöhe geschieht keins von beidem.',
       basis: 'Fontaine u. a. 2007; Mehrabian & Russell 1974'
     },
     H: {
@@ -673,8 +673,8 @@ export const de: Dictionary = {
         basis: 'Setzung'
       },
       zugleinen: {
-        name: 'Gestrichelte Zugleinen',
-        meaning: 'Gewicht (Macht): Die Marken zeigen, wer an wem zieht. Laufen sie zu dir, ziehst du andere heran; laufen sie von dir weg, wird dir Kraft abgezogen. Auf Augenhöhe gibt es keine.',
+        name: 'Kraftfluss',
+        meaning: 'Gewicht (Macht): Zwischen dir und den nahen anderen fließt weiches Licht, und ein heller Punkt wandert darauf. Fließt es zu dir, ziehst du andere heran; fließt es von dir weg, wird dir Kraft abgezogen. Auf Augenhöhe fließt nichts.',
         basis: 'Fontaine u. a. 2007; Mehrabian & Russell 1974'
       },
       kerne: {

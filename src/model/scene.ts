@@ -16,8 +16,8 @@
 // Abfluss = Fäden zu Verschlossenen, Verfügbar = Kern und Strom. (4) Der Farbton ist die
 // Lage auf dem Rad aus Valenz und Energie (color.ts), die einzige bewusst gemeinsame Größe.
 // (5) Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und
-// Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen. Zum Strom gehört seine
-// Lichtspur; ist der andere der Auslöser, neigt sich mit ihr der Schein des Kerns zu ihm hin oder weg. (6) Zeitrichtung und
+// Funken fließen; der Auslöser, worauf Strom, Funken und der Kraftfluss der Macht
+// (Element zugleinen) zielen. Zum Strom gehört seine Lichtspur; ist der andere der Auslöser, neigt sich mit ihr der Schein des Kerns zu ihm hin oder weg. (6) Zeitrichtung und
 // Ungewissheit teilen sich den Möglichkeitsfächer mit getrennten Rollen: wohin er zeigt und wie
 // verzweigt und weit er ist (possibility.ts).
 // Kontext: Umfeld = offene/verschlossene Knoten, Reserve = Ring (und Dämpfung der Energie),
@@ -223,8 +223,10 @@ export function sceneParams(sc: Coords, options: SceneOptions = {}) {
     takt: { e: m.e, pulseHz: m.pulseHz },
     gewicht: {
       pw: m.pw,
-      coreScale: lerp(0.72, 1.35, m.pw),
+      coreScale: lerp(0.66, 1.45, m.pw),
       nodeScale: lerp(1.75, 0.58, m.pw),
+      // Die nahen anderen (Kreis 5) zeigen das Größenverhältnis am deutlichsten
+      nearScale: lerp(3, 0.45, m.pw),
       pull: Math.max(0, pSigned),
       drain: Math.max(0, -pSigned)
     },
@@ -355,6 +357,7 @@ export function drawScene(
   const drainStrength = P.gewicht.drain * (0.28 + 0.72 * Math.sqrt(e));
   const coreScale = P.gewicht.coreScale;
   const nodeScale = P.gewicht.nodeScale;
+  const nearScale = P.gewicht.nearScale;
 
   // Grenze (Weite) gibt den Raum vor
   const reach = U * lerp(0.17, 1.3, b);
@@ -402,6 +405,7 @@ export function drawScene(
       ang,
       vis,
       size: ringSize(n.ring, sm.s),
+      scale: n.ring === 0 ? nearScale : n.ring === 1 ? lerp(nearScale, nodeScale, 0.5) : nodeScale,
       open,
       inR: smooth((reach - Math.hypot(x - cx, y - cy)) / (0.08 * U) + 0.5)
     };
@@ -409,19 +413,24 @@ export function drawScene(
   type Pt = NonNullable<(typeof pts)[number]>;
   const p0 = pts[0] as Pt;
 
-  // --- 1b. Gewicht (Macht): eine Form, die Zugleine ---------------------------
-  // Zwischen dem Kern und den nahen anderen (Kreise 5 und 15) liegen gestrichelte Leinen.
-  // Die Marken darauf zeigen, wer an wem zieht:
-  //   überlegen (M > 50): Marken laufen zum Kern, der Knoten wird hereingezogen (powerNodeRadius),
-  //                       verschlossene stärker, weil sie sich nicht freiwillig nähern;
-  //   ausgeliefert (M < 50): Marken laufen vom Kern zum Knoten, Kraft wird abgezogen,
+  // --- 1b. Gewicht (Macht): Kraftfluss als Licht zwischen dem Kern und den nahen anderen ---
+  // Zwischen dem Kern und den nahen anderen (Kreise 5 und 15) fließt weiches Licht; ein heller
+  // Punkt wandert darauf und zeigt, wer an wem zieht:
+  //   überlegen (M > 50): Licht der anderen fließt zum Kern, der Knoten wird hereingezogen
+  //                       (powerNodeRadius), verschlossene stärker, weil sie sich nicht freiwillig nähern;
+  //   ausgeliefert (M < 50): Licht des Kerns fließt zum Knoten, Kraft wird abgezogen,
   //                       von verschlossenen stärker, weil sie nichts zurückgeben;
-  //   Augenhöhe (M = 50): keine Leinen.
-  // Energie gibt die Stärke (Regel 1), der Auslöser bündelt sie auf das Gegenüber (Ziel).
+  //   Augenhöhe (M = 50): kein Fluss.
+  // Energie gibt die Stärke (Regel 1), der Auslöser bündelt sie auf das Gegenüber (Regel 5).
   {
     const inward = pullStrength >= drainStrength;
     const strength = Math.max(pullStrength, drainStrength);
     if (strength > 0.05) {
+      const otherLight: RGB = [246, 238, 220];
+      const from = inward ? otherLight : edge;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
       for (let i = 0; i < NODES.length; i++) {
         const n = NODES[i];
         if (n.ring > 1) continue;
@@ -435,30 +444,32 @@ export function drawScene(
         const startR = Math.min(p.d * 0.65, rc * 1.3);
         const sx = coreX + Math.cos(p.ang) * startR;
         const sy = coreY + Math.sin(p.ang) * startR;
+        // Quelle und Ziel des Flusses: überlegen vom Knoten zum Kern, ausgeliefert umgekehrt
+        const [ax, ay, bx, by] = inward ? [p.x, p.y, sx, sy] : [sx, sy, p.x, p.y];
+        const g = ctx.createLinearGradient(ax, ay, bx, by);
+        g.addColorStop(0, rgba(from, 0));
+        g.addColorStop(1, rgba(from, 0.22 * s));
         ctx.beginPath();
-        ctx.setLineDash([4, 4]);
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(p.x, p.y);
-        ctx.strokeStyle = `rgba(176,186,204,${(0.35 * s).toFixed(3)})`;
-        ctx.lineWidth = 0.8 + 1.2 * s;
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = U * (0.006 + 0.012 * s);
         ctx.stroke();
-        ctx.setLineDash([]);
-        if (s > 0.15) mark('zugleinen', lerp(sx, p.x, 0.55), lerp(sy, p.y, 0.55));
-        // Marke: ein kleiner Winkel, der in Zugrichtung zeigt und wandert
-        const dir = Math.atan2(p.y - sy, p.x - sx) + (inward ? Math.PI : 0);
-        const u0 = frac(ph.link * (0.45 + 0.25 * n.seed) + n.seed * 4);
-        const u = inward ? 1 - u0 : u0;
-        const mx = lerp(sx, p.x, u);
-        const my = lerp(sy, p.y, u);
-        const len = 3 + 3 * s;
+        if (s > 0.15) mark('zugleinen', lerp(ax, bx, 0.55), lerp(ay, by, 0.55));
+        // wandernder Lichtpunkt in Flussrichtung
+        const u = frac(ph.link * (0.45 + 0.25 * n.seed) + n.seed * 4);
+        const mx = lerp(ax, bx, u);
+        const my = lerp(ay, by, u);
+        const br = U * (0.012 + 0.016 * s);
+        const bg = ctx.createRadialGradient(mx, my, 0, mx, my, br);
+        bg.addColorStop(0, rgba(from, 0.7 * s * Math.sin(Math.PI * u)));
+        bg.addColorStop(1, rgba(from, 0));
+        ctx.fillStyle = bg;
         ctx.beginPath();
-        ctx.moveTo(mx - Math.cos(dir - 0.6) * len, my - Math.sin(dir - 0.6) * len);
-        ctx.lineTo(mx, my);
-        ctx.lineTo(mx - Math.cos(dir + 0.6) * len, my - Math.sin(dir + 0.6) * len);
-        ctx.strokeStyle = `rgba(214,220,232,${(0.75 * s * Math.sin(Math.PI * u0)).toFixed(3)})`;
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
+        ctx.arc(mx, my, br, 0, TAU);
+        ctx.fill();
       }
+      ctx.restore();
     }
   }
   const giveS = clamp(H.give * e * 1.6);
@@ -536,7 +547,7 @@ export function drawScene(
     }
     if (NODES[i].ring === HUMAN_RING_COUNT - 1 && p.ang > 1.2) mark('kreise', p.x, p.y);
     if (p.open < 0.98) {
-      const sz = p.size * nodeScale * (1 + 0.7 * linkS * (1 - p.open));
+      const sz = p.size * p.scale * (1 + 0.7 * linkS * (1 - p.open));
       const closedA = baseA * (1 - p.open);
       ctx.fillStyle = `rgba(108,116,134,${closedA.toFixed(3)})`;
       if (tiny) {
@@ -553,7 +564,7 @@ export function drawScene(
       }
     }
     if (p.open > 0.02) {
-      const sz = p.size * nodeScale * (0.9 + 0.3 * wave * linkS);
+      const sz = p.size * p.scale * (0.9 + 0.3 * wave * linkS);
       if (!tiny) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, sz * 2.6, 0, TAU);
@@ -934,13 +945,13 @@ export function drawScene(
   if (cPos > 0.2) {
     const p = p0;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 8 + p.size * nodeScale, 0, TAU);
+    ctx.arc(p.x, p.y, 8 + p.size * p.scale, 0, TAU);
     ctx.strokeStyle = `rgba(226,232,240,${(0.7 * cPos).toFixed(3)})`;
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.fillStyle = `rgba(226,232,240,${(0.75 * cPos).toFixed(3)})`;
-    ctx.fillText(labels.other, p.x, p.y - 14 - p.size * nodeScale);
-    mark('ziel', p.x + 8 + p.size * nodeScale, p.y);
+    ctx.fillText(labels.other, p.x, p.y - 14 - p.size * p.scale);
+    mark('ziel', p.x + 8 + p.size * p.scale, p.y);
   }
 
   // --- Röntgenblick: Beschriftungen mit Hinweislinien ------------------------

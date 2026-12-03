@@ -97,3 +97,19 @@ describe('Spur der Richtung', () => {
     expect(trailLean(-0.8, 1, 0.6, 0.6)).toBe(trailLean(0.8, 1, 0.6, 0.6));
   });
 });
+
+describe('Gewicht: Größenverhältnis', () => {
+  const ratio = (M: number) => {
+    const g = sceneParams({ ...NEUTRAL, M }).gewicht;
+    return g.coreScale / g.nearScale;
+  };
+
+  it('Mehr Macht heißt ein größerer Kern gegenüber den nahen anderen', () => {
+    for (let M = 0; M < 100; M += 10) expect(ratio(M + 10)).toBeGreaterThan(ratio(M));
+  });
+
+  it('Ausgeliefert sind die nahen anderen größer als der Kern, überlegen kleiner, deutlich', () => {
+    expect(ratio(0)).toBeLessThan(0.3);
+    expect(ratio(100)).toBeGreaterThan(3);
+  });
+});

@@ -111,8 +111,9 @@ const GLYPHS: Record<SceneElement, ReactNode> = {
   ),
   zugleinen: (
     <>
-      <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" strokeDasharray="3 2" strokeWidth="1.3" />
-      <path d="M11 7 L8 10 L11 13" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" strokeOpacity="0.35" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="8" cy="10" r="2.6" fill="currentColor" />
+      <circle cx="17" cy="10" r="1.6" fill="currentColor" fillOpacity="0.6" />
     </>
   ),
   kerne: (

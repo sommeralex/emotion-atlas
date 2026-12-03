@@ -47,7 +47,7 @@ export const en: Dictionary = {
       'Breadth sets the space: all elements lie within the boundary.',
       'The budget decides how much you see: defence makes the boundary thick, uncertainty makes the fog dense, fighting creates sparks, ash and spikes on the boundary, draining creates the threads to closed people. What remains available is the core and the stream.',
       'The hue is the position on the wheel of valence and energy. It is the only quantity that two axes deliberately share.',
-      'Direction and cause apply to everything directed: direction decides where the stream and the sparks flow; cause decides what the stream, the sparks and the tow lines aim at.',
+      'Direction and cause apply to everything directed: direction decides where the stream and the sparks flow; cause decides what the stream, the sparks and the flow of strength aim at.',
       'Uncertainty and time focus share the fan of possibilities with separate roles: uncertainty decides how many branches there are and how far they reach, time focus decides where they point.'
     ],
     habit: {
@@ -165,7 +165,7 @@ export const en: Dictionary = {
       right: 'superior',
       levels: ['at its mercy', 'outmatched', 'up to it', 'strong', 'superior'],
       picture:
-        'Weight: the size of your core compared with the others. If you have the upper hand, your core is large and pulls outer nodes inwards on tow lines, closed ones against their resistance. If you are at the mercy of others, your core is small, and large nodes siphon strength from it through grey channels. At eye level neither happens.',
+        'Weight: the size of your core compared with the others. If you have the upper hand, your core is large, the others close to you look small, and their light flows to you; outer nodes move closer, closed ones against their resistance. If you are at the mercy of others, your core is small, the others close to you grow large, and your light flows off to them. At eye level neither happens.',
       basis: 'Fontaine et al. 2007; Mehrabian & Russell 1974'
     },
     H: {
@@ -677,8 +677,8 @@ export const en: Dictionary = {
         basis: 'Our choice'
       },
       zugleinen: {
-        name: 'Dashed tow lines',
-        meaning: 'Weight (power): the marks show who pulls at whom. If they run towards you, you draw others in; if they run away from you, strength is drawn off you. At eye level there are none.',
+        name: 'Flow of strength',
+        meaning: 'Weight (power): soft light flows between you and the others close to you, and a bright spot travels along it. If it flows towards you, you draw others in; if it flows away from you, strength is drawn off you. At eye level nothing flows.',
         basis: 'Fontaine et al. 2007; Mehrabian & Russell 1974'
       },
       kerne: {
