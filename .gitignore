@@ -9,3 +9,6 @@ next-env.d.ts
 
 # Gebündelte Vorschau des alten Prototyps (lokal behalten, nicht versionieren)
 archiv/*.html
+
+# Bildschirmfotos zum Ansehen für den Auftraggeber (lokal, nicht versionieren)
+bilder/

@@ -70,3 +70,9 @@ npm run build       # Typen und statische Seiten
 ```
 
 Danach die Seite mit `npm run start` im Browser ansehen: beide Sprachen, beide Schemata, Handybreite.
+
+## Bilder zeigen
+
+- Bildschirmfotos, die der Auftraggeber ansehen soll, kommen nach `bilder/` im Projekt (nie nach `archiv/`, nie nur nach `/private/tmp/…`). Der Ordner ist lokal und wird nicht versioniert.
+- Dateiname: `JJJJ-MM-TT-thema-stand.png`.
+- In der Antwort jedes Bild als anklickbaren Link relativ zum Projekt angeben, z. B. `[Spur nachher](bilder/2026-12-02-spur-nachher.png)`, und dazusagen, wie man es sonst öffnet: im Explorer des Editors unter `bilder/`, oder im Terminal `open bilder`.
