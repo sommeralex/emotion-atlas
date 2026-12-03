@@ -185,7 +185,7 @@ export const de: Dictionary = {
       mid: 'verharren',
       right: 'Annäherung',
       levels: ['starker Rückzug', 'eher Rückzug', 'verharren', 'eher Annäherung', 'starke Annäherung'],
-      picture: 'Strömung: Bei Rückzug fließen die Teilchen nach innen, bei Verharren kreisen sie ruhig, bei Annäherung drängen sie nach außen; auch die Funken des Kampfs folgen dieser Richtung. Die Richtung färbt nicht, damit Mut und Wut nicht gleich aussehen. Rückzug und Annäherung hinterlassen dazu eine Spur, die zum Gegenüber hin oder von ihm weg zeigt, wenn der andere der Auslöser ist.',
+      picture: 'Strömung: Bei Rückzug fließen die Teilchen nach innen, bei Verharren kreisen sie ruhig, bei Annäherung drängen sie nach außen; auch die Funken des Kampfs folgen dieser Richtung. Die Richtung färbt nicht, damit Mut und Wut nicht gleich aussehen. Rückzug und Annäherung hinterlassen dazu eine weiche Lichtspur; ist der andere der Auslöser, zeigt sie zu ihm hin oder von ihm weg, und der Schein des Kerns neigt sich mit.',
       basis: 'Schneirla 1959; Jack u. a. 2014; Frijda 1986'
     },
     T: {
@@ -216,7 +216,7 @@ export const de: Dictionary = {
       mid: 'an den Umständen',
       right: 'am anderen',
       levels: ['an mir', 'eher an mir', 'an den Umständen', 'eher am anderen', 'am anderen'],
-      picture: 'Ziel: Links kehrt der Strom in einer Schleife zum Kern zurück, in der Mitte streut er, rechts bündelt er sich auf ein Gegenüber, gleich ob er hinaus- oder hereinfließt.',
+      picture: 'Ziel: Links kehrt der Strom in einer Schleife zum Kern zurück, in der Mitte streut er, rechts bündelt er sich auf ein Gegenüber, gleich ob er hinaus- oder hereinfließt; dann neigt sich auch der Schein des Kerns zu ihm hin oder von ihm weg.',
       basis: 'Smith & Ellsworth 1985; Weiner 1985'
     },
     R: {
@@ -599,7 +599,7 @@ export const de: Dictionary = {
       },
       strom: {
         name: 'Teilchen mit Schweif',
-        meaning: 'Die frei verfügbare Energie. Sie fließt bei Rückzug nach innen, kreist beim Verharren oder drängt bei Annäherung nach außen (Richtung); die Schweife zeigen, wohin. Bei Rückzug oder Annäherung kommen breite Bahnen dazu, die dünn beginnen und rund enden: Das runde Ende zeigt, wohin es geht.',
+        meaning: 'Die frei verfügbare Energie. Sie fließt bei Rückzug nach innen, kreist beim Verharren oder drängt bei Annäherung nach außen (Richtung); die Schweife zeigen, wohin. Bei Rückzug oder Annäherung kommen weiche Lichtbahnen dazu, die aus dem Nichts aufleuchten und zum Ziel hin heller werden; sie bleiben innerhalb der eigenen Grenze. Ist der andere der Auslöser, neigt sich auch der Schein des Kerns zu ihm hin oder von ihm weg.',
         basis: 'Annäherung und Rückzug: Schneirla 1959; Frijda 1986'
       },
       zeit: {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AXIS_KEYS, NEUTRAL, RANGE, type AxisKey, type Coords } from '@/model/model';
-import { sceneParams, streamTrails, type SceneParams } from '@/model/scene';
+import { sceneParams, streamTrails, trailBounds, trailLean, type SceneParams } from '@/model/scene';
 
 // Jede Achse hat genau ein Element im Bild. Erlaubt ist zusätzlich der Haushalt (wie viel),
 // und Valenz und Energie teilen sich den Farbton (Lage auf dem Rad).
@@ -70,5 +70,30 @@ describe('Spur der Richtung', () => {
   it('Ein Auslöser beim anderen bündelt die Spur auf das Gegenüber, in beiden Richtungen', () => {
     expect(spread({ cz: 1 })).toBeLessThan(spread({}) / 4);
     expect(spread({ cz: 1, a: -0.8 })).toBeLessThan(spread({ a: -0.8 }) / 4);
+  });
+
+  it('Die Spur bleibt innerhalb der eigenen Grenze, auch bei enger Weite und verschobenem Kern', () => {
+    const U = 400;
+    for (const reach of [0.17 * U, 0.3 * U, 0.6 * U, 1.3 * U]) {
+      for (const rc of [5, 20, 60]) {
+        // der Kern ist je nach Valenz bis 0,07 · U senkrecht verschoben, die Grenze liegt um die Mitte
+        for (const off of [0, 0.07 * U, -0.07 * U]) {
+          const { inner, outer } = trailBounds(rc, reach, U, off);
+          expect(outer + Math.abs(off)).toBeLessThan(reach);
+          expect(inner).toBeLessThanOrEqual(outer);
+          for (const t of streamTrails({ ...base, a: 1 }, inner, outer, 0)) {
+            expect(Math.max(t.head, t.tail)).toBeLessThanOrEqual(outer + 1e-9);
+          }
+        }
+      }
+    }
+  });
+
+  it('Der Schein neigt sich nur bei klarer Richtung und Auslöser beim anderen', () => {
+    expect(trailLean(0, 1, 0.6, 0.6)).toBe(0);
+    expect(trailLean(0.8, 0, 0.6, 0.6)).toBe(0);
+    expect(trailLean(0.8, -1, 0.6, 0.6)).toBe(0);
+    expect(trailLean(0.8, 1, 0.6, 0.6)).toBeGreaterThan(0.3);
+    expect(trailLean(-0.8, 1, 0.6, 0.6)).toBe(trailLean(0.8, 1, 0.6, 0.6));
   });
 });

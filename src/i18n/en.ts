@@ -187,7 +187,7 @@ export const en: Dictionary = {
       right: 'approach',
       levels: ['strong withdrawal', 'rather withdrawal', 'hold still', 'rather approach', 'strong approach'],
       picture:
-        'Flow: when withdrawing, the particles stream inwards; when holding still, they circle; when approaching, they push outwards; the sparks of fighting follow this direction too. Direction does not colour, so that courage and anger do not look alike. Withdrawal and approach also leave a trail, pointing towards the other or away from them when the other is the trigger.',
+        'Flow: when withdrawing, the particles stream inwards; when holding still, they circle; when approaching, they push outwards; the sparks of fighting follow this direction too. Direction does not colour, so that courage and anger do not look alike. Withdrawal and approach also leave a soft trail of light; when the other is the trigger, it points towards them or away from them, and the glow of the core leans with it.',
       basis: 'Schneirla 1959; Jack et al. 2014; Frijda 1986'
     },
     T: {
@@ -220,7 +220,7 @@ export const en: Dictionary = {
       right: 'the other',
       levels: ['me', 'rather me', 'circumstances', 'rather the other', 'the other'],
       picture:
-        'Target: on the left the stream loops back to the core, in the middle it scatters, on the right it focuses on one other person, whether it flows out or in.',
+        'Target: on the left the stream loops back to the core, in the middle it scatters, on the right it focuses on one other person, whether it flows out or in; then the glow of the core also leans towards them or away from them.',
       basis: 'Smith & Ellsworth 1985; Weiner 1985'
     },
     R: {
@@ -603,7 +603,7 @@ export const en: Dictionary = {
       },
       strom: {
         name: 'Particles with tails',
-        meaning: 'The freely available energy. It flows inwards in withdrawal, circles when holding still, or pushes outwards in approach (direction); the tails show where to. In withdrawal or approach, broad streaks are added that start thin and end round: the round end shows where it is heading.',
+        meaning: 'The freely available energy. It flows inwards in withdrawal, circles when holding still, or pushes outwards in approach (direction); the tails show where to. In withdrawal or approach, soft streaks of light are added that fade in from nothing and grow brighter towards where it is heading; they stay inside your own boundary. When the other is the trigger, the glow of the core also leans towards them or away from them.',
         basis: 'Approach and withdrawal: Schneirla 1959; Frijda 1986'
       },
       zeit: {

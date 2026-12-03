@@ -16,7 +16,8 @@
 // Abfluss = Fäden zu Verschlossenen, Verfügbar = Kern und Strom. (4) Der Farbton ist die
 // Lage auf dem Rad aus Valenz und Energie (color.ts), die einzige bewusst gemeinsame Größe.
 // (5) Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und
-// Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen. (6) Zeitrichtung und
+// Funken fließen; der Auslöser, worauf Strom, Funken und Zugleinen zielen. Zum Strom gehört seine
+// Lichtspur; ist der andere der Auslöser, neigt sich mit ihr der Schein des Kerns zu ihm hin oder weg. (6) Zeitrichtung und
 // Ungewissheit teilen sich den Möglichkeitsfächer mit getrennten Rollen: wohin er zeigt und wie
 // verzweigt und weit er ist (possibility.ts).
 // Kontext: Umfeld = offene/verschlossene Knoten, Reserve = Ring (und Dämpfung der Energie),
@@ -257,7 +258,7 @@ export interface StreamTrail {
 }
 
 /**
- * Die Spur der Richtung (Teil des Stroms): wenige spitz zulaufende Bahnen, die auch im Standbild
+ * Die Spur der Richtung (Teil des Stroms): wenige weiche Lichtbahnen, die auch im Standbild
  * zeigen, wohin es geht. Annäherung läuft vom Kern hinaus, Rückzug herein; ein Auslöser beim
  * anderen bündelt sie auf das Gegenüber (hin zu ihm oder weg von ihm, Regel 5). Beim Verharren
  * gibt es keine Spur.
@@ -291,6 +292,23 @@ export function streamTrails(
       alpha: strength * lerp(1, Math.pow(Math.cos(d / 2), 2), focusK) * (0.7 + 0.3 * Math.sin(Math.PI * u))
     };
   });
+}
+
+/**
+ * Wo die Spur liegen darf: zwischen Kern und eigener Grenze (Weite gibt den Raum vor, Regel 2).
+ * Bei enger Weite wird die Spur kürzer, sie ragt nie über die Grenze.
+ */
+export function trailBounds(rc: number, reach: number, U: number, coreOffset = 0) {
+  // Die Grenze liegt um die Mitte, die Spur um den Kern; der Kern ist um coreOffset verschoben (Valenz)
+  const outer = Math.max(0, Math.min(reach, U * 0.95) * 0.9 - Math.abs(coreOffset));
+  const inner = Math.min(rc * 1.6, outer * 0.55);
+  return { inner, outer };
+}
+
+/** Wie stark sich der Schein des Kerns zum Gegenüber neigt: nur bei klarer Richtung und Auslöser beim anderen. */
+export function trailLean(a: number, cz: number, e: number, avail: number) {
+  const onset = smooth((Math.abs(a) - 0.1) / 0.3);
+  return onset * Math.max(0, cz) * (0.55 + 0.45 * clamp(e)) * clamp(0.4 + avail);
 }
 
 export function drawScene(
@@ -329,7 +347,6 @@ export function drawScene(
   // die Valenz liest man am Licht von Kern und Schein, die dunkel bleiben dürfen
   const edge = oklch(Math.max(P.licht.L, 0.66), P.farbe.Ch * 0.9, P.farbe.hue);
   const edgeDim = oklch(Math.max(P.licht.L * 0.8, 0.58), P.farbe.Ch * 0.5, P.farbe.hue);
-  const trail = oklch(Math.max(P.licht.L + 0.14, 0.76), P.farbe.Ch * 0.8, P.farbe.hue);
 
   ctx.clearRect(0, 0, w, h);
 
@@ -749,30 +766,65 @@ export function drawScene(
     }
   }
 
-  // Spur der Richtung: spitz zulaufend, damit man auch im Standbild sieht, wohin es geht
+  // Spur der Richtung (Teil des Stroms): als Licht statt als Zeichen. Weiche, schmale,
+  // durchscheinende Bahnen in der Farbe des Gefühls, immer innerhalb der eigenen Grenze;
+  // ist der andere der Auslöser, neigt sich dazu der Schein des Kerns zu ihm hin (Annäherung)
+  // oder von ihm weg (Rückzug).
   {
-    const inner = rc * 1.6;
-    const outer = Math.max(inner + 0.16 * U, Math.min(field, U * 0.95) * 0.94);
-    const width = U * (0.008 + 0.022 * aAbs);
-    for (const tr of streamTrails({ a, cz, e, avail: H.avail, flow: ph.flow }, inner, outer, focusAngle)) {
+    const { inner, outer } = trailBounds(rc, reach, U, coreY - cy);
+    const trails = streamTrails({ a, cz, e, avail: H.avail, flow: ph.flow }, inner, outer, focusAngle);
+    const lean = trailLean(a, cz, e, H.avail);
+    if (lean > 0.01) {
+      const ang = focusAngle + (a < 0 ? Math.PI : 0);
+      // Der geneigte Schein reicht etwa 2,2 · lr weit und bleibt so innerhalb der Grenze
+      const lr = Math.min(outer / 2.2, Math.max(rc * 3, Math.min(outer, U * 0.5) * 0.7));
+      ctx.save();
+      ctx.translate(coreX, coreY);
+      ctx.rotate(ang);
+      ctx.scale(1.7, 1);
+      const g = ctx.createRadialGradient(lr * 0.3, 0, 0, lr * 0.3, 0, lr);
+      g.addColorStop(0, rgba(edge, 0.34 * lean));
+      g.addColorStop(0.5, rgba(edge, 0.14 * lean));
+      g.addColorStop(1, rgba(main, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(lr * 0.3, 0, lr, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+    const width = U * (0.005 + 0.008 * aAbs);
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.globalCompositeOperation = 'lighter';
+    for (const tr of trails) {
       const cs = Math.cos(tr.angle);
       const sn = Math.sin(tr.angle);
       const tx = coreX + cs * tr.tail;
       const ty = coreY + sn * tr.tail;
       const hx = coreX + cs * tr.head;
       const hy = coreY + sn * tr.head;
-      const g = ctx.createLinearGradient(tx, ty, hx, hy);
-      g.addColorStop(0, rgba(trail, 0));
-      g.addColorStop(1, rgba(trail, tr.alpha));
-      ctx.beginPath();
-      ctx.moveTo(tx, ty);
-      ctx.lineTo(hx - sn * width, hy + cs * width);
-      ctx.arc(hx, hy, width, tr.angle + Math.PI / 2, tr.angle - Math.PI / 2, tr.head > tr.tail);
-      ctx.closePath();
-      ctx.fillStyle = g;
-      ctx.fill();
-      if (tr.alpha > 0.3) mark('strom', hx, hy);
+      // zwei Lagen: ein breiter, blasser Schein und ein schmaler Kern der Bahn. Der Kern der Bahn
+      // hat eine Mindestdeckkraft (wie die Grenzlinien), damit die Richtung auch bei wenig Energie
+      // (Trauer, Scham) im Standbild lesbar bleibt; die Menge (Regel 1) trägt weiter der Schein.
+      const layers: Array<[number, number]> = [
+        [3, 0.16 * tr.alpha],
+        [1, tr.alpha > 0.01 ? Math.min(0.75, 0.2 + 0.45 * tr.alpha) : 0]
+      ];
+      for (const [wMul, al] of layers) {
+        const g = ctx.createLinearGradient(tx, ty, hx, hy);
+        g.addColorStop(0, rgba(edge, 0));
+        g.addColorStop(0.7, rgba(edge, al));
+        g.addColorStop(1, rgba(edge, al * 0.3));
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(hx, hy);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = width * wMul;
+        ctx.stroke();
+      }
+      if (tr.alpha > 0.3) mark('strom', lerp(tx, hx, 0.7), lerp(ty, hy, 0.7));
     }
+    ctx.restore();
   }
 
   // --- 7. Kampf: Energie, die sich am Unangenehmen abarbeitet ----------------
