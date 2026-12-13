@@ -186,7 +186,7 @@ function Dot({
         cy={y}
         r={active ? r + 1.5 : r}
         fill={COLORS[em.id]}
-        className={active ? 'stroke-ink' : 'stroke-ink/30'}
+        className={active ? 'stroke-ink' : 'stroke-ink/55 dark:stroke-ink/30'}
         strokeWidth={active ? 2 : 0.75}
       />
       {children}
@@ -921,7 +921,7 @@ const NEAR_PAIR = 0.15;
 const ON_WORD = 0.02;
 
 function WordMark({ kind, color, x, y, r, active }: { kind: WordKind; color: string; x: number; y: number; r: number; active: boolean }) {
-  const common = { fill: color, strokeWidth: active ? 2 : 0.75, className: active ? 'stroke-ink' : 'stroke-ink/30' };
+  const common = { fill: color, strokeWidth: active ? 2 : 0.75, className: active ? 'stroke-ink' : 'stroke-ink/55 dark:stroke-ink/30' };
   const s = active ? r + 1.5 : r;
   if (kind === 'urteil') return <rect x={x - s} y={y - s} width={2 * s} height={2 * s} rx={1} {...common} />;
   if (kind === 'zustand') return <polygon points={`${x},${y - s * 1.3} ${x + s * 1.3},${y} ${x},${y + s * 1.3} ${x - s * 1.3},${y}`} {...common} />;

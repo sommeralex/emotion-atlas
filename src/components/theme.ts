@@ -2,6 +2,13 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 
+import type { SceneTheme } from '@/model/scene';
+
+/** Für den Canvas-Renderloop: CSS und Bild folgen demselben bereits aufgelösten Schema. */
+export function resolvedSceneTheme(): SceneTheme {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
 export type ThemePref = 'light' | 'dark' | 'auto';
 const STORAGE_KEY = 'theme';
 const listeners = new Set<() => void>();

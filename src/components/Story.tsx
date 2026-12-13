@@ -22,6 +22,7 @@ import {
   type Key
 } from '@/model/model';
 import { advancePhases, drawScene, newPhases } from '@/model/scene';
+import { resolvedSceneTheme } from './theme';
 import { scaleModel } from '@/model/scale';
 import { STORY, STORY_STEPS, LAPSE_TICK, axisPole, nearestEmotions } from '@/model/story';
 import { kindAt, surpriseAt, surpriseCoords } from '@/model/surprise';
@@ -530,7 +531,7 @@ function StoryStage(props: StageProps) {
       so.body += (to.body - so.body) * kSlow;
       so.scale += (to.scale - so.scale) * kSlow;
       advancePhases(phases, derive(sc), dt, reducedRef.current);
-      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current, { ...so, xray: xrayRef.current });
+      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current, { ...so, xray: xrayRef.current }, resolvedSceneTheme());
       frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);
@@ -548,22 +549,22 @@ function StoryStage(props: StageProps) {
     <div className="relative h-full overflow-hidden rounded-2xl border border-line bg-stage">
       <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label={fmt(dict.stage.canvasLabel, { name: label.title })} />
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3 stage-wash-top">
         <div className="min-w-0">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">{label.kicker}</div>
-          <div className="flex items-center gap-2 text-sm font-bold text-white sm:text-base">
-            {label.color && <span className="h-3 w-3 shrink-0 rounded-full border border-white/30" style={{ background: label.color }} />}
+          <div className="text-[10px] uppercase tracking-wider text-muted">{label.kicker}</div>
+          <div className="flex items-center gap-2 text-sm font-bold text-ink sm:text-base">
+            {label.color && <span className="h-3 w-3 shrink-0 rounded-full border border-ink/40" style={{ background: label.color }} />}
             <span className="min-w-0 break-words hyphens-auto">{label.title}</span>
           </div>
-          {label.sub && <div className="text-[11px] text-slate-400">{label.sub}</div>}
+          {label.sub && <div className="text-[11px] text-muted">{label.sub}</div>}
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-1 text-right text-[11px] text-slate-300">
+        <div className="flex shrink-0 flex-col items-end gap-1 text-right text-[11px] text-ink-2">
           {props.speculative && (
-            <span className="rounded-full border border-amber-300/50 px-2 py-0.5 font-semibold text-amber-200">
+            <span className="rounded-full border border-warm/40 px-2 py-0.5 font-semibold text-warm">
               {dict.story.speculative}
             </span>
           )}
-          {body < 0.5 && <span className="rounded-full border border-white/20 px-2 py-0.5">{dict.story.stage.noBody}</span>}
+          {body < 0.5 && <span className="rounded-full border border-line px-2 py-0.5">{dict.story.stage.noBody}</span>}
           {scale > 0.01 && (
             <>
               <span>{fmt(dict.story.stage.nodes, { n: nf(sm.nodes) })}</span>
@@ -573,10 +574,10 @@ function StoryStage(props: StageProps) {
           )}
           {props.lapse && (
             <>
-              <span className="text-emerald-300">
+              <span className="text-good">
                 {fmt(dict.format.nameValue, { name: dict.axes.K.name, value: nf(props.lapse.K) })}
               </span>
-              <span className="text-amber-200">
+              <span className="text-warm">
                 {fmt(dict.format.nameValue, { name: dict.axes.R.name, value: nf(props.lapse.R) })}
               </span>
             </>
@@ -595,7 +596,7 @@ function StoryStage(props: StageProps) {
           title={dict.legend.xray}
           onClick={() => setXray((x) => !x)}
           className={`flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-semibold backdrop-blur ${
-            xray ? 'border-cyan-300/70 bg-cyan-400/20 text-cyan-100' : 'border-white/20 bg-black/40 text-slate-200 hover:text-white'
+            xray ? 'border-accent bg-accent-soft text-accent-ink' : 'border-line bg-surface/90 text-ink-2 hover:text-ink'
           }`}
         >
           <ScanEye className="h-4 w-4" aria-hidden />
@@ -608,7 +609,7 @@ function StoryStage(props: StageProps) {
           aria-label={dict.legend.open}
           title={dict.legend.open}
           onClick={() => setLegendOpen(true)}
-          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-black/40 px-2 text-xs font-semibold text-slate-200 backdrop-blur hover:text-white"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface/90 px-2 text-xs font-semibold text-ink-2 backdrop-blur hover:text-ink"
         >
           <ListTree className="h-4 w-4" aria-hidden />
           <span className="hidden sm:inline">{dict.legend.open}</span>
@@ -661,21 +662,21 @@ function SurpriseChart({ dict, t }: { dict: Dictionary; t: number }) {
   const my = cy(surpriseAt(t).F);
   const lx = Math.min(CX1 - 40, Math.max(CX0 + 40, mx));
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[42%] bg-gradient-to-t from-black/90 via-black/70 to-transparent px-2 pb-1">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[42%] stage-wash-bottom px-2 pb-1">
       <svg viewBox="0 0 320 110" className="h-full w-full" role="img" aria-label={fmt(s.chartLabel, { name })}>
-        <line x1={CX0} y1={100} x2={CX1} y2={100} stroke="rgba(148,163,184,0.5)" />
-        <line x1={CX0} y1={8} x2={CX0} y2={100} stroke="rgba(148,163,184,0.5)" />
-        <text x={14} y={54} fill="#cbd5e1" fontSize="10" textAnchor="middle" transform="rotate(-90 14 54)">
+        <line x1={CX0} y1={100} x2={CX1} y2={100} className="stroke-ink/50" />
+        <line x1={CX0} y1={8} x2={CX0} y2={100} className="stroke-ink/50" />
+        <text x={14} y={54} className="fill-ink-2" fontSize="10" textAnchor="middle" transform="rotate(-90 14 54)">
           {s.yAxis}
         </text>
-        <text x={CX1} y={109} fill="#cbd5e1" fontSize="10" textAnchor="end">
+        <text x={CX1} y={109} className="fill-ink-2" fontSize="10" textAnchor="end">
           {fmt(dict.format.axisArrow, { axis: s.xAxis })}
         </text>
         {CURVE.slice(1).map((p, i) => (
-          <line key={p.t} x1={CURVE[i].x} y1={CURVE[i].y} x2={p.x} y2={p.y} stroke={p.color} strokeWidth={3} strokeLinecap="round" />
+          <line key={p.t} x1={CURVE[i].x} y1={CURVE[i].y} x2={p.x} y2={p.y} className="surprise-curve-line" style={{ "--feeling-color": p.color } as React.CSSProperties} strokeWidth={3} strokeLinecap="round" />
         ))}
-        <circle cx={mx} cy={my} r={6} fill={emotionColor(surpriseCoords(t))} stroke="#fff" strokeWidth={2} />
-        <text x={lx} y={Math.max(10, my - 11)} fill="#fff" fontSize="11" fontWeight="700" textAnchor="middle">
+        <circle cx={mx} cy={my} r={6} fill={emotionColor(surpriseCoords(t))} className="stroke-ink" strokeWidth={2} />
+        <text x={lx} y={Math.max(10, my - 11)} className="fill-ink" fontSize="11" fontWeight="700" textAnchor="middle">
           {name}
         </text>
       </svg>

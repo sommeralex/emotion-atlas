@@ -59,6 +59,7 @@ import {
 } from '@/model/model';
 import { nameState } from '@/model/naming';
 import { advancePhases, drawScene, newPhases } from '@/model/scene';
+import { resolvedSceneTheme } from './theme';
 import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
 import { LanguageSwitch, SiteNav, ThemeSwitch } from './HeaderControls';
@@ -338,10 +339,10 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
         : { text: dict.lapse.even, Icon: Minus, tone: 'text-ink-2' };
   const tendency =
     step.dK > 0.004 && coords.K < 99.5
-      ? { text: dict.stage.reserveGrows, Icon: TrendingUp, tone: 'text-emerald-300' }
+      ? { text: dict.stage.reserveGrows, Icon: TrendingUp, tone: 'text-good' }
       : step.dK < -0.004
-        ? { text: dict.stage.reserveShrinks, Icon: TrendingDown, tone: 'text-rose-300' }
-        : { text: dict.stage.reserveHolds, Icon: Minus, tone: 'text-slate-300' };
+        ? { text: dict.stage.reserveShrinks, Icon: TrendingDown, tone: 'text-bad' }
+        : { text: dict.stage.reserveHolds, Icon: Minus, tone: 'text-ink-2' };
 
   // --- Zeichnen ---------------------------------------------------------------
   useEffect(() => {
@@ -378,7 +379,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
       const k = 1 - Math.exp(-dt / 0.22);
       for (const key of ALL_KEYS) sc[key] += (tc[key] - sc[key]) * k;
       advancePhases(phases, derive(sc), dt, reducedMedia.matches);
-      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current, { xray: xrayRef.current, ...bearerRef.current });
+      if (width > 0 && height > 0) drawScene(ctx, width, height, sc, phases, labelsRef.current, { xray: xrayRef.current, ...bearerRef.current }, resolvedSceneTheme());
       frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);
@@ -533,39 +534,39 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
           className={`sticky top-0 z-20 bg-page px-2 pt-2 pb-1 sm:px-4 lg:col-span-7 lg:h-[calc(100svh-4.5rem)] lg:self-start lg:px-0 lg:py-5 ${stageSmall ? 'h-[24svh]' : 'h-[42svh]'}`}
         >
           <div className="relative h-full overflow-hidden rounded-2xl border border-line bg-stage">
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3">
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3 stage-wash-top">
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-wider text-slate-400">{stageKicker}</div>
-                <div className="flex items-center gap-2 text-base font-bold text-white">
-                  <span className="h-3 w-3 shrink-0 rounded-full border border-white/30" style={{ background: stageDotColor }} />
+                <div className="text-[10px] uppercase tracking-wider text-muted">{stageKicker}</div>
+                <div className="flex items-center gap-2 text-base font-bold text-ink">
+                  <span className="h-3 w-3 shrink-0 rounded-full border border-ink/40" style={{ background: stageDotColor }} />
                   {stageTitle}
                 </div>
-                <div className="text-[11px] text-slate-400">{stageSub}</div>
+                <div className="text-[11px] text-muted">{stageSub}</div>
               </div>
               <div className="shrink-0 text-right">
                 <div className={`flex items-center justify-end gap-1 text-xs font-semibold ${tendency.tone}`}>
                   <TendencyIcon className="h-4 w-4" aria-hidden />
                   {tendency.text}
                 </div>
-                <div className="mt-0.5 text-[11px] text-slate-300">
+                <div className="mt-0.5 text-[11px] text-ink-2">
                   {fmt(dict.stage.intensity, { level: dict.stage.intensityLevels[intensityLevel(model.intensity)] })}
                 </div>
               </div>
             </div>
             <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label={fmt(dict.stage.canvasLabel, { name: stageTitle })} />
             {experiment && expTexts ? (
-              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 to-transparent p-3">
-                <div className="text-xs font-bold text-cyan-200">{expTexts.steps[expStepIndex].title}</div>
-                <div className={`mt-0.5 text-sm leading-snug text-slate-100 ${stageSmall ? 'hidden lg:block' : ''}`}>{expTexts.steps[expStepIndex].text}</div>
-                <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full bg-cyan-400" style={{ width: `${expProgress * 100}%` }} />
+              <div className="absolute inset-x-0 bottom-0 z-10 stage-wash-bottom p-3">
+                <div className="text-xs font-bold text-accent-ink">{expTexts.steps[expStepIndex].title}</div>
+                <div className={`mt-0.5 text-sm leading-snug text-ink ${stageSmall ? 'hidden lg:block' : ''}`}>{expTexts.steps[expStepIndex].text}</div>
+                <div className="mt-2 h-1 overflow-hidden rounded-full bg-line">
+                  <div className="h-full bg-accent" style={{ width: `${expProgress * 100}%` }} />
                 </div>
               </div>
             ) : (
               showIntro && (
-                <div className={`absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 to-transparent p-4 ${stageSmall ? 'hidden lg:block' : ''}`}>
-                  <div className="text-base font-bold text-white">{dict.stage.introTitle}</div>
-                  <p className="mt-1 max-w-md text-sm leading-relaxed text-slate-200">{dict.stage.introText}</p>
+                <div className={`absolute inset-x-0 bottom-0 z-10 stage-wash-bottom p-4 ${stageSmall ? 'hidden lg:block' : ''}`}>
+                  <div className="text-base font-bold text-ink">{dict.stage.introTitle}</div>
+                  <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-2">{dict.stage.introText}</p>
                 </div>
               )
             )}

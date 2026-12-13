@@ -20,7 +20,7 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 
 - Drei Einstellungen: hell, dunkel, automatisch (folgt dem System). Die Wahl wird in `localStorage` (`theme`) gespeichert; automatisch ist der Ausgangswert.
 - Farben nur über die Tokens in `app/globals.css` (`bg-page`, `bg-surface`, `bg-sunken`, `border-line`, `text-ink`, `text-ink-2`, `text-muted`, `text-faint`, `text-accent`, `bg-accent-soft`, `text-accent-ink`, `text-warm`, `bg-warm-soft`, `text-good`, `text-bad`). Keine festen Tailwind-Farben wie `slate-900` außerhalb der Bühne.
-- Ausnahme, bewusst: Die Bühne (`bg-stage`, das Canvas-Bild) ist in beiden Schemata dunkel, weil die Szene ein leuchtendes Bild ist. Texte auf der Bühne verwenden feste helle Farben.
+- Die Bühne (`bg-stage`) folgt dem Farbschema: weiß im Hell-Modus, dunkel im Dunkel-Modus. Beschriftungen verwenden Theme-Tokens. Canvas-Farben wechseln über die Zeichenpalette in `scene.ts`; Gefühlston, Achsen und Geometrie bleiben gleich.
 - Jede Änderung in beiden Schemata ansehen.
 
 ## Mobil und Touch

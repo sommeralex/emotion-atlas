@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AXIS_KEYS, NEUTRAL, RANGE, type AxisKey, type Coords } from '@/model/model';
-import { nodeRank, sceneParams, streamTrails, trailBounds, trailLean, type SceneParams } from '@/model/scene';
+import { nodeRank, sceneDisplayColors, sceneParams, streamTrails, trailBounds, trailLean, type SceneParams } from '@/model/scene';
 
 // Jede Achse hat genau ein Element im Bild. Erlaubt ist zusätzlich der Haushalt (wie viel),
 // und Valenz und Energie teilen sich den Farbton (Lage auf dem Rad).
@@ -125,5 +125,31 @@ describe('Rangfolge der anderen', () => {
     expect(nodeRank(0, 150)).toBe(nodeRank(0, 600));
     expect(nodeRank(1, 150)).toBe(nodeRank(1, 600));
     expect(nodeRank(2, 150)).toBeLessThan(nodeRank(2, 600));
+  });
+});
+
+
+describe('Zeichenpalette auf Weiß', () => {
+  const contrastOnWhite = (rgb: number[]) => {
+    const linear = rgb.map((value) => {
+      const c = value / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 1.05 / (0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2] + 0.05);
+  };
+
+  it('hält Kern und Kanten auf Weiß sichtbar, ohne Modellwerte zu ändern', () => {
+    for (const V of [RANGE.V.min, NEUTRAL.V, RANGE.V.max]) {
+      for (const E of [RANGE.E.min, NEUTRAL.E, RANGE.E.max]) {
+        const coords = { ...NEUTRAL, V, E };
+        const before = sceneParams(coords);
+        const snapshot = JSON.stringify(before);
+        const onWhite = sceneDisplayColors(before, 'light');
+        expect(contrastOnWhite(onWhite.main)).toBeGreaterThanOrEqual(3);
+        expect(contrastOnWhite(onWhite.edge)).toBeGreaterThanOrEqual(3);
+        expect(sceneDisplayColors(before, 'dark')).not.toEqual(onWhite);
+        expect(JSON.stringify(before)).toBe(snapshot);
+      }
+    }
   });
 });

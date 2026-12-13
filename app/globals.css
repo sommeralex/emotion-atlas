@@ -3,8 +3,7 @@
 /* Dunkles Schema hängt am Attribut data-theme (siehe themeScript.ts) oder bei „auto“ direkt am Systemschema */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* Farben nur über diese Tokens. Die Bühne (bg-stage) bleibt in beiden Schemata dunkel:
-   Die Szene ist ein leuchtendes Bild, ihre Lichter wären auf hellem Grund unsichtbar. */
+/* Die Seite und die Bühne folgen demselben Farbschema. Die Canvas-Palette steht in scene.ts. */
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
@@ -21,7 +20,7 @@
   --color-warm-soft: var(--warm-soft);
   --color-good: var(--good);
   --color-bad: var(--bad);
-  --color-stage: #05070b;
+  --color-stage: var(--stage);
   /* Anteile des Energiehaushalts: Datenfarben, in beiden Schemata gleich und lesbar */
   --color-budget-shell: #64748b;
   --color-budget-fog: #8b85ad;
@@ -34,6 +33,9 @@
   color-scheme: light;
   --page: #f6f7f9;
   --surface: #ffffff;
+  --stage: #ffffff;
+  --stage-wash: rgb(255 255 255 / 0.94);
+  --chart-shade: 32%;
   --sunken: #eef1f5;
   --line: rgb(15 23 42 / 0.12);
   --ink: #0f172a;
@@ -53,6 +55,9 @@
   color-scheme: dark;
   --page: #07090e;
   --surface: #0f1522;
+  --stage: #05070b;
+  --stage-wash: rgb(5 7 11 / 0.92);
+  --chart-shade: 0%;
   --sunken: #0a0f1a;
   --line: rgb(255 255 255 / 0.1);
   --ink: #f1f5f9;
@@ -73,6 +78,9 @@
     color-scheme: dark;
     --page: #07090e;
     --surface: #0f1522;
+    --stage: #05070b;
+    --stage-wash: rgb(5 7 11 / 0.92);
+    --chart-shade: 0%;
     --sunken: #0a0f1a;
     --line: rgb(255 255 255 / 0.1);
     --ink: #f1f5f9;
@@ -191,3 +199,8 @@ body {
     scroll-padding-top: 8rem;
   }
 }
+
+
+.stage-wash-top { background: linear-gradient(to bottom, var(--stage-wash), transparent); }
+.stage-wash-bottom { background: linear-gradient(to top, var(--stage-wash) 56%, transparent); }
+.surprise-curve-line { stroke: color-mix(in srgb, var(--feeling-color), var(--ink) var(--chart-shade)); }

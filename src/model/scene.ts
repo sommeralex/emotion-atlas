@@ -326,6 +326,45 @@ export function nodeRank(ring: number, U: number) {
   return 0.34 * veilK * Math.pow(0.8, ring - 2);
 }
 
+export type SceneTheme = 'light' | 'dark';
+
+const SCENE_INKS = {
+  light: {
+    operator: 'source-over',
+    open: [137, 104, 63], closed: [71, 79, 99], closedOutline: [51, 61, 82],
+    thread: [91, 100, 117], fog: [111, 101, 146], ash: [90, 97, 114],
+    shellDash: [44, 49, 64], reserve: [70, 77, 95],
+    target: [35, 44, 66], annotation: [28, 37, 59], annotationHalo: [255, 255, 255]
+  },
+  dark: {
+    operator: 'lighter',
+    open: [246, 238, 220], closed: [108, 116, 134], closedOutline: [176, 184, 202],
+    thread: [120, 126, 140], fog: [164, 160, 188], ash: [132, 136, 146],
+    shellDash: [8, 10, 16], reserve: [255, 255, 255],
+    target: [226, 232, 240], annotation: [241, 245, 249], annotationHalo: [5, 7, 11]
+  }
+} satisfies Record<SceneTheme, { operator: GlobalCompositeOperation } & Record<'open' | 'closed' | 'closedOutline' | 'thread' | 'fog' | 'ash' | 'shellDash' | 'reserve' | 'target' | 'annotation' | 'annotationHalo', RGB>>;
+
+/** Nur der Kontrast ändert sich: Farbton, Achsen und Geometrie bleiben gleich. */
+export function sceneDisplayColors(P: Pick<SceneParams, 'licht' | 'farbe'>, theme: SceneTheme) {
+  const { L } = P.licht;
+  const { Ch, hue } = P.farbe;
+  if (theme === 'light') {
+    return {
+      main: oklch(0.27 + 0.43 * L, Ch, hue),
+      light: oklch(0.29 + 0.38 * L, Ch * 0.82, hue),
+      edge: oklch(Math.min(0.56, 0.29 + 0.39 * L), Ch * 0.9, hue),
+      edgeDim: oklch(0.31 + 0.30 * L, Ch * 0.55, hue)
+    };
+  }
+  return {
+    main: oklch(L, Ch, hue),
+    light: oklch(Math.min(0.96, L + 0.14), Ch * 0.75, hue),
+    edge: oklch(Math.max(L, 0.66), Ch * 0.9, hue),
+    edgeDim: oklch(Math.max(L * 0.8, 0.58), Ch * 0.5, hue)
+  };
+}
+
 export function drawScene(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -333,7 +372,8 @@ export function drawScene(
   sc: Coords,
   ph: Phases,
   labels: SceneLabels,
-  options: SceneOptions = {}
+  options: SceneOptions = {},
+  theme: SceneTheme = 'dark'
 ) {
   const P = sceneParams(sc, options);
   const { v } = P.licht;
@@ -356,12 +396,9 @@ export function drawScene(
   const cNeg = Math.max(0, -cz);
   const aAbs = Math.abs(a);
 
-  const main = oklch(P.licht.L, P.farbe.Ch, P.farbe.hue);
-  const light = oklch(Math.min(0.96, P.licht.L + 0.14), P.farbe.Ch * 0.75, P.farbe.hue);
-  // Linien (Grenze, Spur) haben eine Mindesthelligkeit, damit dunkle Gefühle sichtbar bleiben;
-  // die Valenz liest man am Licht von Kern und Schein, die dunkel bleiben dürfen
-  const edge = oklch(Math.max(P.licht.L, 0.66), P.farbe.Ch * 0.9, P.farbe.hue);
-  const edgeDim = oklch(Math.max(P.licht.L * 0.8, 0.58), P.farbe.Ch * 0.5, P.farbe.hue);
+  const palette = SCENE_INKS[theme];
+  const { main, light, edge, edgeDim } = sceneDisplayColors(P, theme);
+  const onWhite = theme === 'light';
 
   ctx.clearRect(0, 0, w, h);
 
@@ -439,10 +476,9 @@ export function drawScene(
     const inward = pullStrength >= drainStrength;
     const strength = Math.max(pullStrength, drainStrength);
     if (strength > 0.05) {
-      const otherLight: RGB = [246, 238, 220];
-      const from = inward ? otherLight : edge;
+      const from = inward ? palette.open : edge;
       ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = palette.operator;
       ctx.lineCap = 'round';
       for (let i = 0; i < NODES.length; i++) {
         const n = NODES[i];
@@ -519,7 +555,7 @@ export function drawScene(
       ctx.beginPath();
       ctx.moveTo(fromX, fromY);
       ctx.lineTo(p.x, p.y);
-      ctx.strokeStyle = p.open > 0.5 ? rgba(light, 0.1 + 0.45 * s * p.open) : `rgba(120,126,140,${(0.1 + 0.2 * s).toFixed(3)})`;
+      ctx.strokeStyle = p.open > 0.5 ? rgba(light, 0.1 + 0.45 * s * p.open) : rgba(palette.thread, 0.1 + 0.2 * s);
       ctx.lineWidth = (0.5 + 1.4 * s * (0.3 + 0.7 * p.open)) * (n.ring < HUMAN_RING_COUNT ? 1 : 0.6);
       ctx.stroke();
       if (n.ring === 1 && s > 0.1) mark('faeden', lerp(fromX, p.x, 0.5), lerp(fromY, p.y, 0.5));
@@ -566,7 +602,7 @@ export function drawScene(
     if (p.open < 0.98) {
       const sz = p.size * p.scale * (1 + 0.7 * linkS * (1 - p.open));
       const closedA = baseA * (1 - p.open);
-      ctx.fillStyle = `rgba(108,116,134,${closedA.toFixed(3)})`;
+      ctx.fillStyle = rgba(palette.closed, closedA);
       if (veil) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, sz * 0.8, 0, TAU);
@@ -576,7 +612,7 @@ export function drawScene(
         ctx.translate(p.x, p.y);
         ctx.rotate(Math.PI / 4);
         ctx.fillRect(-sz * 0.8, -sz * 0.8, sz * 1.6, sz * 1.6);
-        ctx.strokeStyle = `rgba(176,184,202,${(0.85 * closedA).toFixed(3)})`;
+        ctx.strokeStyle = rgba(palette.closedOutline, 0.85 * closedA);
         ctx.lineWidth = 1;
         ctx.strokeRect(-sz * 0.8, -sz * 0.8, sz * 1.6, sz * 1.6);
         ctx.restore();
@@ -592,7 +628,7 @@ export function drawScene(
       }
       ctx.beginPath();
       ctx.arc(p.x, p.y, sz, 0, TAU);
-      ctx.fillStyle = `rgba(246,238,220,${(baseA * p.open).toFixed(3)})`;
+      ctx.fillStyle = rgba(palette.open, baseA * p.open);
       ctx.fill();
     }
   });
@@ -612,8 +648,8 @@ export function drawScene(
       const fy = cy + Math.sin(th) * rr;
       const fr = U * (0.08 + 0.09 * sd.s3);
       const fg = ctx.createRadialGradient(fx, fy, 0, fx, fy, fr);
-      fg.addColorStop(0, 'rgba(164,160,188,0.11)');
-      fg.addColorStop(1, 'rgba(164,160,188,0)');
+      fg.addColorStop(0, rgba(palette.fog, onWhite ? 0.14 : 0.11));
+      fg.addColorStop(1, rgba(palette.fog, 0));
       ctx.fillStyle = fg;
       ctx.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
     }
@@ -661,7 +697,7 @@ export function drawScene(
     if (H.shell > 0.08) {
       // Panzerplatten: die in Abwehr gebundene Energie sitzt sichtbar in der Hülle
       ctx.setLineDash([7, 5]);
-      ctx.strokeStyle = `rgba(8,10,16,${(0.55 * clamp(H.shell * 3)).toFixed(3)})`;
+      ctx.strokeStyle = rgba(palette.shellDash, 0.55 * clamp(H.shell * 3));
       ctx.lineWidth = width * 0.6;
       ctx.stroke();
       ctx.setLineDash([]);
@@ -825,7 +861,7 @@ export function drawScene(
     const width = U * (0.005 + 0.008 * aAbs);
     ctx.save();
     ctx.lineCap = 'round';
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = palette.operator;
     for (const tr of trails) {
       const cs = Math.cos(tr.angle);
       const sn = Math.sin(tr.angle);
@@ -899,7 +935,7 @@ export function drawScene(
       const y = cy + Math.sin(th) * rr + p * 0.45 * U;
       // Glut, die beim Fallen zu grauer Asche erkaltet
       const cool = clamp(p * 2.2);
-      const ember: RGB = [Math.round(lerp(light[0], 132, cool)), Math.round(lerp(light[1], 136, cool)), Math.round(lerp(light[2], 146, cool))];
+      const ember: RGB = [Math.round(lerp(light[0], palette.ash[0], cool)), Math.round(lerp(light[1], palette.ash[1], cool)), Math.round(lerp(light[2], palette.ash[2], cool))];
       ctx.beginPath();
       ctx.arc(x, y, 2.1 - 0.8 * p, 0, TAU);
       if (p < 0.3) mark('asche', x, y);
@@ -921,7 +957,7 @@ export function drawScene(
     if (j === 1) mark('kerne', kx, ky);
     const g = ctx.createRadialGradient(kx, ky, 0, kx, ky, kr * 3.2);
     const hot = clamp(0.25 + 0.75 * Math.max(0, v)) * clamp(H.avail + 0.3);
-    g.addColorStop(0, `rgba(255,255,255,${(0.3 + 0.65 * hot).toFixed(3)})`);
+    g.addColorStop(0, rgba(onWhite ? light : [255, 255, 255], 0.3 + 0.65 * hot));
     g.addColorStop(0.3, rgba(main, 0.45 + 0.5 * clamp(H.avail + 0.2)));
     g.addColorStop(1, rgba(main, 0));
     ctx.beginPath();
@@ -936,7 +972,7 @@ export function drawScene(
     mark('ring', coreX + gr * Math.cos(-0.8), coreY + gr * Math.sin(-0.8));
     ctx.beginPath();
     ctx.arc(coreX, coreY, gr, 0, TAU);
-    ctx.strokeStyle = `rgba(255,255,255,${(0.12 * body).toFixed(3)})`;
+    ctx.strokeStyle = rgba(palette.reserve, (onWhite ? 0.25 : 0.12) * body);
     ctx.lineWidth = 2.5;
     ctx.stroke();
     ctx.beginPath();
@@ -953,11 +989,11 @@ export function drawScene(
     ctx.beginPath();
     ctx.setLineDash([2, 3]);
     ctx.arc(coreX, coreY, rc * 2.3 + 4, 0, TAU);
-    ctx.strokeStyle = `rgba(226,232,240,${(0.6 * cNeg).toFixed(3)})`;
+    ctx.strokeStyle = rgba(palette.target, 0.6 * cNeg);
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = `rgba(226,232,240,${(0.75 * cNeg).toFixed(3)})`;
+    ctx.fillStyle = rgba(palette.target, onWhite ? 0.95 : 0.75 * cNeg);
     ctx.fillText(labels.self, coreX, coreY - rc * 2.3 - 9);
     mark('ziel', coreX + rc * 2.3 + 4, coreY);
   }
@@ -965,20 +1001,20 @@ export function drawScene(
     const p = p0;
     ctx.beginPath();
     ctx.arc(p.x, p.y, 8 + p.size * p.scale, 0, TAU);
-    ctx.strokeStyle = `rgba(226,232,240,${(0.7 * cPos).toFixed(3)})`;
+    ctx.strokeStyle = rgba(palette.target, 0.7 * cPos);
     ctx.lineWidth = 1;
     ctx.stroke();
-    ctx.fillStyle = `rgba(226,232,240,${(0.75 * cPos).toFixed(3)})`;
+    ctx.fillStyle = rgba(palette.target, onWhite ? 0.95 : 0.75 * cPos);
     ctx.fillText(labels.other, p.x, p.y - 14 - p.size * p.scale);
     mark('ziel', p.x + 8 + p.size * p.scale, p.y);
   }
 
   // --- Röntgenblick: Beschriftungen mit Hinweislinien ------------------------
-  if (options.xray) drawXray(ctx, w, h, anchors, options.xray);
+  if (options.xray) drawXray(ctx, w, h, anchors, options.xray, palette);
 }
 
 /** Beschriftet jedes sichtbare Element an seinem Anker; Beschriftungen weichen einander aus. */
-function drawXray(ctx: CanvasRenderingContext2D, w: number, h: number, anchors: Partial<Record<SceneElement, Anchor>>, texts: Partial<Record<SceneElement, string>>) {
+function drawXray(ctx: CanvasRenderingContext2D, w: number, h: number, anchors: Partial<Record<SceneElement, Anchor>>, texts: Partial<Record<SceneElement, string>>, palette: (typeof SCENE_INKS)[SceneTheme]) {
   const cx = w / 2;
   const cy = h / 2;
   const placed: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
@@ -1015,18 +1051,18 @@ function drawXray(ctx: CanvasRenderingContext2D, w: number, h: number, anchors: 
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.lineTo(box.lx, box.ly);
-    ctx.strokeStyle = 'rgba(241,245,249,0.55)';
+    ctx.strokeStyle = rgba(palette.annotation, 0.55);
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.beginPath();
     ctx.arc(a.x, a.y, 2.2, 0, TAU);
-    ctx.fillStyle = 'rgba(241,245,249,0.9)';
+    ctx.fillStyle = rgba(palette.annotation, 0.9);
     ctx.fill();
     ctx.textAlign = box.left ? 'left' : 'right';
     ctx.lineWidth = 3.5;
-    ctx.strokeStyle = 'rgba(5,7,11,0.9)';
+    ctx.strokeStyle = rgba(palette.annotationHalo, 0.9);
     ctx.strokeText(text, box.lx + (box.left ? 3 : -3), box.ly);
-    ctx.fillStyle = 'rgba(241,245,249,0.97)';
+    ctx.fillStyle = rgba(palette.annotation, 0.97);
     ctx.fillText(text, box.lx + (box.left ? 3 : -3), box.ly);
   }
   ctx.textBaseline = 'alphabetic';
