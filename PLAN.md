@@ -1079,3 +1079,8 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 - Eigenen Atlas-Bereich **Dialoge & Fragen** (`/[lang]/dialoge`, strukturierte Dialogdaten + Suche/Filter nach Themen und aktivem KI-Modell, DE/EN) aufbauen und die bereits geführten Schlüsseldialoge einpflegen.
 - Fullscreen-API auf dem iPhone: aktuellen Stand prüfen.
 - Reduzierte Bewegung: Die suchenden Bahnen sind mit F2 entfallen; der Nebel bewegt sich langsamer weiter (Haushalt Ungewissheit).
+
+## 13.12.2026 · Kurzes Innehalten
+
+- Optionaler, zweisprachiger Einstieg unter `/[lang]/reflection`, erreichbar aus der Atlas-Navigation; der ausführliche Atlas bleibt unverändert. Vier Schritte: Einstieg, Gefühl/Beobachtung, freiwilliger Anlass und Anliegen, eigener Text. Vorgeschlagene Wörter sind ausdrücklich keine Einschätzung.
+- Alle Eingaben bleiben im Zustand dieser Seite; nichts geht an einen Server, in den Link oder in einen automatischen Speicher. Kopieren ist eine eigene Aktion. Fertig leert den Zustand. ABCThinking kann mit dem festen Marker `from=abc-peace` nur eine passende Einstiegsfrage anzeigen.

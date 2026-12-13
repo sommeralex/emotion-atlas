@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Menu, Monitor, Moon, Sun, X } from 'lucide-react';
-import { LOCALES } from '@/i18n/config';
+import { LOCALES, hasLocale } from '@/i18n/config';
+import { reflection } from '@/i18n/reflection';
 import type { Dictionary } from '@/i18n/types';
 import { setThemePref, useThemePref, type ThemePref } from './theme';
 
-export function ThemeSwitch({ dict }: { dict: Dictionary }) {
+export function ThemeSwitch({ dict }: { dict: Pick<Dictionary, 'theme'> }) {
   const pref = useThemePref();
   const options: Array<{ id: ThemePref; label: string; Icon: typeof Sun }> = [
     { id: 'light', label: dict.theme.light, Icon: Sun },
@@ -45,7 +46,7 @@ export function LanguageSwitch({
   hrefs
 }: {
   lang: string;
-  dict: Dictionary;
+  dict: Pick<Dictionary, 'language'>;
   path?: string;
   hrefs?: Partial<Record<string, string>>;
 }) {
@@ -78,7 +79,7 @@ export function SiteNav({ lang, dict, current }: { lang: string; dict: Dictionar
     { id: 'atlas', href: `/${lang}/atlas`, label: dict.nav.atlas }
   ];
   return (
-    <nav aria-label={dict.nav.label} className="flex rounded-xl border border-line bg-sunken p-1">
+    <nav aria-label={dict.nav.label} className="flex flex-wrap rounded-xl border border-line bg-sunken p-1">
       {items.map((item) => (
         <Link
           key={item.id}
@@ -91,6 +92,7 @@ export function SiteNav({ lang, dict, current }: { lang: string; dict: Dictionar
           {item.label}
         </Link>
       ))}
+      {hasLocale(lang) && <Link href={`/${lang}/reflection`} className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-muted hover:text-ink">{reflection[lang].nav}</Link>}
     </nav>
   );
 }
