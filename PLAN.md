@@ -1055,6 +1055,8 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 
 ### Notizen zu einzelnen Schritten
 
+- **13.12.2026 · Atlas-Wortmarke.** Der Schriftzug im Atlas ist wie in der Story ein Link zur Startseite der jeweiligen Sprache. Mobilmenü bleibt unabhängig bedienbar.
+
 - **13.12.2026 · Mobile Bühne und Navigation.** Das Nutzerfoto zeigte eine Grafik hinter Titel und Einführung. Atlas und Story geben Grafik und Metadaten eigene Flächen; Einleitung und Experimenttext stehen bei den Werkzeugen, die Überraschungskurve hat einen getrennten Bereich. Gemeinsames Menü für Story/Atlas, Sprache und Farbschema auf schmalen Geräten; am Desktop bleiben die Bedienelemente direkt sichtbar. Werkzeuge und Größenumschalter bleiben unter der fixierten Atlas-Bühne erreichbar.
 
 - Koordinaten der Gefühle nach Gefühl prüfen, vor allem die neuen Werte für Macht sowie Mut, Vertrauen, Einsamkeit.

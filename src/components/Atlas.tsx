@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
@@ -439,10 +441,10 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
     <div className="atlas-root min-h-screen overflow-x-clip bg-page text-ink" data-stage={stageSmall ? 'small' : 'normal'}>
       <header className="relative z-30 border-b border-line px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-2 lg:flex-wrap">
-          <div className="min-w-0">
+          <Link href={`/${lang}`} aria-label={dict.header.title} className="flex min-h-11 min-w-0 flex-col justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             <div className="text-[11px] font-semibold uppercase tracking-widest text-accent">{dict.header.kicker}</div>
             <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{dict.header.title}</h1>
-          </div>
+          </Link>
           <ResponsiveHeaderControls lang={lang} dict={dict} current="atlas">
             <button
               type="button"
