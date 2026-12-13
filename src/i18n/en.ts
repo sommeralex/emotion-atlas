@@ -8,7 +8,7 @@ export const en: Dictionary = {
       'A model to try out: eight questions place every feeling and show what it costs, when it tips over, and how an artificial intelligence might place feelings.'
   },
   header: {
-    kicker: 'Eight axes, two contexts',
+    kicker: 'Eight questions about feelings',
     title: 'Emotion Atlas 2.0',
     guideOpen: 'How to read the picture',
     guideClose: 'Close the guide',
@@ -19,13 +19,13 @@ export const en: Dictionary = {
   theme: { label: 'Colour scheme', light: 'Light', dark: 'Dark', auto: 'Automatic' },
   language: { label: 'Language', names: { de: 'Deutsch', en: 'English' } },
   guide: {
-    heading: 'Each axis has its own element in the picture',
+    heading: 'How your answers change the picture',
     intro:
-      'Each of the eight questions moves exactly one element: light, rhythm, weight, possibilities, flow, gaze direction, boundary and target. How much of it you see is decided by the energy budget: it divides the energy into defence, uncertainty, fighting and draining, and what is left is available. Nothing moves at random: every shape, colour and speed is calculated from the sliders.',
+      'Each answer changes part of the picture. More energy, for example, makes it move faster. Here you can see what the questions mean and what changes in the picture.',
     sourcesHeading: 'What the visual language is based on',
     sources: [
       'Brightness is experienced as pleasant, saturation as arousing (Valdez & Mehrabian 1994).',
-      'Hue is set by valence and energy together: happy is seen as yellow, sad as blue, angry as red (Palmer et al. 2013). The colour of a feeling is therefore its direction on the wheel.',
+      'How pleasant a feeling is and how much energy it has determine its colour: happy is seen as yellow, sad as blue, angry as red (Palmer et al. 2013). The colour of a feeling is therefore its direction on the wheel.',
       'Angular shapes feel threatening, round ones friendly (Bar & Neta 2006).',
       'Relative size is read as power (Schubert 2005).',
       'Up and bright stand for good, sinking for loss (Meier & Robinson 2004). Time is imagined from left to right (Santiago et al. 2007).',
@@ -46,7 +46,7 @@ export const en: Dictionary = {
       'Energy sets the rhythm for everything: it decides how fast every element moves and how many particles there are.',
       'Breadth sets the space: all elements lie within the boundary.',
       'The budget decides how much you see: defence makes the boundary thick, uncertainty makes the fog dense, fighting creates sparks, ash and spikes on the boundary, draining creates the threads to closed people. What remains available is the core and the stream.',
-      'The hue is the position on the wheel of valence and energy. It is the only quantity that two axes deliberately share.',
+      'The colour depends on how pleasant a feeling is and how much energy it has.',
       'Direction and cause apply to everything directed: direction decides where the stream and the sparks flow; cause decides what the stream, the sparks and the flow of strength aim at.',
       'Uncertainty and time focus share the fan of possibilities with separate roles: uncertainty decides how many branches there are and how far they reach, time focus decides where they point.'
     ],
@@ -60,9 +60,9 @@ export const en: Dictionary = {
   },
   layers: {
     '1': { name: 'Basic feelings', note: 'States that any organism with a body and goals knows.' },
-    '2': { name: 'Social & transpersonal', note: 'States that require others or a larger whole.' },
+    '2': { name: 'Connected with others', note: 'States that require others or a larger whole.' },
     '3': {
-      name: 'Synthetic',
+      name: 'Imagined AI feelings',
       note: 'Speculative: imagined states of artificial systems. Not testable, partly human feelings scaled up.'
     }
   },
@@ -70,11 +70,11 @@ export const en: Dictionary = {
   tools: {
     label: 'Tools',
     tabs: {
-      achsen: 'Axes',
+      achsen: 'Feeling',
       umstaende: 'Context',
       ablaeufe: 'Over time',
-      katalog: 'Catalogue',
-      verortung: 'Placing',
+      katalog: 'Find a feeling',
+      verortung: 'Compare',
       lesen: 'Read the picture'
     },
     stageSmaller: 'Make the picture smaller',
@@ -84,24 +84,24 @@ export const en: Dictionary = {
     nearest: 'closest match',
     directionKicker: 'direction',
     directionSub: 'strength {s}% in this direction · next {name}',
-    betweenKicker: 'blend',
+    betweenKicker: 'Two feelings are close',
     betweenTitle: 'lies between {a} and {b}',
     betweenSub: 'strength {s}% · similarly close to both',
     neutralKicker: 'quiet centre',
-    neutralTitle: 'near neutral · no specific feeling',
+    neutralTitle: 'No specific feeling',
     neutralHint: 'only a slight tilt (towards {name})',
-    neutralZero: 'starting point of all eight axes',
-    gapKicker: 'open state',
+    neutralZero: 'All eight answers start in the middle.',
+    gapKicker: 'No close match',
     gapTitle: 'no feeling in the catalogue lies close',
     gapHint: 'still closest: {name} (distance {d})',
-    intensity: 'Intensity: {level}',
+    intensity: 'Strength of the feeling: {level}',
     intensityLevels: ['weak', 'moderate', 'strong', 'very strong'],
     reserveGrows: 'Reserve growing',
     reserveShrinks: 'Reserve shrinking',
-    reserveHolds: 'Reserve holding',
+    reserveHolds: 'Your strength stays the same',
     introTitle: 'How are you right now?',
     introText:
-      'Use the sliders to set how it feels to you. The atlas shows which feeling lies closest – or honestly tells you when none fits well. Or pick a feeling from the catalogue.',
+      'Use the sliders to answer the questions. The atlas shows a feeling that fits your answers. Sometimes none fits well. You can also pick a feeling from the list.',
     canvasSelf: 'me',
     canvasOther: 'the other',
     canvasLabel: 'Picture of the current state: {name}'
@@ -128,16 +128,19 @@ export const en: Dictionary = {
     gapNote: 'None of the catalogue entries lies close to this combination (distance {d}). Below is only the closest reference ({name}).'
   },
   controls: {
-    heading: 'State',
-    showAll: 'Show all 8 axes',
-    showCore: 'Show only the 4 main axes',
-    contextHeading: 'Context',
-    contextNote: 'Not part of the feeling, but decisive for its balance.'
+    heading: 'How does it feel?',
+    showAll: 'Show all 8 questions',
+    showCore: 'Show only the first 4 questions',
+    contextHeading: 'What shapes the situation',
+    contextNote: 'How much strength you have and how others respond can shape what happens next.',
+    termLabel: 'What does {term} mean?'
   },
   axes: {
     V: {
-      name: 'Valence',
-      question: 'Does it feel unpleasant or pleasant?',
+      name: 'Pleasant?',
+      term: 'Valence',
+      question: 'How pleasant or unpleasant does it feel?',
+      meaning: 'Valence means how pleasant or unpleasant something feels. It can feel both at once.',
       left: 'unpleasant',
       mid: 'mixed',
       right: 'pleasant',
@@ -148,7 +151,9 @@ export const en: Dictionary = {
     },
     E: {
       name: 'Energy',
-      question: 'How much energy is involved?',
+      term: 'Activation',
+      question: 'Do I feel calm or full of energy?',
+      meaning: 'Activation means how awake, calm, or keyed up you feel. Having lots of energy can feel good or bad.',
       left: 'empty',
       mid: 'awake',
       right: 'highly charged',
@@ -158,8 +163,10 @@ export const en: Dictionary = {
       basis: 'Russell 1980; Fontaine et al. 2007'
     },
     M: {
-      name: 'Power',
-      question: 'Am I up to this?',
+      name: 'Influence',
+      term: 'Power',
+      question: 'How much can I change in this situation?',
+      meaning: 'Power here means whether you can change what happens or feel at the mercy of others.',
       left: 'at its mercy',
       mid: 'up to it',
       right: 'superior',
@@ -169,8 +176,10 @@ export const en: Dictionary = {
       basis: 'Fontaine et al. 2007; Mehrabian & Russell 1974'
     },
     H: {
-      name: 'Uncertainty',
-      question: 'Do I know how it will turn out?',
+      name: 'Certainty',
+      term: 'Uncertainty',
+      question: 'Do I know what will happen next?',
+      meaning: 'Uncertainty means you do not know what will happen next. You may see several possible outcomes.',
       left: 'certain',
       mid: 'open',
       right: 'completely uncertain',
@@ -180,8 +189,10 @@ export const en: Dictionary = {
       basis: 'Fontaine et al. 2007; Smith & Ellsworth 1985'
     },
     A: {
-      name: 'Direction',
-      question: 'Do I pull back or move closer?',
+      name: 'Reaction',
+      term: 'Direction',
+      question: 'Do I want to move closer or pull away?',
+      meaning: 'Direction here means whether you want to move closer, stay put, or pull away.',
       left: 'withdrawal',
       mid: 'hold still',
       right: 'approach',
@@ -191,8 +202,10 @@ export const en: Dictionary = {
       basis: 'Schneirla 1959; Jack et al. 2014; Frijda 1986'
     },
     T: {
-      name: 'Time focus',
-      question: 'Where are my thoughts?',
+      name: 'Time',
+      term: 'Time focus',
+      question: 'Am I thinking about the past, now, or later?',
+      meaning: 'Time focus means whether your thoughts are on the past, the present, or the future.',
       left: 'past',
       mid: 'now',
       right: 'future',
@@ -202,8 +215,10 @@ export const en: Dictionary = {
       basis: 'Ortony, Clore & Collins 1988'
     },
     B: {
-      name: 'Breadth',
-      question: 'Who is this about for me?',
+      name: 'Who it concerns',
+      term: 'Breadth',
+      question: 'Who am I thinking about?',
+      meaning: 'Breadth here means whether you are thinking only about yourself, people close to you, or many others.',
       left: 'only me',
       mid: 'us',
       right: 'everyone',
@@ -213,8 +228,10 @@ export const en: Dictionary = {
       basis: 'Aron et al. 1992'
     },
     C: {
-      name: 'Cause',
-      question: 'What is it down to?',
+      name: 'Reason',
+      term: 'Trigger',
+      question: 'What brought on the feeling?',
+      meaning: 'A trigger is what starts a feeling. It might be something you or someone else did, or something that just happened.',
       left: 'me',
       mid: 'circumstances',
       right: 'the other',
@@ -224,8 +241,10 @@ export const en: Dictionary = {
       basis: 'Smith & Ellsworth 1985; Weiner 1985'
     },
     R: {
-      name: 'Surroundings',
-      question: 'How open are the others?',
+      name: 'Other people',
+      term: 'Surroundings',
+      question: 'How are other people responding to me?',
+      meaning: 'Surroundings here means the people around you. Are they open to you or keeping their distance?',
       left: 'closed',
       mid: 'mixed',
       right: 'open',
@@ -234,8 +253,10 @@ export const en: Dictionary = {
       basis: 'Reciprocity in game theory (Nowak & Sigmund 1993)'
     },
     K: {
-      name: 'Reserve',
+      name: 'Strength left',
+      term: 'Reserve',
       question: 'How much strength do I have left?',
+      meaning: 'Reserve means how much strength you have left. Do you feel worn out or rested?',
       left: 'exhausted',
       mid: 'half full',
       right: 'rested',
@@ -313,11 +334,11 @@ export const en: Dictionary = {
     }
   },
   locate: {
-    heading: 'Placing it: where does this feeling sit among the others?',
+    heading: 'Which feelings are alike?',
     tabs: {
       profil: {
         label: 'Profile',
-        hint: 'All eight axes at once. Each dot is a feeling; the ring is the state you have set. The line connects its eight values.'
+        hint: 'All eight answers at once. Each dot is a feeling; the ring is the state you have set. The line connects its eight values.'
       },
       rad: {
         label: 'Wheel',
@@ -334,7 +355,7 @@ export const en: Dictionary = {
       },
       bilanz: {
         label: 'Balance',
-        hint: 'Not a moral ranking, but two quantities that the model calculates from weights we chose: across combines breadth and valence (effect for the whole), vertical shows the energy balance, whether a state builds up strength or drains it.'
+        hint: 'Not a moral ranking, but two quantities that the model calculates from weights we chose: across shows who the feeling concerns and how pleasant it is, vertical shows the energy balance, whether a state builds up strength or drains it.'
       },
       woerter: {
         label: 'Words',
@@ -360,7 +381,7 @@ export const en: Dictionary = {
         'These two lie very close together. Either they are variants of the same feeling, or the model lacks an axis that separates them. Pairs like this are the touchstones of the model.'
     },
     balance: {
-      xAxis: 'Effect for the whole (breadth & valence)',
+      xAxis: 'Who it concerns and how it feels',
       yAxis: 'Energy balance: builds up or drains',
       zeroLine: 'Break-even',
       quadrants: ['narrow & sparing', 'wide & sustaining', 'narrow & costly', 'wide yet draining'],

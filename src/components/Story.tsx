@@ -29,6 +29,7 @@ import { kindAt, surpriseAt, surpriseCoords } from '@/model/surprise';
 import { fmt } from '@/i18n/config';
 import type { BearerText, Dictionary } from '@/i18n/types';
 import { ResponsiveHeaderControls } from './HeaderControls';
+import { AxisTerm } from './AxisTerm';
 import { Legend, xrayLabels } from './Legend';
 
 type Pole = 'left' | 'right';
@@ -393,8 +394,8 @@ function AxisStep({ dict, axis, n, pole, onPole }: { dict: Dictionary; axis: Key
   return (
     <div>
       <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">{fmt(dict.story.axisStep, { n })}</div>
-      <h3 className="mt-1 text-xl font-bold text-ink">{ax.name}</h3>
-      <p className="mt-0.5 text-base font-semibold text-accent-ink">{ax.question}</p>
+      <h3 className="mt-1 text-xl font-bold text-ink">{ax.question}</h3>
+      <AxisTerm axis={ax} label={dict.controls.termLabel} />
       <p className="mt-2 text-base leading-relaxed text-ink-2">{ax.picture}</p>
       <div
         role="group"

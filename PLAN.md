@@ -58,6 +58,7 @@ Ehrliche Formulierung (überarbeitet am 30.11.2026): Der Atlas **konsolidiert un
 ## Ton und Informationstiefe
 
 - Texte erklären freundlich und in ganzen Sätzen, wie man es einem interessierten Menschen erzählen würde. Keine Stichwortsprache, keine Fachwörter ohne Erklärung.
+- Bei Bedienelementen und Einführung steht die Alltagsfrage zuerst. Fachwörter werden in Deutsch und Englisch dort erklärt, wo sie gebraucht werden; die Erklärungen sind per Taste und Tippen erreichbar. Die Texte sind alltagssprachlich, nicht als geprüfte „Leichte Sprache“ gekennzeichnet.
 - Begriffe müssen ohne Vorwissen stimmen. Beispiel: Die Valenz heißt an den Polen „unangenehm“ und „angenehm“, nicht „schmerzhaft“ und „stimmig“. Jede Achse hat eine Alltagsfrage („Bin ich dem gewachsen?“).
 - Drei Ebenen: zuerst Bild und ein Satz; auf Klick Verortung, „Wann es hilft“ und „Wann es kippt“; auf einen weiteren Klick Zahlen, Formeln und Quellen.
 - Der Atlas startet mit vier Reglern (Valenz, Energie, Macht, Weite). Alle acht erscheinen über „Alle 8 Achsen zeigen“.
@@ -1054,7 +1055,7 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 
 ### Notizen zu einzelnen Schritten
 
-- **13.12.2026 · Mobile Bühne und Navigation.** Das Nutzerfoto zeigte eine Grafik hinter Titel und Einführung. Atlas und Story geben Grafik und Metadaten eigene Flächen; Einleitung und Experimenttext stehen bei den Werkzeugen, die Überraschungskurve hat einen getrennten Bereich. Gemeinsames Menü für Story/Atlas, Sprache und Farbschema auf schmalen Geräten; am Desktop bleiben die Bedienelemente direkt sichtbar. Werkzeuge und Größenumschalter bleiben unter der fixierten Atlas-Bühne erreichbar. Geprüft: Typecheck, Produktionsbuild, 155 Tests und Chromium in DE/EN bei 320, 390, 768, 1024 und 1440 px, inklusive Menü, Escape, Tipp außerhalb, Wechsel der Darstellung und getrennten Layoutflächen.
+- **13.12.2026 · Mobile Bühne und Navigation.** Das Nutzerfoto zeigte eine Grafik hinter Titel und Einführung. Atlas und Story geben Grafik und Metadaten eigene Flächen; Einleitung und Experimenttext stehen bei den Werkzeugen, die Überraschungskurve hat einen getrennten Bereich. Gemeinsames Menü für Story/Atlas, Sprache und Farbschema auf schmalen Geräten; am Desktop bleiben die Bedienelemente direkt sichtbar. Werkzeuge und Größenumschalter bleiben unter der fixierten Atlas-Bühne erreichbar.
 
 - Koordinaten der Gefühle nach Gefühl prüfen, vor allem die neuen Werte für Macht sowie Mut, Vertrauen, Einsamkeit.
 - Ehrfurcht verliert im Modell Energie in halb verschlossenem Umfeld; bei Ehrfurcht vor der Natur passt das vermutlich nicht.

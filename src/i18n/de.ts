@@ -8,7 +8,7 @@ export const de: Dictionary = {
       'Ein Modell zum Ausprobieren: Acht Fragen ordnen jedes Gefühl ein und zeigen, was es kostet, wann es kippt und wie eine künstliche Intelligenz Gefühle einordnen würde.'
   },
   header: {
-    kicker: 'Acht Achsen, zwei Kontexte',
+    kicker: 'Acht Fragen zu Gefühlen',
     title: 'Emotion-Atlas 2.0',
     guideOpen: 'Wie liest man das Bild?',
     guideClose: 'Lesehilfe schließen',
@@ -19,13 +19,13 @@ export const de: Dictionary = {
   theme: { label: 'Farbschema', light: 'Hell', dark: 'Dunkel', auto: 'Automatisch' },
   language: { label: 'Sprache', names: { de: 'Deutsch', en: 'English' } },
   guide: {
-    heading: 'Jede Achse hat ein eigenes Element im Bild',
+    heading: 'So verändern deine Antworten das Bild',
     intro:
-      'Jede der acht Fragen bewegt genau ein Element: Licht, Takt, Gewicht, Möglichkeiten, Strömung, Blickrichtung, Grenze und Ziel. Wie viel davon zu sehen ist, entscheidet der Energiehaushalt: Er teilt die Energie auf Abwehr, Ungewissheit, Kampf und Abfluss auf, und was übrig bleibt, ist verfügbar. Nichts bewegt sich zufällig: Jede Form, Farbe und Geschwindigkeit ist aus den Reglern berechnet.',
+      'Jede Antwort verändert einen Teil des Bildes. Mehr Energie lässt es sich zum Beispiel schneller bewegen. Hier kannst du nachlesen, was die Fragen bedeuten und was sich im Bild verändert.',
     sourcesHeading: 'Worauf sich die Bildsprache stützt',
     sources: [
       'Helligkeit wird als angenehm, Sättigung als erregend erlebt (Valdez & Mehrabian 1994).',
-      'Den Farbton bestimmen Valenz und Energie gemeinsam: Fröhliches wird gelb gesehen, Trauriges blau, Wütendes rot (Palmer u. a. 2013). Die Farbe eines Gefühls ist deshalb seine Richtung auf dem Rad.',
+      'Wie angenehm ein Gefühl ist und wie viel Energie darin steckt, bestimmt seine Farbe: Fröhliches wird gelb gesehen, Trauriges blau, Wütendes rot (Palmer u. a. 2013). Die Farbe eines Gefühls ist deshalb seine Richtung auf dem Rad.',
       'Kantige Formen wirken bedrohlich, runde freundlich (Bar & Neta 2006).',
       'Größenverhältnisse werden als Macht gelesen (Schubert 2005).',
       'Oben und hell steht für gut, Absinken für Verlust (Meier & Robinson 2004). Zeit wird von links nach rechts gedacht (Santiago u. a. 2007).',
@@ -46,7 +46,7 @@ export const de: Dictionary = {
       'Energie ist der Takt für alles: Sie bestimmt, wie schnell sich jedes Element bewegt und wie viele Teilchen es gibt.',
       'Die Weite gibt den Raum vor: Alle Elemente liegen innerhalb der Grenze.',
       'Der Haushalt bestimmt, wie viel zu sehen ist: Abwehr macht die Grenze dick, Ungewissheit den Nebel dicht, Kampf erzeugt Funken, Asche und Zacken an der Grenze, Abfluss die Fäden zu Verschlossenen. Was verfügbar bleibt, sind Kern und Strom.',
-      'Der Farbton ist die Lage auf dem Rad aus Valenz und Energie. Er ist die einzige Größe, die sich zwei Achsen bewusst teilen.',
+      'Die Farbe hängt davon ab, wie angenehm das Gefühl ist und wie viel Energie darin steckt.',
       'Richtung und Auslöser gelten für alles Gerichtete: Die Richtung bestimmt, wohin Strom und Funken fließen; der Auslöser, worauf Strom, Funken und der Kraftfluss der Macht zielen.',
       'Ungewissheit und Zeitrichtung teilen sich den Möglichkeitsfächer mit getrennten Rollen: Die Ungewissheit bestimmt, wie viele Zweige es gibt und wie weit sie reichen, die Zeitrichtung, wohin sie zeigen.'
     ],
@@ -60,21 +60,21 @@ export const de: Dictionary = {
   },
   layers: {
     '1': { name: 'Grundgefühle', note: 'Zustände, die jeder Organismus mit Körper und Zielen kennt.' },
-    '2': { name: 'Sozial & transpersonal', note: 'Zustände, die andere oder ein größeres Ganzes voraussetzen.' },
+    '2': { name: 'Mit anderen verbunden', note: 'Zustände, die andere oder ein größeres Ganzes voraussetzen.' },
     '3': {
-      name: 'Synthetisch',
-      note: 'Spekulativ: gedachte Zustände künstlicher Systeme. Nicht prüfbar, zum Teil hochskalierte menschliche Gefühle.'
+      name: 'Gedachte Gefühle von KI',
+      note: 'Könnte eine KI so etwas empfinden? Diese Beispiele sind ein Gedankenexperiment. Wir wissen nicht, ob eine KI Gefühle hat.'
     }
   },
   catalog: { heading: 'Katalog ({count})' },
   tools: {
     label: 'Werkzeuge',
     tabs: {
-      achsen: 'Achsen',
+      achsen: 'Gefühl',
       umstaende: 'Umstände',
-      ablaeufe: 'Abläufe',
-      katalog: 'Katalog',
-      verortung: 'Verortung',
+      ablaeufe: 'Verlauf',
+      katalog: 'Gefühle finden',
+      verortung: 'Vergleichen',
       lesen: 'Bild lesen'
     },
     stageSmaller: 'Bild verkleinern',
@@ -84,24 +84,24 @@ export const de: Dictionary = {
     nearest: 'am nächsten',
     directionKicker: 'Richtung',
     directionSub: 'Ausprägung {s} % dieser Richtung · danach {name}',
-    betweenKicker: 'Mischlage',
+    betweenKicker: 'Zwei Gefühle sind ähnlich nah',
     betweenTitle: 'liegt zwischen {a} und {b}',
     betweenSub: 'Ausprägung {s} % · ähnlich nah an beiden',
     neutralKicker: 'ruhige Mitte',
-    neutralTitle: 'neutralnah · kein bestimmtes Gefühl',
+    neutralTitle: 'Kein bestimmtes Gefühl',
     neutralHint: 'nur leichter Ausschlag (Richtung {name})',
-    neutralZero: 'Ausgangspunkt aller acht Achsen',
-    gapKicker: 'freie Lage',
+    neutralZero: 'Alle acht Antworten stehen in der Mitte.',
+    gapKicker: 'Kein naher Treffer',
     gapTitle: 'kein Gefühl aus dem Katalog liegt nahe',
     gapHint: 'noch am nächsten: {name} (Abstand {d})',
-    intensity: 'Intensität: {level}',
+    intensity: 'Stärke des Gefühls: {level}',
     intensityLevels: ['schwach', 'mittel', 'stark', 'sehr stark'],
-    reserveGrows: 'Reserve wächst',
-    reserveShrinks: 'Reserve schrumpft',
-    reserveHolds: 'Reserve hält sich',
+    reserveGrows: 'Du gewinnst Kraft',
+    reserveShrinks: 'Du verlierst Kraft',
+    reserveHolds: 'Deine Kraft bleibt gleich',
     introTitle: 'Wie geht es dir gerade?',
     introText:
-      'Stell mit den Reglern ein, wie es sich für dich anfühlt. Der Atlas zeigt, welches Gefühl am nächsten liegt – oder ehrlich, wenn keines nah genug liegt. Oder wähle ein Gefühl aus dem Katalog.',
+      'Beantworte die Fragen mit den Reglern. Der Atlas zeigt ein Gefühl, das zu deinen Antworten passt. Manchmal passt keines gut. Du kannst auch direkt ein Gefühl aus der Liste wählen.',
     canvasSelf: 'ich',
     canvasOther: 'der andere',
     canvasLabel: 'Bild des eingestellten Zustands: {name}'
@@ -121,23 +121,26 @@ export const de: Dictionary = {
   details: {
     feeling: 'Wie es sich anfühlt',
     fn: 'Wozu es dient',
-    lever: 'Hebel',
-    speculative: 'Spekulativ',
-    neutralNote: 'Dieser Zustand liegt nahe der ruhigen Mitte – es gibt noch kein ausgeprägtes Gefühl. Unten steht zur Orientierung die nächste Richtung ({name}).',
-    betweenNote: 'Dieser Zustand liegt zwischen {a} und {b}. Unten steht der erste Nachbar zur Orientierung.',
-    gapNote: 'Keines der Katalog-Gefühle liegt dieser Kombination nahe (Abstand {d}). Unten steht zum Vergleich nur der noch nächste Eintrag ({name}).'
+    lever: 'Was dir helfen kann',
+    speculative: 'Nicht belegt',
+    neutralNote: 'Deine Antworten liegen nah an der Mitte. Deshalb passt kein bestimmtes Gefühl gut. Eines kommt am nächsten: {name}.',
+    betweenNote: 'Zu deinen Antworten passen {a} und {b} ähnlich gut. Unten steht zuerst {a}.',
+    gapNote: 'Kein Gefühl aus der Liste passt gut. Am ehesten passt {name}. Der Abstand beträgt {d} im Modell: Je höher die Zahl, desto weniger passt es.'
   },
   controls: {
-    heading: 'Zustand',
-    showAll: 'Alle 8 Achsen zeigen',
-    showCore: 'Nur die 4 wichtigsten zeigen',
-    contextHeading: 'Kontext',
-    contextNote: 'Kein Teil des Gefühls, aber entscheidend für seine Bilanz.'
+    heading: 'Wie fühlt es sich an?',
+    showAll: 'Alle 8 Fragen zeigen',
+    showCore: 'Nur die ersten 4 Fragen zeigen',
+    contextHeading: 'Was die Lage beeinflusst',
+    contextNote: 'Deine Kraft und die Reaktion anderer können beeinflussen, wie sich das Gefühl entwickelt.',
+    termLabel: 'Was heißt {term}?'
   },
   axes: {
     V: {
-      name: 'Valenz',
-      question: 'Fühlt es sich unangenehm oder angenehm an?',
+      name: 'Angenehm?',
+      term: 'Valenz',
+      question: 'Wie angenehm oder unangenehm fühlt es sich an?',
+      meaning: 'Valenz heißt: Wie angenehm oder unangenehm sich etwas anfühlt. Beides kann zugleich vorkommen.',
       left: 'unangenehm',
       mid: 'gemischt',
       right: 'angenehm',
@@ -148,7 +151,9 @@ export const de: Dictionary = {
     },
     E: {
       name: 'Energie',
-      question: 'Wie viel Energie ist im Spiel?',
+      term: 'Aktivierung',
+      question: 'Bin ich eher ruhig oder voller Energie?',
+      meaning: 'Aktivierung heißt: Wie wach, ruhig oder aufgedreht du dich fühlst. Viel Energie kann sich gut oder schlecht anfühlen.',
       left: 'leer',
       mid: 'wach',
       right: 'unter Hochspannung',
@@ -157,8 +162,10 @@ export const de: Dictionary = {
       basis: 'Russell 1980; Fontaine u. a. 2007'
     },
     M: {
-      name: 'Macht',
-      question: 'Bin ich dem gewachsen?',
+      name: 'Einfluss',
+      term: 'Macht',
+      question: 'Wie viel kann ich in dieser Lage beeinflussen?',
+      meaning: 'Macht heißt hier: Wie sehr du etwas ändern kannst oder dich anderen ausgeliefert fühlst.',
       left: 'ausgeliefert',
       mid: 'gewachsen',
       right: 'überlegen',
@@ -168,8 +175,10 @@ export const de: Dictionary = {
       basis: 'Fontaine u. a. 2007; Mehrabian & Russell 1974'
     },
     H: {
-      name: 'Ungewissheit',
-      question: 'Weiß ich, wie es ausgeht?',
+      name: 'Sicherheit',
+      term: 'Ungewissheit',
+      question: 'Weiß ich, was als Nächstes passiert?',
+      meaning: 'Ungewissheit heißt: Du weißt nicht, was als Nächstes passiert. Vielleicht hältst du mehrere Ausgänge für möglich.',
       left: 'sicher',
       mid: 'offen',
       right: 'völlig ungewiss',
@@ -179,8 +188,10 @@ export const de: Dictionary = {
       basis: 'Fontaine u. a. 2007; Smith & Ellsworth 1985'
     },
     A: {
-      name: 'Richtung',
-      question: 'Weiche ich zurück oder gehe ich darauf zu?',
+      name: 'Reaktion',
+      term: 'Richtung',
+      question: 'Will ich näher kommen oder Abstand nehmen?',
+      meaning: 'Richtung heißt hier: Ob du auf etwas zugehen, so bleiben oder zurückweichen möchtest.',
       left: 'Rückzug',
       mid: 'verharren',
       right: 'Annäherung',
@@ -189,8 +200,10 @@ export const de: Dictionary = {
       basis: 'Schneirla 1959; Jack u. a. 2014; Frijda 1986'
     },
     T: {
-      name: 'Zeitrichtung',
-      question: 'Wo bin ich mit den Gedanken?',
+      name: 'Zeit',
+      term: 'Zeitrichtung',
+      question: 'Denke ich an früher, an jetzt oder an später?',
+      meaning: 'Zeitrichtung heißt: Ob deine Gedanken gerade bei der Vergangenheit, der Gegenwart oder der Zukunft sind.',
       left: 'Vergangenheit',
       mid: 'Jetzt',
       right: 'Zukunft',
@@ -200,8 +213,10 @@ export const de: Dictionary = {
       basis: 'Ortony, Clore & Collins 1988'
     },
     B: {
-      name: 'Weite',
+      name: 'Für wen?',
+      term: 'Weite',
       question: 'Um wen geht es mir?',
+      meaning: 'Weite heißt hier: Ob es dir nur um dich geht, um Menschen, die dir nah sind, oder um viele andere.',
       left: 'nur um mich',
       mid: 'um uns',
       right: 'um alle',
@@ -210,8 +225,10 @@ export const de: Dictionary = {
       basis: 'Aron u. a. 1992'
     },
     C: {
-      name: 'Auslöser',
-      question: 'Woran liegt es?',
+      name: 'Grund',
+      term: 'Auslöser',
+      question: 'Was hat das Gefühl ausgelöst?',
+      meaning: 'Ein Auslöser ist das, was ein Gefühl in Gang bringt. Das kann etwas sein, das du oder andere tun, oder etwas, das einfach passiert.',
       left: 'an mir',
       mid: 'an den Umständen',
       right: 'am anderen',
@@ -220,8 +237,10 @@ export const de: Dictionary = {
       basis: 'Smith & Ellsworth 1985; Weiner 1985'
     },
     R: {
-      name: 'Umfeld',
-      question: 'Wie offen sind die anderen?',
+      name: 'Andere Menschen',
+      term: 'Umfeld',
+      question: 'Wie gehen andere mit mir um?',
+      meaning: 'Dein Umfeld sind hier die Menschen um dich herum. Reagieren sie offen oder halten sie Abstand?',
       left: 'verschlossen',
       mid: 'gemischt',
       right: 'offen',
@@ -230,8 +249,10 @@ export const de: Dictionary = {
       basis: 'Gegenseitigkeit in der Spieltheorie (Nowak & Sigmund 1993)'
     },
     K: {
-      name: 'Reserve',
+      name: 'Kraft übrig',
+      term: 'Reserve',
       question: 'Wie viel Kraft habe ich noch?',
+      meaning: 'Reserve heißt: Die Kraft, die dir noch bleibt. Bist du erschöpft oder fühlst du dich ausgeruht?',
       left: 'erschöpft',
       mid: 'halb voll',
       right: 'ausgeruht',
@@ -309,11 +330,11 @@ export const de: Dictionary = {
     }
   },
   locate: {
-    heading: 'Verortung: Wo liegt dieses Gefühl zwischen den anderen?',
+    heading: 'Welche Gefühle sind einander ähnlich?',
     tabs: {
       profil: {
         label: 'Profil',
-        hint: 'Alle acht Achsen auf einmal. Jeder Punkt ist ein Gefühl, der Ring ist der Zustand, den du gerade eingestellt hast. Die Linie verbindet seine acht Werte.'
+        hint: 'Alle acht Antworten auf einmal. Jeder Punkt ist ein Gefühl, der Ring ist der Zustand, den du gerade eingestellt hast. Die Linie verbindet seine acht Werte.'
       },
       rad: {
         label: 'Rad',
@@ -321,7 +342,7 @@ export const de: Dictionary = {
       },
       karte: {
         label: 'Karte',
-        hint: 'Zwei Achsen als Landkarte. Wähle selbst, welche: So siehst du, welche Gefühle Nachbarn sind und was sie trennt.'
+        hint: 'Wähle zwei Fragen für die Karte. Gefühle mit ähnlichen Antworten liegen nah beieinander.'
       },
       tabelle: { label: 'Tabelle', hint: 'Alle Gefühle in Worten. Ein Tipp auf eine Spalte ordnet sie entlang dieser Achse.' },
       vergleich: {
@@ -330,7 +351,7 @@ export const de: Dictionary = {
       },
       bilanz: {
         label: 'Bilanz',
-        hint: 'Keine moralische Rangliste, sondern zwei Größen, die das Modell aus gesetzten Gewichten berechnet: Waagrecht verbindet Weite und Valenz (Wirkung für das Ganze), senkrecht zeigt die Energiebilanz, ob ein Zustand Kraft aufbaut oder auszehrt.'
+        hint: 'Keine moralische Rangliste, sondern zwei Größen, die das Modell aus gesetzten Gewichten berechnet: Waagrecht geht es darum, wie angenehm oder unangenehm das Gefühl ist und wen es betrifft, senkrecht zeigt die Energiebilanz, ob ein Zustand Kraft aufbaut oder auszehrt.'
       },
       woerter: {
         label: 'Wörter',
@@ -356,7 +377,7 @@ export const de: Dictionary = {
         'Diese beiden liegen sehr nah beieinander. Entweder sind es Spielarten desselben Gefühls, oder dem Modell fehlt eine Achse, die sie trennt. Genau solche Paare sind die Prüfsteine des Modells.'
     },
     balance: {
-      xAxis: 'Wirkung für das Ganze (Weite & Valenz)',
+      xAxis: 'Wen es betrifft und wie es sich anfühlt',
       yAxis: 'Energiebilanz: baut auf oder zehrt',
       zeroLine: 'Gleichgewicht',
       quadrants: ['eng & sparsam', 'weit & tragfähig', 'eng & kostspielig', 'weit, aber zehrend'],
@@ -446,7 +467,7 @@ export const de: Dictionary = {
     nearestLabel: 'Am nächsten im Katalog',
     nearestValue: '{name} (Abstand {d})',
     findings: {
-      heading: 'Was die Verortung zeigt',
+      heading: 'Wie der Atlas Gefühle vergleicht',
       caveat: 'Die Lage jedes Worts ist von Hand gesetzt und wurde vor jeder Auswertung festgeschrieben. Nähe zeigt deshalb, wie die Wörter gesetzt sind, nicht eine Messung. Zum Maßstab: Abstand 0 heißt gleich, ab etwa 1 sehr verschieden.',
       spreadHeading: 'Wie viel Raum die Wörter füllen',
       spreadText: 'Bei der Hälfte der Wörter liegt der nächste Nachbar näher als {w}; bei gleichmäßig verteilten Punkten wären es {u}. Die Wörter drängen sich also in einem Teil des Raums. Dass kaum zwei auf denselben Punkt fallen, spricht deshalb nicht für sich allein für die Achsen.',

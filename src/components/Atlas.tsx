@@ -63,6 +63,7 @@ import { resolvedSceneTheme } from './theme';
 import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
 import { ResponsiveHeaderControls } from './HeaderControls';
+import { AxisTerm } from './AxisTerm';
 import { Legend, XrayToggle, xrayLabels } from './Legend';
 import { BEARERS, CAPACITY, compareBearers, reachability, withinCapacity, type Bearer, type Describe } from '@/model/bearer';
 import type { ProfileKey } from '@/i18n/types';
@@ -400,11 +401,10 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
         <div className="flex items-baseline justify-between gap-2">
           <label htmlFor={`axis-${key}`} className="flex items-center gap-1.5 text-sm font-semibold text-ink">
             <Icon className={`h-4 w-4 ${isContext ? 'text-warm' : 'text-accent'}`} aria-hidden />
-            {ax.name}
+            {ax.question}
           </label>
           <span className="text-sm font-semibold text-accent">{ax.levels[Math.round(((value - RANGE[key].min) / (RANGE[key].max - RANGE[key].min)) * 4)]}</span>
         </div>
-        <div className="mt-0.5 text-xs text-muted">{ax.question}</div>
         <input
           id={`axis-${key}`}
           type="range"
@@ -415,11 +415,12 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
           onChange={(ev) => changeAxis(key, ev.target.value)}
           className="atlas-range"
         />
-        <div className="flex justify-between text-[11px] text-faint">
+        <div className="grid grid-cols-3 gap-1 text-[11px] text-muted">
           <span>{ax.left}</span>
-          <span>{ax.mid}</span>
-          <span>{ax.right}</span>
+          <span className="text-center">{ax.mid}</span>
+          <span className="text-right">{ax.right}</span>
         </div>
+        <AxisTerm axis={ax} label={dict.controls.termLabel} />
       </div>
     );
   };
@@ -477,8 +478,8 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                 const ax = dict.axes[key];
                 return (
                   <div key={key} className="rounded-xl border border-line bg-sunken p-3">
-                    <div className={`text-sm font-bold ${(CONTEXT_KEYS as Key[]).includes(key) ? 'text-warm' : 'text-accent'}`}>{ax.name}</div>
-                    <div className="mt-0.5 text-xs text-muted">{ax.question}</div>
+                    <div className={`text-sm font-bold ${(CONTEXT_KEYS as Key[]).includes(key) ? 'text-warm' : 'text-accent'}`}>{ax.question}</div>
+                    <AxisTerm axis={ax} label={dict.controls.termLabel} />
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-2">{ax.picture}</p>
                     <p className="mt-1.5 text-[11px] text-faint">
                       {fmt(dict.format.labeled, { label: dict.guide.basisLabel, text: ax.basis })}

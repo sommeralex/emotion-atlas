@@ -19,7 +19,10 @@ export interface EmotionText {
 export type EmotionTexts = Record<string, EmotionText>;
 
 export interface AxisText {
+  /** Kurzes Alltagswort für kleine Ansichten und Diagramme. */
   name: string;
+  term: string;
+  meaning: string;
   question: string;
   left: string;
   mid: string;
@@ -164,7 +167,7 @@ export interface Dictionary {
     betweenNote: string;
     gapNote: string;
   };
-  controls: { heading: string; showAll: string; showCore: string; contextHeading: string; contextNote: string };
+  controls: { heading: string; showAll: string; showCore: string; contextHeading: string; contextNote: string; termLabel: string };
   axes: Record<Key, AxisText>;
   lapse: {
     heading: string;
