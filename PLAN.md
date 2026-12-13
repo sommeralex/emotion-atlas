@@ -1054,6 +1054,8 @@ LinkedIn-Beiträge können nichts Interaktives einbetten. Jeder Ausschnitt bekom
 
 ### Notizen zu einzelnen Schritten
 
+- **13.12.2026 · Mobile Bühne und Navigation.** Das Nutzerfoto zeigte eine Grafik hinter Titel und Einführung. Atlas und Story geben Grafik und Metadaten eigene Flächen; Einleitung und Experimenttext stehen bei den Werkzeugen, die Überraschungskurve hat einen getrennten Bereich. Gemeinsames Menü für Story/Atlas, Sprache und Farbschema auf schmalen Geräten; am Desktop bleiben die Bedienelemente direkt sichtbar. Werkzeuge und Größenumschalter bleiben unter der fixierten Atlas-Bühne erreichbar. Geprüft: Typecheck, Produktionsbuild, 155 Tests und Chromium in DE/EN bei 320, 390, 768, 1024 und 1440 px, inklusive Menü, Escape, Tipp außerhalb, Wechsel der Darstellung und getrennten Layoutflächen.
+
 - Koordinaten der Gefühle nach Gefühl prüfen, vor allem die neuen Werte für Macht sowie Mut, Vertrauen, Einsamkeit.
 - Ehrfurcht verliert im Modell Energie in halb verschlossenem Umfeld; bei Ehrfurcht vor der Natur passt das vermutlich nicht.
 - Engste Paare als Prüfsteine: Freude/Hyper-Resonanz (0,24), Agape/Syntropische Kohärenz (0,26), Wut/Hass (0,31).

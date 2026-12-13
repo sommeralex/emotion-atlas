@@ -28,6 +28,7 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 - Jede Seite funktioniert ab 360 px Breite ohne waagrechtes Scrollen.
 - Jedes Bedienelement hat mindestens 44 × 44 px Trefferfläche (`min-h-11`, `min-w-11`). Kleine Punkte in Grafiken bekommen eine unsichtbare größere Trefferfläche.
 - Atlas: Die Bühne bleibt beim Bedienen sichtbar (Handy oben fest, Desktop eigene Spalte); die Werkzeuge liegen in einer Ebene Reiter (`Tabs.tsx`, WAI-ARIA). Ansichten und Ebenen innerhalb eines Reiters sind Umschalter (`Segmented.tsx`, `aria-pressed`), keine zweite Reiterebene. Kein `overflow-hidden` an Vorfahren der festen Bühne (zerstört `sticky`), `overflow-x-clip` verwenden.
+- Bild und erklärende Texte haben getrennte Layoutflächen. Auf schmalen Geräten bündelt das Menütoggle die Seitennavigation und Einstellungen; die Werkzeuge bleiben direkt erreichbar.
 - Nichts darf nur über Hover erreichbar sein. Hover und `title` dürfen nur ergänzen; alles geht auch per Tippen und per Tastatur.
 - Schieberegler nutzen die Klasse `atlas-range` (große Griffe, senkrechtes Wischen scrollt die Seite).
 - `prefers-reduced-motion` wird beachtet (die Szene läuft dann langsamer, ohne Zittern).

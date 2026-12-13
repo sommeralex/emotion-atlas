@@ -15,7 +15,7 @@ export const de: Dictionary = {
     soundOn: 'Klang an',
     soundOff: 'Klang aus'
   },
-  nav: { label: 'Seiten', story: 'Geschichte', atlas: 'Atlas', atlasTitle: 'Atlas · Emotion-Atlas 2.0' },
+  nav: { label: 'Seiten', story: 'Geschichte', atlas: 'Atlas', atlasTitle: 'Atlas · Emotion-Atlas 2.0', menu: 'Menü' },
   theme: { label: 'Farbschema', light: 'Hell', dark: 'Dunkel', auto: 'Automatisch' },
   language: { label: 'Sprache', names: { de: 'Deutsch', en: 'English' } },
   guide: {

@@ -62,7 +62,7 @@ import { advancePhases, drawScene, newPhases } from '@/model/scene';
 import { resolvedSceneTheme } from './theme';
 import { fmt } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/types';
-import { LanguageSwitch, SiteNav, ThemeSwitch } from './HeaderControls';
+import { ResponsiveHeaderControls } from './HeaderControls';
 import { Legend, XrayToggle, xrayLabels } from './Legend';
 import { BEARERS, CAPACITY, compareBearers, reachability, withinCapacity, type Bearer, type Describe } from '@/model/bearer';
 import type { ProfileKey } from '@/i18n/types';
@@ -436,34 +436,34 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
 
   return (
     <div className="atlas-root min-h-screen overflow-x-clip bg-page text-ink" data-stage={stageSmall ? 'small' : 'normal'}>
-      <header className="border-b border-line px-4 py-3 sm:px-6">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
-          <div>
+      <header className="relative z-30 border-b border-line px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-2 lg:flex-wrap">
+          <div className="min-w-0">
             <div className="text-[11px] font-semibold uppercase tracking-widest text-accent">{dict.header.kicker}</div>
             <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{dict.header.title}</h1>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <SiteNav lang={lang} dict={dict} current="atlas" />
+          <ResponsiveHeaderControls lang={lang} dict={dict} current="atlas">
             <button
               type="button"
+              aria-label={sound.on ? dict.header.soundOn : dict.header.soundOff}
               onClick={sound.toggle}
               className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-sm text-ink-2 hover:text-ink"
             >
               {sound.on ? <Volume2 className="h-4 w-4 text-accent" aria-hidden /> : <VolumeX className="h-4 w-4" aria-hidden />}
-              <span className="sr-only sm:not-sr-only">{sound.on ? dict.header.soundOn : dict.header.soundOff}</span>
+              <span className="lg:hidden xl:inline">{sound.on ? dict.header.soundOn : dict.header.soundOff}</span>
             </button>
             <button
               type="button"
+              data-menu-action
               onClick={() => setShowGuide((x) => !x)}
+              aria-label={showGuide ? dict.header.guideClose : dict.header.guideOpen}
               aria-expanded={showGuide}
               className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-accent/40 bg-accent-soft px-3 text-sm font-semibold text-accent-ink"
             >
               <Info className="h-4 w-4" aria-hidden />
-              <span className="sr-only sm:not-sr-only">{showGuide ? dict.header.guideClose : dict.header.guideOpen}</span>
+              <span className="lg:hidden xl:inline">{showGuide ? dict.header.guideClose : dict.header.guideOpen}</span>
             </button>
-            <ThemeSwitch dict={dict} />
-            <LanguageSwitch lang={lang} dict={dict} path="/atlas" />
-          </div>
+          </ResponsiveHeaderControls>
         </div>
       </header>
 
@@ -533,17 +533,17 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
         <div
           className={`sticky top-0 z-20 bg-page px-2 pt-2 pb-1 sm:px-4 lg:col-span-7 lg:h-[calc(100svh-4.5rem)] lg:self-start lg:px-0 lg:py-5 ${stageSmall ? 'h-[24svh]' : 'h-[42svh]'}`}
         >
-          <div className="relative h-full overflow-hidden rounded-2xl border border-line bg-stage">
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3 stage-wash-top">
+          <div className="grid h-full grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-2xl border border-line bg-stage">
+            <div className="atlas-stage-header flex items-start justify-between gap-2 border-b border-line px-3 py-2">
               <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-wider text-muted">{stageKicker}</div>
                 <div className="flex items-center gap-2 text-base font-bold text-ink">
                   <span className="h-3 w-3 shrink-0 rounded-full border border-ink/40" style={{ background: stageDotColor }} />
                   {stageTitle}
                 </div>
-                <div className="text-[11px] text-muted">{stageSub}</div>
+                <div className={`text-[11px] text-muted ${stageSmall ? 'hidden lg:block' : ''}`}>{stageSub}</div>
               </div>
-              <div className="shrink-0 text-right">
+              <div className="max-w-[44%] shrink-0 text-right">
                 <div className={`flex items-center justify-end gap-1 text-xs font-semibold ${tendency.tone}`}>
                   <TendencyIcon className="h-4 w-4" aria-hidden />
                   {tendency.text}
@@ -553,23 +553,9 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
                 </div>
               </div>
             </div>
-            <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label={fmt(dict.stage.canvasLabel, { name: stageTitle })} />
-            {experiment && expTexts ? (
-              <div className="absolute inset-x-0 bottom-0 z-10 stage-wash-bottom p-3">
-                <div className="text-xs font-bold text-accent-ink">{expTexts.steps[expStepIndex].title}</div>
-                <div className={`mt-0.5 text-sm leading-snug text-ink ${stageSmall ? 'hidden lg:block' : ''}`}>{expTexts.steps[expStepIndex].text}</div>
-                <div className="mt-2 h-1 overflow-hidden rounded-full bg-line">
-                  <div className="h-full bg-accent" style={{ width: `${expProgress * 100}%` }} />
-                </div>
-              </div>
-            ) : (
-              showIntro && (
-                <div className={`absolute inset-x-0 bottom-0 z-10 stage-wash-bottom p-4 ${stageSmall ? 'hidden lg:block' : ''}`}>
-                  <div className="text-base font-bold text-ink">{dict.stage.introTitle}</div>
-                  <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-2">{dict.stage.introText}</p>
-                </div>
-              )
-            )}
+            <div className="atlas-stage-picture min-h-0 min-w-0 overflow-hidden">
+              <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label={fmt(dict.stage.canvasLabel, { name: stageTitle })} />
+            </div>
           </div>
         </div>
 
@@ -606,7 +592,7 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
               type="button"
               onClick={() => setStageSmall((x) => !x)}
               aria-pressed={stageSmall}
-              aria-label={dict.tools.stageSmaller}
+              aria-label={stageSmall ? dict.tools.stageLarger : dict.tools.stageSmaller}
               title={stageSmall ? dict.tools.stageLarger : dict.tools.stageSmaller}
               className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink-2 hover:text-ink lg:hidden"
             >
@@ -615,6 +601,20 @@ export function Atlas({ dict, lang }: { dict: Dictionary; lang: string }) {
           </div>
 
           <div ref={panelsRef} className="isolate pt-2">
+            {experiment && expTexts ? (
+              <section className="atlas-experiment mb-4 rounded-2xl border border-line bg-surface p-4">
+                <h2 className="text-sm font-bold text-accent-ink">{expTexts.steps[expStepIndex].title}</h2>
+                <p className="mt-1 text-sm leading-snug text-ink-2">{expTexts.steps[expStepIndex].text}</p>
+                <div className="mt-2 h-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+                  <div className="h-full bg-accent" style={{ width: `${expProgress * 100}%` }} />
+                </div>
+              </section>
+            ) : showIntro ? (
+              <section className="atlas-intro mb-4 rounded-2xl border border-line bg-surface p-4">
+                <h2 className="text-base font-bold text-ink">{dict.stage.introTitle}</h2>
+                <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-2">{dict.stage.introText}</p>
+              </section>
+            ) : null}
             {/* ACHSEN */}
             <div role="tabpanel" id={panelId('atlas', 'achsen')} aria-labelledby={tabId('atlas', 'achsen')} hidden={tab !== 'achsen'} className="space-y-4">
               <div className="rounded-2xl border border-line bg-surface p-4">

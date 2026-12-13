@@ -34,7 +34,6 @@
   --page: #f6f7f9;
   --surface: #ffffff;
   --stage: #ffffff;
-  --stage-wash: rgb(255 255 255 / 0.94);
   --chart-shade: 32%;
   --sunken: #eef1f5;
   --line: rgb(15 23 42 / 0.12);
@@ -56,7 +55,6 @@
   --page: #07090e;
   --surface: #0f1522;
   --stage: #05070b;
-  --stage-wash: rgb(5 7 11 / 0.92);
   --chart-shade: 0%;
   --sunken: #0a0f1a;
   --line: rgb(255 255 255 / 0.1);
@@ -79,7 +77,6 @@
     --page: #07090e;
     --surface: #0f1522;
     --stage: #05070b;
-    --stage-wash: rgb(5 7 11 / 0.92);
     --chart-shade: 0%;
     --sunken: #0a0f1a;
     --line: rgb(255 255 255 / 0.1);
@@ -201,6 +198,4 @@ body {
 }
 
 
-.stage-wash-top { background: linear-gradient(to bottom, var(--stage-wash), transparent); }
-.stage-wash-bottom { background: linear-gradient(to top, var(--stage-wash) 56%, transparent); }
 .surprise-curve-line { stroke: color-mix(in srgb, var(--feeling-color), var(--ink) var(--chart-shade)); }

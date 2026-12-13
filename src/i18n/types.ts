@@ -98,7 +98,7 @@ export interface StoryText {
 export interface Dictionary {
   meta: { title: string; description: string };
   header: { kicker: string; title: string; guideOpen: string; guideClose: string; soundOn: string; soundOff: string };
-  nav: { label: string; story: string; atlas: string; atlasTitle: string };
+  nav: { label: string; story: string; atlas: string; atlasTitle: string; menu: string };
   theme: { label: string; light: string; dark: string; auto: string };
   language: { label: string; names: Record<string, string> };
   guide: {

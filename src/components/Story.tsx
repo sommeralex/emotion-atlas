@@ -28,7 +28,7 @@ import { STORY, STORY_STEPS, LAPSE_TICK, axisPole, nearestEmotions } from '@/mod
 import { kindAt, surpriseAt, surpriseCoords } from '@/model/surprise';
 import { fmt } from '@/i18n/config';
 import type { BearerText, Dictionary } from '@/i18n/types';
-import { LanguageSwitch, SiteNav, ThemeSwitch } from './HeaderControls';
+import { ResponsiveHeaderControls } from './HeaderControls';
 import { Legend, xrayLabels } from './Legend';
 
 type Pole = 'left' | 'right';
@@ -189,17 +189,13 @@ export function Story({ dict, lang, slugsByLocale }: { dict: Dictionary; lang: s
 
   return (
     <div className="story-root min-h-screen overflow-x-clip bg-page text-ink">
-      <header className="border-b border-line px-4 py-3 sm:px-6">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
+      <header className="relative z-30 border-b border-line px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-2 lg:flex-wrap">
           <Link href={`/${lang}`} className="flex min-h-11 flex-col justify-center">
             <span className="text-[11px] font-semibold uppercase tracking-widest text-accent">{dict.header.kicker}</span>
             <span className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{dict.header.title}</span>
           </Link>
-          <div className="flex flex-wrap items-center gap-2">
-            <SiteNav lang={lang} dict={dict} current="story" />
-            <ThemeSwitch dict={dict} />
-            <LanguageSwitch lang={lang} dict={dict} hrefs={languageHrefs} />
-          </div>
+          <ResponsiveHeaderControls lang={lang} dict={dict} current="story" hrefs={languageHrefs} />
         </div>
       </header>
 
@@ -546,10 +542,8 @@ function StoryStage(props: StageProps) {
   const nf = (n: number) => Math.round(n).toLocaleString(lang);
 
   return (
-    <div className="relative h-full overflow-hidden rounded-2xl border border-line bg-stage">
-      <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label={fmt(dict.stage.canvasLabel, { name: label.title })} />
-
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3 stage-wash-top">
+    <div className="relative grid h-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-2xl border border-line bg-stage">
+      <div className="story-stage-header flex items-start justify-between gap-2 border-b border-line px-3 py-2">
         <div className="min-w-0">
           <div className="text-[10px] uppercase tracking-wider text-muted">{label.kicker}</div>
           <div className="flex items-center gap-2 text-sm font-bold text-ink sm:text-base">
@@ -558,7 +552,7 @@ function StoryStage(props: StageProps) {
           </div>
           {label.sub && <div className="text-[11px] text-muted">{label.sub}</div>}
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-1 text-right text-[11px] text-ink-2">
+        <div className="flex max-w-[44%] shrink-0 flex-col items-end gap-1 text-right text-[11px] text-ink-2">
           {props.speculative && (
             <span className="rounded-full border border-warm/40 px-2 py-0.5 font-semibold text-warm">
               {dict.story.speculative}
@@ -585,10 +579,13 @@ function StoryStage(props: StageProps) {
         </div>
       </div>
 
-      {props.markerT !== null && <SurpriseChart dict={dict} t={props.markerT} />}
-
-      {/* Legende und Röntgenblick: über dem Diagramm von Kapitel 3, sonst am unteren Rand */}
-      <div className={`absolute right-2 z-20 flex gap-1.5 ${props.markerT !== null ? 'bottom-[calc(42%+0.25rem)]' : 'bottom-2'}`}>
+      <div className={`story-stage-content grid min-h-0 overflow-hidden ${props.markerT !== null ? 'grid-rows-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,2fr)_minmax(0,1fr)]' : 'grid-rows-[minmax(0,1fr)]'}`}>
+        <div className="story-stage-picture min-h-0 min-w-0 overflow-hidden">
+          <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label={fmt(dict.stage.canvasLabel, { name: label.title })} />
+        </div>
+        {props.markerT !== null && <SurpriseChart dict={dict} t={props.markerT} />}
+      </div>
+      <div className="flex justify-end gap-1.5 border-t border-line px-2 py-1">
         <button
           type="button"
           aria-pressed={xray}
@@ -662,7 +659,7 @@ function SurpriseChart({ dict, t }: { dict: Dictionary; t: number }) {
   const my = cy(surpriseAt(t).F);
   const lx = Math.min(CX1 - 40, Math.max(CX0 + 40, mx));
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[42%] stage-wash-bottom px-2 pb-1">
+    <div className="story-surprise-chart min-h-0 border-t border-line px-2 py-0.5">
       <svg viewBox="0 0 320 110" className="h-full w-full" role="img" aria-label={fmt(s.chartLabel, { name })}>
         <line x1={CX0} y1={100} x2={CX1} y2={100} className="stroke-ink/50" />
         <line x1={CX0} y1={8} x2={CX0} y2={100} className="stroke-ink/50" />
