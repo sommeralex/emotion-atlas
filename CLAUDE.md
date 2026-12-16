@@ -77,3 +77,7 @@ Danach die Seite mit `npm run start` im Browser ansehen: beide Sprachen, beide S
 - Bildschirmfotos, die der Auftraggeber ansehen soll, kommen nach `bilder/` im Projekt (nie nach `archiv/`, nie nur nach `/private/tmp/…`). Der Ordner ist lokal und wird nicht versioniert.
 - Dateiname: `JJJJ-MM-TT-thema-stand.png`.
 - In der Antwort jedes Bild als anklickbaren Link relativ zum Projekt angeben, z. B. `[Spur nachher](bilder/2026-12-02-spur-nachher.png)`, und dazusagen, wie man es sonst öffnet: im Explorer des Editors unter `bilder/`, oder im Terminal `open bilder`.
+
+## Produktphasen im ABCThinking-Ökosystem
+
+Bei neuen oder geänderten Produktvorhaben Phase (P1/P2/P3), Status und Beleg getrennt halten. [Repo-Zuordnung und Abnahmekriterien](PRODUCT_PHASES.md). Bestehende Planung und Priorisierung bleiben unverändert.
