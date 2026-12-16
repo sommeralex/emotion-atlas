@@ -52,6 +52,12 @@ Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und off
 
 - Freundlich, klar, in ganzen Sätzen; keine Fachwörter ohne Erklärung. Begriffe müssen ohne Vorwissen stimmen (z. B. „angenehm/unangenehm“ statt „stimmig/schmerzhaft“).
 
+## Digital Experience ist ein Freigabekriterium
+
+- Der Einstieg muss für Menschen ohne Fachwissen funktionieren: Was kann ich jetzt tun, was ändert sich, wie komme ich zurück? Schreibe zuerst „Wie angenehm oder unangenehm fühlt es sich an?“ und erkläre „Valenz“ dort, wo der Begriff gebraucht wird. Eine Grafik erklärt ihren Effekt auch in Text; sie darf auf weißer Fläche nicht verblassen oder auf dem Handy über Beschriftungen liegen.
+- Lernen durch Ausprobieren: Wer im Atlas etwa einen Regler ändert, sieht und versteht, was im Modell anders wird und was das Modell nicht wissen kann. Fiktive Beispiele und persönliche Reflexion klar unterscheiden. Die persönliche Reflexion bleibt freiwillig und kann übersprungen oder beendet werden; keine Punkte, Serien, Ranglisten oder Deutung als Diagnose.
+- Neue oder geänderte Nutzungswege erst nach einer realistischen Erstnutzung abnehmen: Handy und Tastatur, sichtbarer Fokus, 44 × 44 CSS-Pixel für Hauptaktionen, heller und dunkler Modus, DE/EN sowie eine gleichwertige Darstellung bei reduzierter Bewegung. Auch Abbruch, Zurück und eine fehlende oder nicht lesbare Grafik prüfen; in der Abnahme festhalten, was tatsächlich beobachtet wurde. Keine pauschalen Barrierefreiheitsversprechen.
+
 ## Fragen an den Auftraggeber
 
 - Jede Frage an den Auftraggeber nennt die Optionen **und die bevorzugte Option mit kurzer Begründung**. Keine offenen Fragen ohne Empfehlung.
