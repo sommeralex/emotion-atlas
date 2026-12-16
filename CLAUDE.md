@@ -2,6 +2,8 @@
 
 Emotion-Atlas 2.0: Next.js (App Router) auf Vercel. Plan, Entscheidungen und offene Punkte stehen in `PLAN.md`; dort nachlesen, bevor etwas neu entschieden wird. Gespräche mit dem Auftraggeber auf Deutsch.
 
+**Commit-Nachrichten:** Schreibe den Betreff und einen optionalen Nachrichtentext immer auf Englisch. Das gilt auch für selbst verfasste oder bearbeitete Merge-, Squash- und Revert-Nachrichten. Die Sprachregeln für Dokumentation, Oberfläche und Gespräche bleiben unverändert.
+
 ## Aufbau
 
 - `src/model/`: reine Rechnung ohne React. `model.ts` (Achsen, Energiehaushalt, Zeitraffer), `color.ts`, `scene.ts` (Canvas-Szene, Optionen Körper und Maßstab), `emotions.ts` (Koordinaten), `experiments.ts`, `scale.ts` (Maßstabsmodus), `surprise.ts` (Kurve aus Kapitel 3), `story.ts` (Zielzustände der Scroll-Story), `bearer.ts` (Träger und Kapazität), `possibility.ts` (Möglichkeitsfächer), `words.ts` (Wörter verortet; Koordinaten festgeschrieben, Prüfsumme in `tests/words.test.ts`).
